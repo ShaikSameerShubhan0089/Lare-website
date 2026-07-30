@@ -1,0 +1,37 @@
+# AWS Amplify Hosting build spec.
+#
+# Place this at the ROOT of the repository you connect to Amplify — that is,
+# push `lare-platform/` as the repo root, not the folder above it. (The folder
+# above also contains SMR Technologies, which is reference material and must not
+# be deployed.)
+#
+# `applications[].appRoot` is what makes Amplify treat this as a monorepo and
+# run the build inside frontend/ rather than at the root.
+
+version: 1
+applications:
+  - appRoot: frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # ci, not install: it installs exactly what package-lock.json pins.
+            # `npm install` may quietly resolve a different tree in CI than the
+            # one that was tested locally.
+            - npm ci
+        build:
+          commands:
+            - npm run build
+      artifacts:
+        # .next, not out/ — this app uses server components and dynamic routes,
+        # so it is deployed as SSR (Amplify's WEB_COMPUTE platform), not as a
+        # static export.
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*
+          # Next's build cache. Without it every deploy recompiles every route
+          # from cold and build times roughly double.
+          - .next/cache/**/*

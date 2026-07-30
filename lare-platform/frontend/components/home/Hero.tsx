@@ -1,0 +1,116 @@
+"use client";
+
+import Link from "next/link";
+import { m, useReducedMotion } from "framer-motion";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { headlineStats, site } from "@/content/site";
+import { StatCounter } from "@/components/ui/StatCounter";
+import { RevealWords } from "@/components/ui/Reveal";
+import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
+import { HeroVisual } from "@/components/visual/HeroVisual";
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Full-bleed dark hero over the flow field.
+ *
+ * The field needs a dark ground to read as light, so the hero opens on the dark
+ * band and the page alternates from there. Content sits above it with its own
+ * gradient scrim so type contrast never depends on where the ribbons happen to be.
+ */
+export function Hero() {
+  const reduced = useReducedMotion();
+
+  const fade = (delay: number) =>
+    reduced
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.9, delay, ease: EASE },
+        };
+
+  return (
+    // -mt-[72px] pulls the hero up under the sticky header, which otherwise
+    // occupies layout space and leaves a pale strip above the dark band.
+    <section className="surface-dark relative isolate -mt-[72px] min-h-[92vh] overflow-hidden">
+      <HeroVisual />
+
+      {/* Scrim: guarantees text contrast independently of the animation beneath. */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(100deg, rgba(6,13,31,0.94) 0%, rgba(6,13,31,0.78) 38%, rgba(6,13,31,0.30) 66%, rgba(6,13,31,0.12) 100%)",
+        }}
+        aria-hidden
+      />
+
+      <div className="container-grid relative flex min-h-[92vh] flex-col justify-center pb-20 pt-28 md:pb-28">
+        <div className="max-w-3xl">
+          <m.div {...fade(0)}>
+            <span className="badge-accent">
+              <Sparkles className="h-3 w-3" strokeWidth={2} aria-hidden />
+              Industry × Academia
+            </span>
+          </m.div>
+
+          <h1 className="mt-8 text-display-1">
+            {/* Opacities kept high enough to clear AA against navy-950 — the
+                stepped hierarchy must not cost contrast. */}
+            <RevealWords
+              text="We prepare students."
+              delay={0.1}
+              className="block text-white/60"
+            />
+            <RevealWords
+              text="We empower institutions."
+              delay={0.25}
+              className="block text-white/80"
+            />
+            <RevealWords
+              text="We enable employers."
+              delay={0.4}
+              className="block text-gradient-gold"
+            />
+          </h1>
+
+          <m.p
+            {...fade(0.75)}
+            className="mt-8 max-w-xl text-lead text-pretty text-white/75"
+          >
+            {site.shortName} builds the platforms, runs the programmes and operates
+            the hiring infrastructure that connect Indian classrooms to Indian
+            industry. Four business lines, one chain.
+          </m.p>
+
+          <m.div {...fade(0.88)} className="mt-10 flex flex-wrap items-center gap-4">
+            <LeadDialogTrigger
+              intent="demo"
+              className="btn-primary"
+              label={
+                <>
+                  Book a demo
+                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                </>
+              }
+            />
+            <Link href="/products" className="btn-secondary">
+              <Play className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
+              Explore the platforms
+            </Link>
+          </m.div>
+        </div>
+
+        {/* Stat strip */}
+        <m.div {...fade(1.05)} className="mt-16 md:mt-24">
+          <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
+            {headlineStats.map((stat) => (
+              <StatCounter key={stat.label} {...stat} size="md" />
+            ))}
+          </div>
+        </m.div>
+      </div>
+    </section>
+  );
+}

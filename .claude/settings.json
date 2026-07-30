@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell($f = \"C:\\\\Users\\\\S Sameer\\\\Desktop\\\\lare\\\\Lare It Cloud Solutions\\\\SMR Technologies\\\\frontend\"; Get-ChildItem -Force $f | Select-Object Mode,Length,Name | Format-Table -AutoSize; \"---- package.json ----\"; if \\(Test-Path \"$f\\\\package.json\"\\) { Get-Content \"$f\\\\package.json\" -Raw } else { \"MISSING\" })",
+      "PowerShell(agent-browser skills get core 2>&1)",
+      "PowerShell(& \"C:\\\\Users\\\\SSAMEE~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-S-Sameer-Desktop-lare-Lare-It-Cloud-Solutions\\\\c116a5df-8f11-4db2-af6e-14d7e438b073\\\\scratchpad\\\\migrate.ps1\")",
+      "WebFetch(domain:www.linkedin.com)",
+      "Bash(node -e \"console.log\\(require.resolve\\('esbuild'\\)\\)\")",
+      "Bash(node --input-type=module -e ' *)",
+      "Bash(node tools/export_content_to_sql.mjs)",
+      "Bash(python -c \"import sqlglot; print\\(sqlglot.__version__\\)\")",
+      "Bash(docker version *)",
+      "Bash(python -)",
+      "PowerShell(& \"c:\\\\Users\\\\S Sameer\\\\Desktop\\\\lare\\\\Lare It Cloud Solutions\\\\lare-platform\\\\supabase\\\\tests\\\\run.ps1\" 2>&1 | Where-Object { $_ -notmatch 'NOTICE:  \\(trigger|policy|extension\\)' })",
+      "PowerShell(& \"c:\\\\Users\\\\S Sameer\\\\Desktop\\\\lare\\\\Lare It Cloud Solutions\\\\lare-platform\\\\supabase\\\\tests\\\\run.ps1\")",
+      "Bash(python -c \"import psycopg2; print\\('psycopg2', psycopg2.__version__\\)\")",
+      "Bash(sed -i 's/^import os$/import os\\\\nimport re/' tools/migrate.py)",
+      "Bash(python -c ' *)",
+      "Bash(python \"C:/Users/SSAMEE~1/AppData/Local/Temp/claude/c--Users-S-Sameer-Desktop-lare-Lare-It-Cloud-Solutions/c116a5df-8f11-4db2-af6e-14d7e438b073/scratchpad/smoke.py\")",
+      "Bash(python -c \"import json;print\\(json.load\\(open\\('frontend/package.json'\\)\\)['scripts']\\)\")"
+    ]
+  }
+}

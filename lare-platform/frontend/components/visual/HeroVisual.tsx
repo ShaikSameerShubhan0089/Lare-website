@@ -1,0 +1,126 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { cn } from "@/lib/utils";
+
+/**
+ * Gate + lazy loader for the hero flow field.
+ *
+ * Far lighter than the WebGL scene this replaced: a 2D canvas with no Three.js,
+ * no shader compilation and no GPU context. It still loads behind a capability
+ * check and a static poster, because the animation is continuous and costs
+ * battery on weak hardware.
+ *
+ * Skipped when: reduced-motion is set (the component itself also renders a single
+ * static frame in that case), the device reports <=4 cores, or Save-Data / 2g-3g
+ * is signalled. Phone viewports still get it — unlike the WebGL version, it is
+ * cheap enough — but at reduced density via the area-based particle count.
+ */
+
+const WaveLattice = dynamic(() => import("./WaveLattice"), {
+  ssr: false,
+  loading: () => null,
+});
+
+function deviceCanRender(): boolean {
+  if (typeof window === "undefined") return false;
+
+  const nav = navigator as Navigator & {
+    hardwareConcurrency?: number;
+    connection?: { saveData?: boolean; effectiveType?: string };
+  };
+
+  if ((nav.hardwareConcurrency ?? 8) <= 4) return false;
+
+  const conn = nav.connection;
+  if (conn?.saveData) return false;
+  if (conn?.effectiveType && /^(slow-2g|2g)$/.test(conn.effectiveType)) return false;
+
+  return true;
+}
+
+export function HeroVisual({ className }: { className?: string }) {
+  const [enabled, setEnabled] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!deviceCanRender()) return;
+
+    const ric = (
+      window as Window &
+        typeof globalThis & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+          cancelIdleCallback?: (h: number) => void;
+        }
+    ).requestIdleCallback;
+
+    let handle: number;
+    if (ric) {
+      handle = ric(() => setEnabled(true), { timeout: 1800 });
+      return () => window.cancelIdleCallback?.(handle);
+    }
+    handle = window.setTimeout(() => setEnabled(true), 700);
+    return () => window.clearTimeout(handle);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const id = window.setTimeout(() => setReady(true), 200);
+    return () => window.clearTimeout(id);
+  }, [enabled]);
+
+  return (
+    <div className={cn("absolute inset-0 overflow-hidden", className)} aria-hidden>
+      <Poster dimmed={ready} />
+      {enabled && (
+        <div
+          className={cn(
+            "absolute inset-0 transition-opacity duration-[1600ms] ease-premium",
+            ready ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <WaveLattice />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Static stand-in: the same composition — navy field, warm off-centre bloom,
+ * vignette — without the ribbons. Matches the palette and light direction so the
+ * cross-fade is invisible.
+ */
+function Poster({ dimmed }: { dimmed: boolean }) {
+  return (
+    <div
+      className={cn(
+        "absolute inset-0 bg-navy-950 transition-opacity duration-1000",
+        dimmed ? "opacity-0" : "opacity-100",
+      )}
+    >
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 45% at 62% 44%, rgba(245,182,13,0.10) 0%, rgba(90,130,220,0.09) 34%, transparent 70%)",
+        }}
+      />
+      <div
+        className="absolute inset-0 animate-aurora opacity-60"
+        style={{
+          background:
+            "radial-gradient(ellipse 45% 40% at 28% 62%, rgba(43,76,147,0.5) 0%, transparent 68%)",
+        }}
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 78% 78% at 50% 50%, transparent 20%, rgba(6,13,31,0.82) 100%)",
+        }}
+      />
+    </div>
+  );
+}

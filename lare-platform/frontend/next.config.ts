@@ -1,0 +1,71 @@
+import type { NextConfig } from "next";
+
+/**
+ * Where the FastAPI backend lives, for the server-side /api proxy.
+ *
+ * Deliberately separate from NEXT_PUBLIC_API_URL: this one is read on the server
+ * and may point at localhost, while NEXT_PUBLIC_API_URL is baked into the browser
+ * bundle and must be reachable *by the visitor*. Behind a tunnel they are not the
+ * same address — see .env.example.
+ */
+const BACKEND_URL =
+  process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+/**
+ * Origins allowed to load /_next/* in development.
+ *
+ * Note the `**`. Next matches these with its own matcher (server/app-render/
+ * csrf-protection.js), where a single `*` matches exactly ONE label — so
+ * `*.devtunnels.ms` does NOT match `abc-3000.inc1.devtunnels.ms`, which has two
+ * labels below the domain. `**` is the recursive wildcard and must be the
+ * left-most segment.
+ *
+ * Setting this key at all switches Next from "warn" to "block" mode for
+ * cross-origin /_next/* requests, so the patterns have to be right — an
+ * unmatched origin becomes a hard 403.
+ */
+const allowedDevOrigins = [
+  "localhost",
+  "127.0.0.1",
+  "**.devtunnels.ms", // VS Code dev tunnels (e.g. abc-3000.inc1.devtunnels.ms)
+  "**.ngrok-free.app",
+  "**.ngrok.io",
+  "**.trycloudflare.com",
+  "**.loca.lt",
+  ...(process.env.DEV_ORIGIN ? [process.env.DEV_ORIGIN] : []),
+];
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  allowedDevOrigins,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${BACKEND_URL}/api/:path*`,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;
