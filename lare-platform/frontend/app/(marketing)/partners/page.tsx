@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
 import { partnerCategories } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -74,8 +75,9 @@ export default function PartnersPage() {
               <article key={cat.name} className="flex h-full flex-col bg-surface p-7">
                 <h2 className="font-display text-lg">{cat.name}</h2>
                 <p className="mt-2.5 flex-1 text-caption text-fg-muted">{cat.body}</p>
+                {cat.examples.some((ex) => real(ex)) && (
                 <ul className="mt-6 space-y-1.5 border-t border-hairline pt-4">
-                  {cat.examples.map((ex, i) => (
+                  {cat.examples.filter((ex) => real(ex)).map((ex, i) => (
                     <li
                       key={i}
                       className="font-mono text-eyebrow uppercase text-fg-muted"
@@ -84,6 +86,7 @@ export default function PartnersPage() {
                     </li>
                   ))}
                 </ul>
+                )}
               </article>
             ))}
           </div>

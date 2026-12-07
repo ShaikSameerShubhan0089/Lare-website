@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { visibleStories as caseStudies, storiesLive } from "@/content/availability";
-import { companies } from "@/content/group";
+import { companyName } from "@/content/group";
 import { StoryResults } from "@/components/shared/StoryResults";
 import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { PageHero } from "@/components/ui/PageHero";
@@ -70,7 +70,7 @@ export default function CaseStudiesPage() {
                     </span>
                     <UnverifiedBadge item={study} className="mt-1.5" />
                   </td>
-                  <td>{companies[study.company].name}</td>
+                  <td>{companyName(study.company)}</td>
                   <td>{study.sector}</td>
                   <td>{study.service}</td>
                   <td>{study.year}</td>
@@ -102,7 +102,7 @@ export default function CaseStudiesPage() {
                   className="group flex h-full flex-col bg-surface p-8 transition-colors hover:bg-canvas"
                 >
                   <span className="mb-3 font-mono text-eyebrow uppercase text-fg-muted">
-                    {companies[study.company].name}
+                    {companyName(study.company)}
                   </span>
                   <div className="flex items-center justify-between gap-3">
                     <span className="badge">{study.service}</span>

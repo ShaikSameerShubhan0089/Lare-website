@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { visibleStories, getVisibleStory } from "@/content/availability";
-import { companies } from "@/content/group";
+import { companyName } from "@/content/group";
 import { needsLabel, shown } from "@/lib/verified";
 import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { PageHero } from "@/components/ui/PageHero";
@@ -56,7 +56,7 @@ export default async function CaseStudyPage({ params }: Params) {
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
             {[
-              ["Company", companies[study.company].name],
+              ["Company", companyName(study.company)],
               ["Client", study.client],
               ["Sector", study.sector],
               ["Service", study.service],
@@ -141,7 +141,7 @@ export default async function CaseStudyPage({ params }: Params) {
               >
                 <span className="badge">{other.service}</span>
                 <span className="mt-3 block font-mono text-eyebrow uppercase text-fg-muted">
-                  {companies[other.company].name}
+                  {companyName(other.company)}
                 </span>
                 <h3 className="mt-4 font-display text-lg leading-snug transition-colors group-hover:text-accent">
                   {other.title}

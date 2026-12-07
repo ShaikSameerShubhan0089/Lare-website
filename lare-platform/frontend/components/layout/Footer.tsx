@@ -67,12 +67,13 @@ const columns = allColumns.map((col) => ({
   links: col.links.filter((l) => isRouteLive(l.href)),
 }));
 
+/** Each profile appears only once a real URL is in content/site.ts. */
 const social = [
-  { label: "LinkedIn", href: site.social.linkedin },
-  { label: "X", href: site.social.x },
-  { label: "YouTube", href: site.social.youtube },
-  { label: "Instagram", href: site.social.instagram },
-];
+  { label: "LinkedIn", href: confirmed(site.social.linkedin) },
+  { label: "X", href: confirmed(site.social.x) },
+  { label: "YouTube", href: confirmed(site.social.youtube) },
+  { label: "Instagram", href: confirmed(site.social.instagram) },
+].filter((s): s is { label: string; href: string } => !!s.href);
 
 // The subsidiary phone in content/site.ts is a placeholder, so it is not shown.
 const parentPhone = confirmed(parent.phone);

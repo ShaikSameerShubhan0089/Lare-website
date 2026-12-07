@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cloudMeta } from "@/lib/metadata";
 import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -9,12 +10,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = cloudMeta({
   title: "Government & Institutional Programmes",
   description:
     "CITD Hyderabad, MSME RAMP and state skill missions — public programmes delivered to public reporting standards.",
-  alternates: { canonical: "/cloud-solutions/programs" },
-};
+  path: "/cloud-solutions/programs",
+});
 
 export default function ProgramsPage() {
   return (

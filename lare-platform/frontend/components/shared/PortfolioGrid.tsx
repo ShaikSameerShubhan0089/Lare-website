@@ -66,7 +66,7 @@ export function PortfolioGrid() {
               <p className="prose-editorial mt-4 flex-1 text-caption">{project.body}</p>
 
               {/* Delivering company appears only once confirmed. */}
-              <CompanyLabel company={project.deliveredBy} className="mt-4" />
+              <CompanyLabel company={project.company} className="mt-4" />
               <UnverifiedBadge item={project} className="mt-4" />
 
               <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-hairline pt-4">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
@@ -79,15 +80,17 @@ export default function ContactPage() {
                 {site.email}
               </a>
             </li>
-            <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
-              <a
-                href={`tel:${site.phone.replace(/\s/g, "")}`}
-                className="text-sm transition-colors hover:text-accent"
-              >
-                {site.phone}
-              </a>
-            </li>
+            {real(site.phone) && (
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  className="text-sm transition-colors hover:text-accent"
+                >
+                  {site.phone}
+                </a>
+              </li>
+            )}
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
               <span className="text-sm text-fg-muted">

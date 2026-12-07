@@ -24,7 +24,7 @@ const CARDS: Card[] = [
   },
   {
     name: "Workshops",
-    line: "Hands-on technical sessions for students and faculty — cloud, data and AI tools.",
+    line: "Hands-on technical workshops for students and faculty.",
   },
   {
     name: "Internships",

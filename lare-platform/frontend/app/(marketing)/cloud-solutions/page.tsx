@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cloudMeta } from "@/lib/metadata";
 import { Hero } from "@/components/home/Hero";
 import { AudienceMarquee } from "@/components/home/AudienceMarquee";
 import { TheChain } from "@/components/home/TheChain";
@@ -15,22 +16,17 @@ import { CTABand } from "@/components/ui/CTABand";
  * in the group-website restructure; the parent's homepage now owns `/`.
  */
 export const metadata: Metadata = {
-  // `absolute` bypasses the layout's "%s | LARE" template.
+  // Absolute: the section page carries the full brand line, not "%s | …".
+  ...cloudMeta({
+    description:
+      "We prepare students, empower institutions and enable employers. Training, workshops, internships, recruitment and government programmes.",
+    path: "/cloud-solutions",
+    socialTitle:
+      "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
+  }),
   title: {
     absolute:
       "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
-  },
-  description:
-    "We prepare students, empower institutions and enable employers. Training, workshops, internships, recruitment and government programmes.",
-  alternates: { canonical: "/cloud-solutions" },
-  openGraph: {
-    type: "website",
-    url: "/cloud-solutions",
-    siteName: "LARE Cloud Solutions",
-    title: "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
-    description:
-      "We prepare students, empower institutions and enable employers. Training, workshops, internships, recruitment and government programmes.",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "LARE Cloud Solutions" }],
   },
 };
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
+import { cloudMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -20,11 +22,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const event = getEvent(slug);
   if (!event) return { title: "Event not found" };
 
-  return {
+  return cloudMeta({
     title: event.title,
     description: event.summary,
-    alternates: { canonical: `/cloud-solutions/events/${event.slug}` },
-  };
+    path: `/cloud-solutions/events/${event.slug}`,
+  });
 }
 
 export default async function EventPage({ params }: Params) {
@@ -53,7 +55,9 @@ export default async function EventPage({ params }: Params) {
               ["For", event.audience],
               ["Seats", String(event.seats)],
               ["Fee", event.fee],
-            ].map(([k, v]) => (
+            ]
+              .filter(([, v]) => real(v))
+              .map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
                 <dt className="font-mono text-eyebrow uppercase text-fg-muted">{k}</dt>
                 <dd className="text-right text-caption">{v}</dd>

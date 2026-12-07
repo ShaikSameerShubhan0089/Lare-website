@@ -23,7 +23,7 @@ export const site = {
     "LARE Cloud Solutions is an industry-academia technology company. We build the platforms, run the training, and operate the hiring infrastructure that connects Indian classrooms to Indian industry.",
   url: "https://lareitcloudsolutions.com",
   email: "info.market@lareitcloudsolutions.com",
-  phone: "+91 00000 00000", // @placeholder — not listed publicly
+  phone: "[PHONE]", // not listed publicly — hidden until supplied
   // Registered address, per the company LinkedIn profile.
   address: {
     line1: "19-11-530/2, opp. Hosanna Ministries",
@@ -31,11 +31,15 @@ export const site = {
     country: "IN",
   },
   founded: 2024,
+  /**
+   * Real profile URLs only. A [BRACKETED] value is hidden everywhere (footer,
+   * structured data) by `confirmed()` until the company supplies the link.
+   */
   social: {
-    linkedin: "https://linkedin.com/company/lare-it-cloud-solutions", // @placeholder
-    x: "https://x.com/lare_it", // @placeholder
-    youtube: "https://youtube.com/@lare-it", // @placeholder
-    instagram: "https://instagram.com/lare.it", // @placeholder
+    linkedin: "[LINKEDIN_URL]",
+    x: "[X_URL]",
+    youtube: "[YOUTUBE_URL]",
+    instagram: "[INSTAGRAM_URL]",
   },
 } as const;
 

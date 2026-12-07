@@ -1,5 +1,5 @@
 import type { Verifiable } from "@/lib/verified";
-import type { CompanyKey } from "./group";
+import type { CompanyAssignment } from "./group";
 /**
  * About LARE — story, values, leadership, milestones, partners, portfolio, research.
  * TODO-CONTENT: every name, date, award and client reference here is @placeholder.
@@ -186,21 +186,24 @@ export type PortfolioItem = {
   year: string;
   body: string;
   stack: string[];
-  /** Which company delivered it. Unset until confirmed — never assume the parent. */
-  deliveredBy?: CompanyKey;
+  /**
+   * Which company delivered it. "unconfirmed" until the company confirms it —
+   * never assume the parent. Production needs this AND verified = true.
+   */
+  company: CompanyAssignment;
 } & Verifiable;
 
 /** @placeholder — projects are representative of the work, anonymised. */
 export const portfolio: PortfolioItem[] = [
-  { title: "Placement readiness platform", category: "LMS", sector: "Education", year: "2024", body: "Campus-wide readiness scoring and cohort management for a multi-branch engineering institution.", stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis"] },
-  { title: "Multi-centre assessment engine", category: "Recruitment", sector: "Government", year: "2024", body: "Proctored assessment across eleven district centres with offline resilience and biometric attendance.", stack: ["React", "Python", "Docker", "S3"] },
-  { title: "MSME production scheduling", category: "Automation", sector: "Manufacturing", year: "2025", body: "Replaced a whiteboard scheduling process for a 40-person component manufacturer under RAMP.", stack: ["Django", "PostgreSQL", "Celery"] },
-  { title: "Grounded AI mentor", category: "AI", sector: "Education", year: "2025", body: "Retrieval-grounded assistant constrained to a student's own coursework, with refusal behaviour for submittable output.", stack: ["Claude API", "pgvector", "FastAPI"] },
-  { title: "Hospital roster automation", category: "Healthcare", sector: "Healthcare", year: "2023", body: "Shift rostering and compliance tracking for a multi-speciality hospital group.", stack: ["Node.js", "MySQL", "React"] },
-  { title: "Departmental ERP modernisation", category: "ERP", sector: "Government", year: "2023", body: "Phased migration of a legacy departmental system, each phase delivering standalone value.", stack: ["Java", "Oracle", "Angular"] },
-  { title: "Cluster analytics dashboard", category: "Data", sector: "MSME", year: "2025", body: "Shared supply-chain visibility across an MSME cluster of nineteen businesses.", stack: ["dbt", "BigQuery", "Metabase"] },
-  { title: "Field-force mobile app", category: "Mobile", sector: "Services", year: "2024", body: "Offline-first field data capture for teams working outside network coverage.", stack: ["React Native", "SQLite", "FastAPI"] },
-  { title: "Cloud landing zone", category: "Cloud", sector: "Enterprise", year: "2024", body: "Multi-account AWS landing zone with cost guardrails and centralised logging.", stack: ["AWS", "Terraform", "CloudWatch"] },
+  { title: "Placement readiness platform", category: "LMS", sector: "Education", year: "2024", body: "Campus-wide readiness scoring and cohort management for a multi-branch engineering institution.", company: "unconfirmed", stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis"] },
+  { title: "Multi-centre assessment engine", category: "Recruitment", sector: "Government", year: "2024", body: "Proctored assessment across eleven district centres with offline resilience and biometric attendance.", company: "unconfirmed", stack: ["React", "Python", "Docker", "S3"] },
+  { title: "MSME production scheduling", category: "Automation", sector: "Manufacturing", year: "2025", body: "Replaced a whiteboard scheduling process for a 40-person component manufacturer under RAMP.", company: "unconfirmed", stack: ["Django", "PostgreSQL", "Celery"] },
+  { title: "Grounded AI mentor", category: "AI", sector: "Education", year: "2025", body: "Retrieval-grounded assistant constrained to a student's own coursework, with refusal behaviour for submittable output.", company: "unconfirmed", stack: ["Claude API", "pgvector", "FastAPI"] },
+  { title: "Hospital roster automation", category: "Healthcare", sector: "Healthcare", year: "2023", body: "Shift rostering and compliance tracking for a multi-speciality hospital group.", company: "unconfirmed", stack: ["Node.js", "MySQL", "React"] },
+  { title: "Departmental ERP modernisation", category: "ERP", sector: "Government", year: "2023", body: "Phased migration of a legacy departmental system, each phase delivering standalone value.", company: "unconfirmed", stack: ["Java", "Oracle", "Angular"] },
+  { title: "Cluster analytics dashboard", category: "Data", sector: "MSME", year: "2025", body: "Shared supply-chain visibility across an MSME cluster of nineteen businesses.", company: "unconfirmed", stack: ["dbt", "BigQuery", "Metabase"] },
+  { title: "Field-force mobile app", category: "Mobile", sector: "Services", year: "2024", body: "Offline-first field data capture for teams working outside network coverage.", company: "unconfirmed", stack: ["React Native", "SQLite", "FastAPI"] },
+  { title: "Cloud landing zone", category: "Cloud", sector: "Enterprise", year: "2024", body: "Multi-account AWS landing zone with cost guardrails and centralised logging.", company: "unconfirmed", stack: ["AWS", "Terraform", "CloudWatch"] },
 ];
 
 export const researchAreas = [

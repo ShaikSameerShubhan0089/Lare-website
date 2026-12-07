@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cloudMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/content/services";
@@ -7,12 +8,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = cloudMeta({
   title: "Services",
   description:
     "Industry training, internships, recruitment and consulting — four capabilities that stand alone and reinforce one another.",
-  alternates: { canonical: "/cloud-solutions/services" },
-};
+  path: "/cloud-solutions/services",
+});
 
 const audienceRoutes = [
   { audience: "You run a college or university", need: "Placement readiness across a batch", href: "/cloud-solutions/services/training", label: "Industry Training" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { roadmap, products } from "@/content/products";
@@ -46,9 +47,11 @@ export default function RoadmapPage() {
 
                   <div className="md:col-span-2">
                     <span className="badge">{item.status}</span>
-                    <p className="mt-2 font-mono text-eyebrow uppercase text-fg-muted">
-                      Target {item.eta}
-                    </p>
+                    {real(item.eta) && (
+                      <p className="mt-2 font-mono text-eyebrow uppercase text-fg-muted">
+                        Target {item.eta}
+                      </p>
+                    )}
                   </div>
 
                   <div className="md:col-span-7">

@@ -8,9 +8,12 @@ import { CompanyLabel } from "@/components/shared/CompanyLabel";
 import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import type { HomeSectionProps } from "./types";
 
-/** Projects that may appear on the parent's homepage — never ones credited to the subsidiary. */
+/**
+ * Projects on the parent's homepage: never ones credited to the subsidiary.
+ * In production only confirmed-parent projects pass the gate at all.
+ */
 export const homeProjects = visibleProjects
-  .filter((p) => p.deliveredBy !== "cloud-solutions")
+  .filter((p) => p.company !== "cloud-solutions")
   .slice(0, 3);
 
 /**
@@ -48,7 +51,7 @@ export function SelectedProjects({ index, tone }: HomeSectionProps) {
               <h3 className="mt-4 font-display text-xl font-semibold leading-snug">{p.title}</h3>
               <p className="mt-1.5 font-mono text-eyebrow uppercase text-fg-muted">{p.sector}</p>
               <p className="mt-4 flex-1 text-caption text-fg-muted">{p.body}</p>
-              <CompanyLabel company={p.deliveredBy} className="mt-4" />
+              <CompanyLabel company={p.company} className="mt-4" />
               <UnverifiedBadge item={p} className="mt-4" />
               <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
                 {p.stack.map((s) => (

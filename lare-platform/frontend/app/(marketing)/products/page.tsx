@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
 import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
@@ -308,7 +309,7 @@ export default function ProductsPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="badge">{item.status}</span>
                   <span className="font-mono text-eyebrow uppercase text-fg-muted">
-                    {item.eta}
+                    {real(item.eta)}
                   </span>
                 </div>
                 <h3 className="mt-4 font-display text-lg">{item.name}</h3>

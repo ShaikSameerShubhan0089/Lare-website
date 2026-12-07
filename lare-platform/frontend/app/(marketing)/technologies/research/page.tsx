@@ -98,10 +98,7 @@ export default function ResearchPage() {
               rather show an empty section than pad it. When there is something worth
               citing it will appear here with a link to the original.
             </p>
-            <p className="mt-4 font-mono text-eyebrow uppercase text-fg-muted">
-              {publications.length} placeholder{publications.length === 1 ? "" : "s"} in
-              the content registry
-            </p>
+
           </div>
         </div>
       </section>

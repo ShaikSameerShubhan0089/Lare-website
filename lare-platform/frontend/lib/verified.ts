@@ -33,6 +33,25 @@ export function shown<T extends Verifiable>(items: readonly T[]): T[] {
   return items.filter(isShown);
 }
 
+/**
+ * Stories and projects need two confirmations before production shows them:
+ * verified = true AND a confirmed company (not "unconfirmed"). Development
+ * shows them regardless, labelled.
+ */
+export function isPublishable(item: Verifiable & { company?: string }): boolean {
+  if (item.hold) return false;
+  if (SHOW_UNVERIFIED) return true;
+  return item.verified === true && !!item.company && item.company !== "unconfirmed";
+}
+
+export function publishable<T extends Verifiable & { company?: string }>(items: readonly T[]): T[] {
+  return items.filter(isPublishable);
+}
+
+/** Visible, but missing verification or a confirmed company — needs the label. */
+export const needsCompanyLabel = (item: Verifiable & { company?: string }) =>
+  isPublishable(item) && (item.verified !== true || !item.company || item.company === "unconfirmed");
+
 /** True when an item is visible but not confirmed — i.e. it needs the label. */
 export const needsLabel = (item: Verifiable) => isShown(item) && item.verified !== true;
 

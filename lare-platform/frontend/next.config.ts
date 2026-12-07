@@ -58,7 +58,8 @@ const nextConfig: NextConfig = {
       ["/services/:path*", "/cloud-solutions/services/:path*"],
       ["/programs/:path*", "/cloud-solutions/programs/:path*"],
       ["/events/:path*", "/cloud-solutions/events/:path*"],
-      ["/portfolio", "/technologies/portfolio"],
+      // /portfolio is handled in middleware.ts: its target depends on whether
+      // the portfolio currently has publishable projects.
       ["/research", "/technologies/research"],
     ];
     return moved.map(([source, destination]) => ({ source, destination, statusCode: 301 }));

@@ -3,13 +3,13 @@
  * Navigation, sitemap, search and pages read these instead of the raw lists,
  * so a hidden item never leaks through a link, an index or a count.
  */
-import { shown } from "@/lib/verified";
+import { publishable, shown } from "@/lib/verified";
 import { caseStudies, testimonials } from "./knowledge";
 import { portfolio } from "./company";
 
-export const visibleStories = shown(caseStudies);
+export const visibleStories = publishable(caseStudies);
 export const visibleTestimonials = shown(testimonials);
-export const visibleProjects = shown(portfolio);
+export const visibleProjects = publishable(portfolio);
 
 export const storiesLive = visibleStories.length > 0;
 export const projectsLive = visibleProjects.length > 0;

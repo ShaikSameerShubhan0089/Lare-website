@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { real } from "@/lib/placeholder";
 import { shown } from "@/lib/verified";
 import { ArrowRight, Check } from "lucide-react";
 import * as Icons from "lucide-react";
@@ -314,14 +315,17 @@ export function ProductPageTemplate({ product }: { product: Product }) {
 
                 <p className="mt-2 text-caption text-fg-muted">{tier.summary}</p>
 
-                <p className="mt-8">
-                  <span className="font-display text-5xl font-bold leading-none">
-                    {tier.price}
-                  </span>
-                  <span className="ml-2 font-mono text-eyebrow uppercase text-fg-subtle">
-                    {tier.unit}
-                  </span>
-                </p>
+                {/* Unpriced tiers ("₹—") show no figure until a real price exists */}
+                {real(tier.price) && (
+                  <p className="mt-8">
+                    <span className="font-display text-5xl font-bold leading-none">
+                      {tier.price}
+                    </span>
+                    <span className="ml-2 font-mono text-eyebrow uppercase text-fg-subtle">
+                      {tier.unit}
+                    </span>
+                  </p>
+                )}
 
                 <ul className="mt-8 flex-1 space-y-3 border-t border-hairline pt-7">
                   {tier.includes.map((inc) => (

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
+import { cloudMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin, Users } from "lucide-react";
 import { events } from "@/content/knowledge";
@@ -8,12 +10,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = cloudMeta({
   title: "Events",
   description:
     "Bootcamps, hackathons, workshops, seminars and faculty development programmes run by LARE.",
-  alternates: { canonical: "/cloud-solutions/events" },
-};
+  path: "/cloud-solutions/events",
+});
 
 export default function EventsPage() {
   const sorted = [...events].sort(
@@ -99,12 +101,14 @@ export default function EventsPage() {
                           </dt>
                           <dd className="text-right text-caption">{event.seats}</dd>
                         </div>
-                        <div className="flex items-start justify-between gap-4 py-3">
-                          <dt className="font-mono text-eyebrow uppercase text-fg-muted">
-                            Fee
-                          </dt>
-                          <dd className="text-right text-caption">{event.fee}</dd>
-                        </div>
+                        {real(event.fee) && (
+                          <div className="flex items-start justify-between gap-4 py-3">
+                            <dt className="font-mono text-eyebrow uppercase text-fg-muted">
+                              Fee
+                            </dt>
+                            <dd className="text-right text-caption">{event.fee}</dd>
+                          </div>
+                        )}
                         <div className="flex items-start justify-between gap-4 py-3">
                           <dt className="font-mono text-eyebrow uppercase text-fg-muted">
                             For

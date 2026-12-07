@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { real } from "@/lib/placeholder";
 import { FileText, Lock } from "lucide-react";
 import { downloads } from "@/content/knowledge";
 import { PageHero } from "@/components/ui/PageHero";
@@ -48,7 +49,7 @@ export default function DownloadsPage() {
 
                   <h2 className="mt-5 font-display text-lg leading-snug">{doc.title}</h2>
                   <p className="mt-1 font-mono text-eyebrow uppercase text-fg-muted">
-                    {doc.kind} · {doc.format} · {doc.size}
+                    {[doc.kind, doc.format, real(doc.size)].filter(Boolean).join(" · ")}
                   </p>
                   <p className="prose-editorial mt-3 flex-1 text-caption">{doc.body}</p>
 
