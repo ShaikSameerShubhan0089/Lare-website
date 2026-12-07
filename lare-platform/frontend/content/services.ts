@@ -1,3 +1,4 @@
+import type { VerifiableStat } from "@/lib/verified";
 /**
  * LARE Cloud Solutions service pillars. Each drives its own route under
  * /cloud-solutions/services. Software and engineering work lives in technologies.ts.
@@ -23,7 +24,7 @@ export type Service = {
   approach: string[];
   offerings: ServiceOffering[];
   audiences: string[];
-  outcomes: { value: number; suffix?: string; label: string; note?: string }[];
+  outcomes: VerifiableStat[];
   faqs: { q: string; a: string }[];
 };
 
@@ -190,7 +191,7 @@ export const services: Service[] = [
     ],
     audiences: ["Students", "Colleges", "Placement cells", "Enterprises hosting interns"],
     outcomes: [
-      { value: 2800, suffix: "+", label: "Interns placed", note: "@placeholder" },
+      { value: 2800, suffix: "+", label: "Interns placed", hold: true },
       { value: 1, suffix: ":6", label: "Supervision ratio", note: "Reviewer to intern" },
       { value: 100, suffix: "%", label: "Produce a portfolio artefact" },
       { value: 34, suffix: "%", label: "Convert to an offer", note: "Where a host is involved" },

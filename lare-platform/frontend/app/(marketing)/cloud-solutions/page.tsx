@@ -5,7 +5,7 @@ import { TheChain } from "@/components/home/TheChain";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { PlatformsShowcase } from "@/components/home/PlatformsShowcase";
 import { ProgramsSection } from "@/components/home/ProgramsSection";
-import { OutcomesSection } from "@/components/home/OutcomesSection";
+import { OutcomesSection, cloudStories } from "@/components/home/OutcomesSection";
 import { PortalsSection } from "@/components/home/PortalsSection";
 import { KnowledgePreview } from "@/components/home/KnowledgePreview";
 import { CTABand } from "@/components/ui/CTABand";
@@ -23,6 +23,15 @@ export const metadata: Metadata = {
   description:
     "We prepare students, empower institutions and enable employers. Training, workshops, internships, recruitment and government programmes.",
   alternates: { canonical: "/cloud-solutions" },
+  openGraph: {
+    type: "website",
+    url: "/cloud-solutions",
+    siteName: "LARE Cloud Solutions",
+    title: "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
+    description:
+      "We prepare students, empower institutions and enable employers. Training, workshops, internships, recruitment and government programmes.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "LARE Cloud Solutions" }],
+  },
 };
 
 /**
@@ -39,9 +48,14 @@ export default function CloudSolutionsPage() {
       <ServicesOverview />
       <PlatformsShowcase />
       <ProgramsSection />
+      {/* With no publishable stories, Outcomes drops out: Portals moves up a
+          number and takes the dark band so three light bands never stack. */}
       <OutcomesSection />
-      <PortalsSection />
-      <KnowledgePreview />
+      <PortalsSection
+        index={cloudStories.length ? 6 : 5}
+        tone={cloudStories.length ? "light" : "dark"}
+      />
+      <KnowledgePreview index={cloudStories.length ? 7 : 6} />
       <CTABand />
     </>
   );

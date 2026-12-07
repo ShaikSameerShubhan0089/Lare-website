@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { technologies, techOfferings } from "@/content/technologies";
 import { parent } from "@/content/site";
+import { projectsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -43,9 +44,11 @@ export default function TechnologiesPage() {
                 </>
               }
             />
-            <Link href="/technologies/portfolio" className="btn-secondary">
-              See our work
-            </Link>
+            {projectsLive && (
+              <Link href="/technologies/portfolio" className="btn-secondary">
+                See our work
+              </Link>
+            )}
           </>
         }
         aside={

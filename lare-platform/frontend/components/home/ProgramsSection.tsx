@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shown } from "@/lib/verified";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { programs } from "@/content/programs";
 import { Section } from "@/components/ui/Section";
@@ -40,11 +41,13 @@ export function ProgramsSection() {
               <p className="mt-2 text-caption font-medium text-accent">{program.partner}</p>
               <p className="mt-5 flex-1 text-body text-fg-muted">{program.summary}</p>
 
-              <div className="mt-8 grid grid-cols-2 gap-6 border-t border-hairline pt-6">
-                {program.outcomes.slice(0, 2).map((o) => (
-                  <StatCounter key={o.label} {...o} note={undefined} size="sm" />
-                ))}
-              </div>
+              {shown(program.outcomes).length > 0 && (
+                <div className="mt-8 grid grid-cols-2 gap-6 border-t border-hairline pt-6">
+                  {shown(program.outcomes).slice(0, 2).map((o) => (
+                    <StatCounter key={o.label} {...o} note={undefined} size="sm" />
+                  ))}
+                </div>
+              )}
 
               <Link href={program.href} className="link-arrow mt-6">
                 Read more

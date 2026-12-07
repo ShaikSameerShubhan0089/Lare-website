@@ -1,3 +1,5 @@
+import type { Verifiable, VerifiableStat } from "@/lib/verified";
+import type { CompanyKey } from "./group";
 /**
  * Knowledge Center — blog, case studies, downloads — plus events and success stories.
  * TODO-CONTENT: all articles, quotes, figures and files are @placeholder.
@@ -135,9 +137,15 @@ export type CaseStudy = {
   year: string;
   challenge: string;
   approach: string[];
-  results: { value: number; suffix?: string; label: string }[];
-  quote?: { text: string; attribution: string };
-};
+  results: VerifiableStat[];
+  /** `hold` keeps placeholder quotes off the site in every environment. */
+  quote?: { text: string; attribution: string; hold?: boolean };
+  /**
+   * Which group company the story belongs to. Proposed, pending confirmation —
+   * shown as a label wherever the story appears.
+   */
+  company: CompanyKey;
+} & Verifiable;
 
 /** @placeholder — all clients anonymised, all figures invented pending verification. */
 export const caseStudies: CaseStudy[] = [
@@ -147,6 +155,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Engineering institution, Telangana",
     sector: "Higher education",
     service: "LARE LMS",
+    company: "cloud-solutions",
     year: "2025",
     challenge:
       "The placement cell was assembling readiness data by hand from eleven departments, each using a different format. By the time the picture was complete, the season had started.",
@@ -165,6 +174,7 @@ export const caseStudies: CaseStudy[] = [
     quote: {
       text: "Placeholder quote pending client approval. Replace with a real, attributable statement.",
       attribution: "Head of Training & Placement — name pending",
+      hold: true,
     },
   },
   {
@@ -173,6 +183,7 @@ export const caseStudies: CaseStudy[] = [
     client: "State skill mission",
     sector: "Government",
     service: "LARE Drive",
+    company: "cloud-solutions",
     year: "2025",
     challenge:
       "A single-day assessment across eleven district centres with unreliable connectivity at four of them, and an audit requirement that every attempt be evidenced.",
@@ -194,7 +205,9 @@ export const caseStudies: CaseStudy[] = [
     title: "One bottleneck, removed",
     client: "Component manufacturer, 40 staff",
     sector: "MSME manufacturing",
-    service: "Consulting · RAMP",
+    service: "Software development · RAMP",
+    // Software work — never placed under Cloud Solutions.
+    company: "parent",
     year: "2025",
     challenge:
       "Production scheduling lived on a whiteboard and in the owner's head. Orders were missed when he travelled. Previous advice had been to implement a full ERP, which stalled at data migration.",
@@ -217,6 +230,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Autonomous engineering college",
     sector: "Higher education",
     service: "LARE Drive",
+    company: "cloud-solutions",
     year: "2024",
     challenge:
       "Thirty-one drives across a single season, each recruiter using their own assessment tool, and no consolidated view of student participation or outcomes.",
@@ -392,8 +406,8 @@ export const getEvent = (slug: string) => events.find((e) => e.slug === slug);
 
 /** @placeholder — every testimonial requires written consent before publication. */
 export const testimonials = [
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a student.", name: "Name pending", role: "Student", org: "Institution pending" },
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a placement officer.", name: "Name pending", role: "Head of Training & Placement", org: "Institution pending" },
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a recruiter.", name: "Name pending", role: "Talent Acquisition Lead", org: "Company pending" },
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a programme stakeholder.", name: "Name pending", role: "Programme Officer", org: "Department pending" },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a student.", name: "Name pending", role: "Student", org: "Institution pending", hold: true },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a placement officer.", name: "Name pending", role: "Head of Training & Placement", org: "Institution pending", hold: true },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a recruiter.", name: "Name pending", role: "Talent Acquisition Lead", org: "Company pending", hold: true },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a programme stakeholder.", name: "Name pending", role: "Programme Officer", org: "Department pending", hold: true },
 ];

@@ -5,13 +5,16 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function PortalsSection() {
+export function PortalsSection({
+  index = 6,
+  tone = "light",
+}: { index?: number; tone?: "light" | "dark" } = {}) {
   const publicPortals = portals.filter((p) => !p.internal);
 
   return (
-    <Section tone="light" backdrop="mesh">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={6}
+        index={index}
         label="Portals"
         title="Already working with us?"
         intro="The marketing site ends here. Everything past this point is the product."

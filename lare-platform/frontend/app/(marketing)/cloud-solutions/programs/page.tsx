@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { programs, collaborationTypes } from "@/content/programs";
@@ -75,11 +76,13 @@ export default function ProgramsPage() {
                     <div className="lg:col-span-7">
                       <p className="prose-editorial">{program.summary}</p>
 
-                      <div className="mt-8 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
-                        {program.outcomes.map((o) => (
-                          <StatCounter key={o.label} {...o} note={undefined} />
-                        ))}
-                      </div>
+                      {shown(program.outcomes).length > 0 && (
+                        <div className="mt-8 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
+                          {shown(program.outcomes).map((o) => (
+                            <StatCounter key={o.label} {...o} note={undefined} />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>

@@ -2,9 +2,10 @@ import { techOfferings } from "./technologies";
 import { services } from "./services";
 import { products, roadmap } from "./products";
 import { programs } from "./programs";
-import { posts, caseStudies, events, downloads } from "./knowledge";
+import { posts, events, downloads } from "./knowledge";
+import { visibleStories, visibleProjects, isRouteLive } from "./availability";
 import { jobs } from "./careers";
-import { portfolio, leadership, milestones } from "./company";
+import { leadership, milestones } from "./company";
 import { portals } from "./site";
 
 export type SearchDoc = {
@@ -19,9 +20,9 @@ export type SearchDoc = {
  * computed once at build time and shipped as a constant — no runtime cost, and
  * no separate index file to keep in sync.
  */
-export const searchIndex: SearchDoc[] = [
+const allDocs: SearchDoc[] = [
   // Static pages
-  { title: "Home", href: "/", section: "Pages", body: "LARE Cloud Solutions industry academia technology company students institutions employers" },
+  { title: "Home", href: "/", section: "Pages", body: "Lare Consulting and Technologies software development engineering applied AI cloud automation data group LARE Cloud Solutions" },
   { title: "About LARE", href: "/about", section: "Company", body: "Company story vision mission values why we exist how we work" },
   { title: "Leadership", href: "/about/leadership", section: "Company", body: "Leadership team executives founders management" },
   { title: "Milestones", href: "/about/milestones", section: "Company", body: "Company journey timeline history growth" },
@@ -103,7 +104,7 @@ export const searchIndex: SearchDoc[] = [
     section: "Blog",
     body: `${p.standfirst} ${p.category}`,
   })),
-  ...caseStudies.map((c) => ({
+  ...visibleStories.map((c) => ({
     title: c.title,
     href: `/success-stories/${c.slug}`,
     section: "Case studies",
@@ -127,7 +128,7 @@ export const searchIndex: SearchDoc[] = [
     section: "Downloads",
     body: `${d.kind} ${d.format} ${d.body}`,
   })),
-  ...portfolio.map((p) => ({
+  ...visibleProjects.map((p) => ({
     title: p.title,
     href: "/technologies/portfolio",
     section: "Portfolio",
@@ -152,6 +153,9 @@ export const searchIndex: SearchDoc[] = [
     body: m.body,
   })),
 ];
+
+/** Search never surfaces a withdrawn page or an unverified item. */
+export const searchIndex: SearchDoc[] = allDocs.filter((d) => isRouteLive(d.href));
 
 /**
  * Token-AND scoring: a document must contain every token, ranked by where the

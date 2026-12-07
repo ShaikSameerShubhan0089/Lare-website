@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { caseStudies, testimonials } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visibleStories, visibleTestimonials, storiesLive } from "@/content/availability";
+import { CompanyLabel } from "@/components/shared/CompanyLabel";
+import { StoryResults } from "@/components/shared/StoryResults";
+import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,7 +18,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/success-stories" },
 };
 
+/**
+ * Shared page: stories from both companies, each labelled. Only stories that pass
+ * the verification gate appear; with none, the page 404s and every link to it
+ * (nav, footer, sitemap, search) is withdrawn.
+ */
 export default function SuccessStoriesPage() {
+  if (!storiesLive) notFound();
+  const count = visibleStories.length;
+
   return (
     <>
       <PageHero
@@ -29,11 +41,11 @@ export default function SuccessStoriesPage() {
           <SectionHeader
             index={1}
             label="Case studies"
-            title="Four engagements, in detail."
+            title={count === 1 ? "One engagement, in detail." : `${count} engagements, in detail.`}
           />
 
           <div className="space-y-px bg-hairline">
-            {caseStudies.map((study, i) => (
+            {visibleStories.map((study, i) => (
               <Reveal key={study.slug} delay={Math.min(i, 4) * 0.05}>
                 <Link
                   href={`/success-stories/${study.slug}`}
@@ -42,7 +54,9 @@ export default function SuccessStoriesPage() {
                   <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
                     <div className="lg:col-span-5">
                       <div className="flex flex-wrap items-center gap-3">
+                        <CompanyLabel company={study.company} className="w-full" />
                         <span className="badge">{study.service}</span>
+                        <UnverifiedBadge item={study} />
                         <span className="font-mono text-eyebrow uppercase text-fg-muted">
                           {study.sector} · {study.year}
                         </span>
@@ -62,22 +76,10 @@ export default function SuccessStoriesPage() {
                     <div className="lg:col-span-7">
                       <p className="prose-editorial">{study.challenge}</p>
 
-                      <dl className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-hairline pt-7 sm:grid-cols-4">
-                        {study.results.map((r) => (
-                          <div key={r.label}>
-                            <dt className="sr-only">{r.label}</dt>
-                            <dd>
-                              <span className="nums-tabular block font-display text-2xl leading-none">
-                                {r.value.toLocaleString("en-IN")}
-                                {r.suffix ?? ""}
-                              </span>
-                              <span className="mt-2 block border-t border-hairline pt-2 font-mono text-eyebrow uppercase text-fg-muted">
-                                {r.label}
-                              </span>
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
+                      <StoryResults
+                        results={study.results}
+                        className="mt-8 gap-x-8 border-hairline pt-7 sm:grid-cols-4"
+                      />
                     </div>
                   </div>
                 </Link>
@@ -87,6 +89,7 @@ export default function SuccessStoriesPage() {
         </div>
       </section>
 
+      {visibleTestimonials.length > 0 && (
       <section className="surface-dark noise">
         <div className="container-grid py-20 md:py-section">
           <Reveal className="mb-12">
@@ -100,7 +103,7 @@ export default function SuccessStoriesPage() {
           </Reveal>
 
           <div className="grid grid-cols-1 gap-px bg-canvas/15 md:grid-cols-2">
-            {testimonials.map((t, i) => (
+            {visibleTestimonials.map((t, i) => (
               <Reveal key={i} delay={i * 0.06}>
                 <figure className="flex h-full flex-col bg-surface p-8">
                   <blockquote className="flex-1">
@@ -120,6 +123,7 @@ export default function SuccessStoriesPage() {
           </div>
         </div>
       </section>
+      )}
 
       <CTABand
         title="Want a reference call?"

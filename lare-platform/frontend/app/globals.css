@@ -56,8 +56,12 @@
 }
 
 /* next-themes dark mode: the light bands become dark too, so the page reads as
-   one continuous dark experience rather than a strobe. */
-.dark {
+   one continuous dark experience rather than a strobe.
+   `.dark .surface-light` must be listed here: `.surface-light` re-declares the
+   full light token set, so without it a light band in dark mode kept navy text
+   and white glass on a dark canvas (unreadable headings, pale cards). */
+.dark,
+.dark .surface-light {
   --canvas: 6 13 31;
   --surface: 15 33 73;
   --surface-raised: 18 41 81;
@@ -196,6 +200,12 @@
     background-image: linear-gradient(100deg, #0a1633 0%, #2b4c93 55%, #4e71b5 100%);
   }
 
+  /* Navy text vanishes on a dark band; there it becomes the gold gradient. */
+  .surface-dark .text-gradient-navy,
+  .dark .text-gradient-navy {
+    background-image: linear-gradient(100deg, #ffde8a 0%, #f5b60d 45%, #ffc94a 100%);
+  }
+
   /* ── Glass ──────────────────────────────────────────────────────────────── */
 
   .glass {
@@ -216,7 +226,9 @@
     @apply -translate-y-1 shadow-lift;
   }
 
-  .surface-dark .glass-hover:hover {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .glass-hover:hover,
+  .dark .glass-hover:hover {
     background-color: rgb(var(--glass-bg) / 0.18);
     @apply -translate-y-1;
   }
@@ -255,7 +267,9 @@
     @apply btn bg-navy-900 text-white shadow-lift hover:-translate-y-0.5 hover:shadow-float;
   }
 
-  .surface-dark .btn-primary {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .btn-primary,
+  .dark .btn-primary {
     @apply bg-gold-500 text-navy-950 shadow-glow hover:bg-gold-400;
   }
 
@@ -276,7 +290,9 @@
            hover:-translate-y-0.5 hover:border-fg-subtle hover:shadow-soft;
   }
 
-  .surface-dark .btn-secondary {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .btn-secondary,
+  .dark .btn-secondary {
     background-color: rgb(var(--glass-bg) / 0.12);
     @apply border-white/20 text-white hover:border-white/40;
   }
@@ -315,7 +331,9 @@
            bg-gold-500/[0.12] px-3 py-1 font-mono text-eyebrow uppercase text-gold-800;
   }
 
-  .surface-dark .badge-accent {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .badge-accent,
+  .dark .badge-accent {
     @apply border-gold-400/40 bg-gold-400/[0.12] text-gold-300;
   }
 

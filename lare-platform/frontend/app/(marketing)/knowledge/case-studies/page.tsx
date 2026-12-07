@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { caseStudies } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visibleStories as caseStudies, storiesLive } from "@/content/availability";
+import { companies } from "@/content/group";
+import { StoryResults } from "@/components/shared/StoryResults";
+import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,7 +18,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/knowledge/case-studies" },
 };
 
+/** Same stories as /success-stories, same gate: no publishable stories, no page. */
 export default function CaseStudiesPage() {
+  if (!storiesLive) notFound();
+
   return (
     <>
       <PageHero
@@ -32,13 +39,14 @@ export default function CaseStudiesPage() {
           <SectionHeader
             index={1}
             label="Studies"
-            title={`${caseStudies.length} engagements.`}
+            title={caseStudies.length === 1 ? "One engagement." : `${caseStudies.length} engagements.`}
           />
 
           <table className="table-editorial">
             <thead>
               <tr>
                 <th scope="col">Engagement</th>
+                <th scope="col">Company</th>
                 <th scope="col">Sector</th>
                 <th scope="col">Service</th>
                 <th scope="col">Year</th>
@@ -60,7 +68,9 @@ export default function CaseStudiesPage() {
                     <span className="mt-1 block text-caption font-normal text-fg-muted">
                       {study.client}
                     </span>
+                    <UnverifiedBadge item={study} className="mt-1.5" />
                   </td>
+                  <td>{companies[study.company].name}</td>
                   <td>{study.sector}</td>
                   <td>{study.service}</td>
                   <td>{study.year}</td>
@@ -91,6 +101,9 @@ export default function CaseStudiesPage() {
                   href={`/success-stories/${study.slug}`}
                   className="group flex h-full flex-col bg-surface p-8 transition-colors hover:bg-canvas"
                 >
+                  <span className="mb-3 font-mono text-eyebrow uppercase text-fg-muted">
+                    {companies[study.company].name}
+                  </span>
                   <div className="flex items-center justify-between gap-3">
                     <span className="badge">{study.service}</span>
                     <span className="font-mono text-eyebrow uppercase text-fg-muted">
@@ -104,22 +117,7 @@ export default function CaseStudiesPage() {
                   <p className="mt-2 text-caption text-fg-muted">{study.client}</p>
                   <p className="prose-editorial mt-4 flex-1">{study.challenge}</p>
 
-                  <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-hairline pt-6">
-                    {study.results.slice(0, 2).map((r) => (
-                      <div key={r.label}>
-                        <dt className="sr-only">{r.label}</dt>
-                        <dd>
-                          <span className="nums-tabular block font-display text-2xl leading-none">
-                            {r.value.toLocaleString("en-IN")}
-                            {r.suffix ?? ""}
-                          </span>
-                          <span className="mt-1.5 block font-mono text-eyebrow uppercase text-fg-muted">
-                            {r.label}
-                          </span>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <StoryResults results={study.results} limit={2} className="mt-7 border-hairline" />
                 </Link>
               </Reveal>
             ))}

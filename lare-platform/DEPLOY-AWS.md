@@ -19,6 +19,28 @@ The API talks to the database many times per request, so every millisecond betwe
 
 ---
 
+## Release note — group-website restructure (release frontend and backend together)
+
+The `group-website` branch moves pages to new URLs (`/services/*` → `/cloud-solutions/services/*`,
+`/services/consulting` → `/technologies`, `/programs/*` and `/events/*` under `/cloud-solutions`,
+`/portfolio` and `/research` under `/technologies`). The chat assistant's suggested links are
+served by the **backend**, so one backend file changed:
+
+| File | Change |
+|---|---|
+| `backend/routes/assistant.py` | Suggested-link URLs updated to the new routes; the "Consulting" link is relabelled "Software & engineering services" and points to `/technologies` |
+
+**Deploy both in the same release.** The old URLs keep working through single-hop 301
+redirects in `frontend/next.config.ts`, so a mismatch will not break anything, but:
+
+- **New backend + old frontend:** assistant links point at routes that don't exist yet → 404s.
+- **Old backend + new frontend:** assistant links go through a redirect instead of directly.
+
+Order: deploy the backend (Step 2), then the frontend (Step 3) straight after, and run the
+Step 5 checks. No database or environment-variable changes are involved.
+
+---
+
 ## Step 0 — Before you deploy (required)
 
 **Résumés and documents currently write to the server's local disk** (`backend/uploads/`, `backend/documents/`). Elastic Beanstalk replaces the instance on every redeploy and every autoscale event, so every CV uploaded would be lost, silently.

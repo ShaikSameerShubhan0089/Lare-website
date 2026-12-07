@@ -1,3 +1,4 @@
+import type { VerifiableStat } from "@/lib/verified";
 /**
  * LARE LMS and LARE Drive — the two shipping platforms.
  * TODO-CONTENT: pricing, screenshots and customer quotes marked @placeholder.
@@ -40,7 +41,7 @@ export type Product = {
   features: Feature[];
   differentiators: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
-  stats: { value: number; suffix?: string; label: string; note?: string }[];
+  stats: VerifiableStat[];
 
   /**
    * Optional beyond this point. Vidya Verse and Sarkari Quest are pre-launch, so
@@ -190,11 +191,11 @@ export const products: Product[] = [
       { q: "Is it accessible?", a: "The student and faculty interfaces target WCAG 2.1 AA — keyboard operable throughout, screen-reader labelled, and tested at 200% zoom. We will share the current conformance report on request, including the gaps we are still working on." },
     ],
 
+    // Subsidiary figures (6 institutions, 13,786+ students, 95% completion)
+    // removed: they belong to LARE Cloud Solutions, not to the product.
+    // Uptime withheld until verified.
     stats: [
-      { value: 6, label: "Partner institutions" },
-      { value: 13786, suffix: "+", label: "Students trained" },
-      { value: 95, suffix: "%", label: "Programme completion" },
-      { value: 99.9, suffix: "%", label: "Uptime", note: "Trailing 12 months" },
+      { value: 99.9, suffix: "%", label: "Uptime", note: "Trailing 12 months", hold: true },
     ],
   },
 

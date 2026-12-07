@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { portfolio } from "@/content/company";
+import { visibleProjects as portfolio } from "@/content/availability";
+import { CompanyLabel } from "@/components/shared/CompanyLabel";
+import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { EmptyState } from "@/components/ui/States";
 import { cn } from "@/lib/utils";
@@ -62,6 +64,10 @@ export function PortfolioGrid() {
                 {project.sector}
               </p>
               <p className="prose-editorial mt-4 flex-1 text-caption">{project.body}</p>
+
+              {/* Delivering company appears only once confirmed. */}
+              <CompanyLabel company={project.deliveredBy} className="mt-4" />
+              <UnverifiedBadge item={project} className="mt-4" />
 
               <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-hairline pt-4">
                 {project.stack.map((s) => (

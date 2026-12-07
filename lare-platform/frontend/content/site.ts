@@ -1,4 +1,6 @@
 import { techOfferings } from "./technologies";
+import type { VerifiableStat } from "@/lib/verified";
+import { isRouteLive } from "./availability";
 
 /**
  * Company-level facts and the navigation tree.
@@ -85,7 +87,7 @@ export const isCloudSolutionsPath = (pathname: string) =>
  * Headline numbers — LARE Cloud Solutions only. Never present these as the
  * parent's figures.
  */
-export const headlineStats = [
+export const headlineStats: VerifiableStat[] = [
   { value: 13786, suffix: "+", label: "Students trained", note: "Across campus and industry programmes" },
   { value: 6, label: "Partner institutions", note: "Engineering, degree and women's colleges" },
   { value: 10, label: "Hiring drives run", note: "Campus and walk-in" },
@@ -127,7 +129,7 @@ const productLinks: NavLink[] = [
   { label: "All products & roadmap", href: "/products" },
 ];
 
-export const navigation: NavItem[] = [
+const allNavigation: NavItem[] = [
   {
     label: "Technologies",
     href: "/technologies",
@@ -230,6 +232,14 @@ export const navigation: NavItem[] = [
     href: "/careers",
   },
 ];
+
+/** Navigation with links to withdrawn (unverified-only) pages removed. */
+export const navigation: NavItem[] = allNavigation.map((item) => ({
+  ...item,
+  columns: item.columns
+    ?.map((col) => ({ ...col, links: col.links.filter((l) => isRouteLive(l.href)) }))
+    .filter((col) => col.links.length > 0),
+}));
 
 /** Portal entry points — the bridge from marketing site to product. */
 export const portals = [

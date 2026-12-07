@@ -3,14 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import type { VerifiableStat } from "@/lib/verified";
+import { UnverifiedBadge } from "./UnverifiedBadge";
 
-export type Stat = {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  label: string;
-  note?: string;
-};
+export type Stat = VerifiableStat;
 
 /** Counts up once on first view. Never loops. */
 export function StatCounter({
@@ -19,6 +15,8 @@ export function StatCounter({
   prefix = "",
   label,
   note,
+  verified,
+  hold,
   className,
   size = "md",
 }: Stat & { className?: string; size?: "sm" | "md" | "lg" }) {
@@ -90,6 +88,8 @@ export function StatCounter({
       <span className="mt-4 font-mono text-eyebrow uppercase text-fg-subtle">{label}</span>
 
       {note && <span className="mt-1.5 text-caption text-fg-subtle">{note}</span>}
+
+      <UnverifiedBadge item={{ verified, hold }} className="mt-2" />
     </div>
   );
 }

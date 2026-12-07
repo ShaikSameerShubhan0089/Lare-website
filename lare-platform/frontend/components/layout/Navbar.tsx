@@ -85,8 +85,9 @@ export function Navbar() {
    * whole header, so the nav, search and toggle flip to their light-on-dark
    * treatment without a single hardcoded colour.
    */
-  const overDarkHero =
-    (pathname === "/" || pathname === "/cloud-solutions") && !scrolled && !openMenu;
+  // Only Cloud Solutions opens on the full-bleed dark hero; the group homepage
+  // hero is a light band, so the header keeps its normal treatment there.
+  const overDarkHero = pathname === "/cloud-solutions" && !scrolled && !openMenu;
 
   /** Primary call to action follows the section: software by default, training on Cloud Solutions pages. */
   const cta = isCloudSolutionsPath(pathname)
@@ -117,13 +118,15 @@ export function Navbar() {
       {scrolled && <ScrollProgress />}
 
       <div className="container-grid">
+        {/* Five top-level items plus the longer group lockup need ~1,100px, so the
+            full menu starts at xl; below that the drawer carries navigation. */}
         <div className="flex h-[72px] items-center justify-between gap-6">
           <Link href="/" className="shrink-0" aria-label={`${parent.name} — home`}>
             <Logo priority onInk={overDarkHero} />
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Main" className="hidden lg:block">
+          <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center">
               {navigation.map((item) => {
                 const open = openMenu === item.label;
@@ -143,7 +146,7 @@ export function Navbar() {
                         aria-expanded={open}
                         aria-haspopup="true"
                         className={cn(
-                          "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium",
+                          "flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium",
                           "transition-all duration-300 ease-premium",
                           isActive(item.href) || open
                             ? "bg-accent/[0.08] text-accent"
@@ -164,7 +167,7 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         className={cn(
-                          "rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ease-premium",
+                          "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ease-premium",
                           isActive(item.href)
                             ? "bg-accent/[0.08] text-accent"
                             : "text-fg-muted hover:bg-fg/5 hover:text-fg",
@@ -190,7 +193,7 @@ export function Navbar() {
               intent={cta.intent}
               label={cta.label}
               context={cta.context}
-              className="btn-primary hidden !py-2 text-sm md:inline-flex"
+              className="btn-primary hidden whitespace-nowrap !py-2 text-sm md:inline-flex"
             />
 
             <button
@@ -199,7 +202,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               className="inline-flex h-9 w-9 items-center justify-center rounded border
-                         border-hairline text-fg transition-colors hover:border-fg lg:hidden"
+                         border-hairline text-fg transition-colors hover:border-fg xl:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -222,7 +225,7 @@ export function Navbar() {
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
-            className="absolute inset-x-0 top-full hidden px-gutter pt-2 lg:block"
+            className="absolute inset-x-0 top-full hidden px-gutter pt-2 xl:block"
           >
             {navigation
               .filter((i) => i.label === openMenu)
@@ -308,7 +311,7 @@ export function Navbar() {
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto
-                       border-t border-hairline bg-canvas lg:hidden"
+                       border-t border-hairline bg-canvas xl:hidden"
           >
             <nav aria-label="Mobile" className="container-grid py-6">
               <ul className="divide-y divide-hairline border-y border-hairline">

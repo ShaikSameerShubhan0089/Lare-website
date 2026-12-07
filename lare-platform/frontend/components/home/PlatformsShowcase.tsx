@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shown } from "@/lib/verified";
 import { ArrowRight, Check } from "lucide-react";
 import { products } from "@/content/products";
 import { Section } from "@/components/ui/Section";
@@ -65,11 +66,13 @@ export function PlatformsShowcase() {
                   ))}
                 </ul>
 
-                <div className="relative mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-7">
-                  {product.stats.slice(0, 2).map((s) => (
-                    <StatCounter key={s.label} {...s} note={undefined} size="sm" />
-                  ))}
-                </div>
+                {shown(product.stats).length > 0 && (
+                  <div className="relative mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-7">
+                    {shown(product.stats).slice(0, 2).map((s) => (
+                      <StatCounter key={s.label} {...s} note={undefined} size="sm" />
+                    ))}
+                  </div>
+                )}
 
                 <div className="relative mt-8">
                   <Link href={product.href} className="btn-primary w-full sm:w-auto">

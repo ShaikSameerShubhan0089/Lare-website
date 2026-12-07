@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { story, vision, values, milestones } from "@/content/company";
@@ -81,11 +82,13 @@ export default function AboutPage() {
             </Reveal>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 gap-8 border-t border-hairline pt-12 lg:grid-cols-4">
-            {headlineStats.map((s) => (
-              <StatCounter key={s.label} {...s} />
-            ))}
-          </div>
+          {shown(headlineStats).length > 0 && (
+            <div className="mt-16 grid grid-cols-2 gap-8 border-t border-hairline pt-12 lg:grid-cols-4">
+              {shown(headlineStats).map((s) => (
+                <StatCounter key={s.label} {...s} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

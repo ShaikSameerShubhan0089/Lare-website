@@ -1,3 +1,5 @@
+import type { Verifiable } from "@/lib/verified";
+import type { CompanyKey } from "./group";
 /**
  * About LARE — story, values, leadership, milestones, partners, portfolio, research.
  * TODO-CONTENT: every name, date, award and client reference here is @placeholder.
@@ -184,7 +186,9 @@ export type PortfolioItem = {
   year: string;
   body: string;
   stack: string[];
-};
+  /** Which company delivered it. Unset until confirmed — never assume the parent. */
+  deliveredBy?: CompanyKey;
+} & Verifiable;
 
 /** @placeholder — projects are representative of the work, anonymised. */
 export const portfolio: PortfolioItem[] = [

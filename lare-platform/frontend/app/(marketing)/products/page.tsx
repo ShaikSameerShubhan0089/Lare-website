@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { products, roadmap } from "@/content/products";
@@ -12,7 +13,7 @@ import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "LARE LMS and LARE Drive — learning infrastructure and hiring infrastructure, both in production across 68 institutions.",
+    "LARE LMS and LARE Drive — learning infrastructure and hiring infrastructure, both in production.",
   alternates: { canonical: "/products" },
 };
 
@@ -134,11 +135,13 @@ export default function ProductsPage() {
                         ))}
                       </ul>
 
-                      <div className="mt-9 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
-                        {product.stats.map((s) => (
-                          <StatCounter key={s.label} {...s} note={undefined} />
-                        ))}
-                      </div>
+                      {shown(product.stats).length > 0 && (
+                        <div className="mt-9 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
+                          {shown(product.stats).map((s) => (
+                            <StatCounter key={s.label} {...s} note={undefined} />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>

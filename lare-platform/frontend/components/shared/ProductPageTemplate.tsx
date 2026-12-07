@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shown } from "@/lib/verified";
 import { ArrowRight, Check } from "lucide-react";
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -34,6 +35,7 @@ export function ProductPageTemplate({ product }: { product: Product }) {
    */
   let sectionNo = 0;
   const next = () => ++sectionNo;
+  const stats = shown(product.stats);
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -66,11 +68,13 @@ export function ProductPageTemplate({ product }: { product: Product }) {
           </>
         }
         aside={
-          <div className="glass grid grid-cols-2 gap-6 rounded-2xl p-6">
-            {product.stats.slice(0, 2).map((s) => (
-              <StatCounter key={s.label} {...s} size="sm" />
-            ))}
-          </div>
+          stats.length > 0 ? (
+            <div className="glass grid grid-cols-2 gap-6 rounded-2xl p-6">
+              {stats.slice(0, 2).map((s) => (
+                <StatCounter key={s.label} {...s} size="sm" />
+              ))}
+            </div>
+          ) : undefined
         }
       />
 
@@ -244,15 +248,17 @@ export function ProductPageTemplate({ product }: { product: Product }) {
         </div>
       </Section>
 
-      {/* Stats */}
-      <Section tone="light" backdrop="mesh">
-        <SectionHeader index={next()} label="In production" title="Where it stands." />
-        <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
-          {product.stats.map((s) => (
-            <StatCounter key={s.label} {...s} />
-          ))}
-        </div>
-      </Section>
+      {/* Stats — only verified figures; the section disappears when none are */}
+      {stats.length > 0 && (
+        <Section tone="light" backdrop="mesh">
+          <SectionHeader index={next()} label="In production" title="Where it stands." />
+          <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
+            {stats.map((s) => (
+              <StatCounter key={s.label} {...s} />
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* Status callout — shown instead of pricing on pre-launch products */}
       {product.callout && (

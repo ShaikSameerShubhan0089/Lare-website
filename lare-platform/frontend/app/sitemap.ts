@@ -4,7 +4,8 @@ import { services } from "@/content/services";
 import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
 import { programs } from "@/content/programs";
-import { posts, caseStudies, events } from "@/content/knowledge";
+import { posts, events } from "@/content/knowledge";
+import { visibleStories, isRouteLive } from "@/content/availability";
 import { jobs } from "@/content/careers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -41,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [
-    ...staticRoutes.map(([path, priority]) => ({
+    ...staticRoutes.filter(([path]) => isRouteLive(path)).map(([path, priority]) => ({
       url: url(path),
       lastModified: now,
       changeFrequency: "monthly" as const,
@@ -77,7 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
-    ...caseStudies.map((c) => ({
+    ...visibleStories.map((c) => ({
       url: url(`/success-stories/${c.slug}`),
       lastModified: now,
       changeFrequency: "yearly" as const,

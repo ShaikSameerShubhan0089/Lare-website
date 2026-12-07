@@ -5,6 +5,7 @@ import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Play, Sparkles } from "lucide-react";
 import { headlineStats, site } from "@/content/site";
 import { StatCounter } from "@/components/ui/StatCounter";
+import { shown } from "@/lib/verified";
 import { RevealWords } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { HeroVisual } from "@/components/visual/HeroVisual";
@@ -20,6 +21,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  */
 export function Hero() {
   const reduced = useReducedMotion();
+  const stats = shown(headlineStats);
 
   const fade = (delay: number) =>
     reduced
@@ -102,14 +104,16 @@ export function Hero() {
           </m.div>
         </div>
 
-        {/* Stat strip */}
-        <m.div {...fade(1.05)} className="mt-16 md:mt-24">
-          <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
-            {headlineStats.map((stat) => (
-              <StatCounter key={stat.label} {...stat} size="md" />
-            ))}
-          </div>
-        </m.div>
+        {/* Stat strip — LARE Cloud Solutions figures, verified only */}
+        {stats.length > 0 && (
+          <m.div {...fade(1.05)} className="mt-16 md:mt-24">
+            <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
+              {stats.map((stat) => (
+                <StatCounter key={stat.label} {...stat} size="md" />
+              ))}
+            </div>
+          </m.div>
+        )}
       </div>
     </section>
   );

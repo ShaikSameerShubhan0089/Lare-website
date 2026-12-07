@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { shown } from "@/lib/verified";
+import { sectionIndex } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import type { Service } from "@/content/services";
 import { services } from "@/content/services";
@@ -14,6 +16,8 @@ import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 /** One layout for all four service pages — they share a structure, so they share code. */
 export function ServicePageTemplate({ service }: { service: Service }) {
   const others = services.filter((s) => s.slug !== service.slug);
+  const outcomes = shown(service.outcomes);
+  const hasOutcomes = outcomes.length > 0;
 
   return (
     <>
@@ -138,27 +142,29 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         </div>
       </Section>
 
-      {/* Outcomes */}
-      <Section tone="dark" backdrop="aurora">
-        <SectionHeader
-          index={4}
-          label="Outcomes"
-          title="The numbers, with their caveats."
-          intro="Figures marked as pending verification are exactly that. We would rather show you the gap than fill it in generously."
-        />
+      {/* Outcomes — verified figures only; the section disappears when none are */}
+      {hasOutcomes && (
+        <Section tone="dark" backdrop="aurora">
+          <SectionHeader
+            index={4}
+            label="Outcomes"
+            title="The numbers, with their caveats."
+            intro="Figures marked as pending verification are exactly that. We would rather show you the gap than fill it in generously."
+          />
 
-        <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
-          {service.outcomes.map((o) => (
-            <StatCounter key={o.label} {...o} />
-          ))}
-        </div>
-      </Section>
+          <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
+            {outcomes.map((o) => (
+              <StatCounter key={o.label} {...o} />
+            ))}
+          </div>
+        </Section>
+      )}
 
-      {/* FAQs */}
-      <Section tone="light" backdrop="mesh">
+      {/* FAQs — takes the dark band when Outcomes is hidden, so three light bands never stack */}
+      <Section tone={hasOutcomes ? "light" : "dark"} backdrop={hasOutcomes ? "mesh" : "aurora"}>
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="section-index mb-6">05 — Questions</p>
+            <p className="section-index mb-6">{sectionIndex(hasOutcomes ? 5 : 4)} — Questions</p>
             <h2 className="text-display-4 max-w-headline">
               What people ask before signing.
             </h2>
@@ -175,7 +181,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
 
       {/* Cross-links */}
       <Section tone="light">
-        <p className="section-index mb-8">06 — Also relevant</p>
+        <p className="section-index mb-8">{sectionIndex(hasOutcomes ? 6 : 5)} — Also relevant</p>
         <div className="grid gap-5 md:grid-cols-3">
           {others.map((other, i) => (
             <Reveal key={other.slug} delay={i * 0.08} variant="scale">

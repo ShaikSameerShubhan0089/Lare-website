@@ -40,11 +40,11 @@ export const technologies = {
     },
     {
       q: "Do you work with MSMEs, or only large organisations?",
-      a: "MSMEs are a significant share of our consulting work, partly through the RAMP programme. Engagements are scoped to what an MSME can absorb — a fortnight of focused work that removes one real bottleneck usually beats a six-month transformation the organisation cannot staff.",
+      a: "MSMEs are a significant share of our consulting work. Engagements are scoped to what an MSME can absorb — a fortnight of focused work that removes one real bottleneck usually beats a six-month transformation the organisation cannot staff.",
     },
     {
       q: "Can you work within government procurement rules?",
-      a: "Yes. We respond to GeM and departmental tenders, deliver against milestone-based contracts, and maintain the documentation trail that public audit requires. Our CITD and RAMP work runs on exactly this basis.",
+      a: "Yes. We respond to GeM and departmental tenders, deliver against milestone-based contracts, and maintain the documentation trail that public audit requires.",
     },
     {
       q: "Who owns the code?",

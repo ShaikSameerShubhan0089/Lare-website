@@ -1,3 +1,4 @@
+import type { VerifiableStat } from "@/lib/verified";
 /**
  * Government & institutional programmes.
  *
@@ -19,7 +20,7 @@ export type Program = {
   context: string[];
   scope: { title: string; body: string }[];
   delivery: string[];
-  outcomes: { value: number; suffix?: string; label: string; note?: string }[];
+  outcomes: VerifiableStat[];
   compliance: string[];
 };
 
@@ -136,9 +137,9 @@ export const programs: Program[] = [
       "Placement drives linked to the curriculum",
     ],
     outcomes: [
-      { value: 3400, suffix: "+", label: "Candidates enrolled", note: "@placeholder" },
-      { value: 72, suffix: "%", label: "Placement rate", note: "@placeholder" },
-      { value: 11, label: "Delivery centres", note: "@placeholder" },
+      { value: 3400, suffix: "+", label: "Candidates enrolled", hold: true },
+      { value: 72, suffix: "%", label: "Placement rate", hold: true },
+      { value: 11, label: "Delivery centres", hold: true },
       { value: 100, suffix: "%", label: "Audit compliance" },
     ],
     compliance: [

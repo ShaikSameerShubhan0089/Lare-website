@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { posts, caseStudies, downloads, events } from "@/content/knowledge";
+import { posts, downloads, events } from "@/content/knowledge";
+import { visibleStories, isRouteLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,14 +17,15 @@ export const metadata: Metadata = {
 };
 
 export default function KnowledgePage() {
-  const sections = [
+  const allSections = [
     { href: "/knowledge/blog", title: "Blog", count: `${posts.length} articles`, body: "Practitioner notes on skilling, hiring and building software for hard conditions." },
-    { href: "/knowledge/case-studies", title: "Case studies", count: `${caseStudies.length} studies`, body: "What we did on specific engagements, and what it produced." },
+    { href: "/knowledge/case-studies", title: "Case studies", count: `${visibleStories.length} studies`, body: "What we did on specific engagements, and what it produced." },
     { href: "/knowledge/downloads", title: "Downloads", count: `${downloads.length} files`, body: "Company profile, product brochures, capability statement and media kit." },
     { href: "/cloud-solutions/events", title: "Events", count: `${events.length} upcoming`, body: "Bootcamps, hackathons, workshops, seminars and faculty development." },
     { href: "/technologies/research", title: "Research", count: "5 areas", body: "Applied work on assessment integrity, grounded AI and readiness modelling." },
     { href: "/success-stories", title: "Success stories", count: "Outcomes", body: "Results across students, institutions, employers and government programmes." },
   ];
+  const sections = allSections.filter((s) => isRouteLive(s.href));
 
   return (
     <>

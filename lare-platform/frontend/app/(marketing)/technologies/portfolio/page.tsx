@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { portfolio } from "@/content/company";
+import { notFound } from "next/navigation";
+import { visibleProjects as portfolio, projectsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CTABand } from "@/components/ui/CTABand";
@@ -12,7 +13,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/technologies/portfolio" },
 };
 
+/** No publishable projects → no page, and every link to it is withdrawn. */
 export default function PortfolioPage() {
+  if (!projectsLive) notFound();
+
   return (
     <>
       <PageHero
@@ -27,7 +31,7 @@ export default function PortfolioPage() {
           <SectionHeader
             index={1}
             label="Projects"
-            title={`${portfolio.length} engagements.`}
+            title={portfolio.length === 1 ? "One engagement." : `${portfolio.length} engagements.`}
             intro="Across education, government, manufacturing, healthcare and enterprise. Filter by discipline."
           />
 

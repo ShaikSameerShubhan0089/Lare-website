@@ -6,13 +6,17 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { formatDate } from "@/lib/utils";
 
-export function KnowledgePreview() {
+/** `index` and `tone` default to the Cloud Solutions page; the group homepage passes its own. */
+export function KnowledgePreview({
+  index = 7,
+  tone = "light",
+}: { index?: number; tone?: "light" | "dark" } = {}) {
   const recent = posts.slice(0, 3);
 
   return (
-    <Section tone="light">
+    <Section tone={tone}>
       <SectionHeader
-        index={7}
+        index={index}
         label="Knowledge"
         title="What we've learned, written down."
         intro="Practitioner notes on skilling, hiring and building software for conditions most vendors do not test against."
