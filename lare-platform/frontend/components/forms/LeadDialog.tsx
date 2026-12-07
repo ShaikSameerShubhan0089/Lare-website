@@ -173,7 +173,7 @@ function LeadDialogContent({
 
             <div>
               <label htmlFor="lead-audience" className="mb-1.5 block text-caption font-medium">
-                I'm enquiring as
+                I&apos;m enquiring as
               </label>
               <select
                 id="lead-audience"
