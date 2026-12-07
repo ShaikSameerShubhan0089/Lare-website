@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Government & Institutional Programmes",
   description:
     "CITD Hyderabad, MSME RAMP and state skill missions — public programmes delivered to public reporting standards.",
-  alternates: { canonical: "/programs" },
+  alternates: { canonical: "/cloud-solutions/programs" },
 };
 
 export default function ProgramsPage() {
@@ -22,7 +22,7 @@ export default function ProgramsPage() {
         eyebrow="Government & institutional"
         title="Public programmes, public standards."
         intro="Working under central and state mandate means the documentation standard is as demanding as the delivery. Milestone contracts, biometric attendance, third-party audit — and outcome figures we can substantiate line by line."
-        crumbs={[{ label: "Programmes" }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Programmes" }]}
         actions={
           <>
             <Link href="/contact" className="btn-primary">

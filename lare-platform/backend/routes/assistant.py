@@ -44,31 +44,31 @@ INTENTS: list[tuple[list[str], str, list[tuple[str, str]]]] = [
     (
         ["drive", "assessment", "proctor", "hiring", "recruit", "interview", "coding test"],
         "LARE Drive is the assessment and hiring-drive engine — question generation, real code execution, defensible proctoring, interview workflow and a report inside forty-eight hours.",
-        [("LARE Drive", "/products/lare-drive"), ("Recruitment services", "/services/recruitment")],
+        [("LARE Drive", "/products/lare-drive"), ("Recruitment services", "/cloud-solutions/services/recruitment")],
     ),
     (
         ["training", "upskill", "bootcamp", "workshop", "fdp", "faculty"],
         "We deliver corporate, campus, faculty-development, AI and government training. Programmes are built backwards from live job descriptions rather than from a syllabus.",
-        [("Industry Training", "/services/training"), ("Events & bootcamps", "/events")],
+        [("Industry Training", "/cloud-solutions/services/training"), ("Events & bootcamps", "/cloud-solutions/events")],
     ),
     (
         ["internship", "intern", "live project"],
         "Our internship tracks put students on real problems under practitioner supervision, and the output is a reviewed artefact the student owns — not a completion certificate.",
-        [("Internships", "/services/internships")],
+        [("Internships", "/cloud-solutions/services/internships")],
     ),
     (
         ["government", "tender", "gem", "msme", "ramp", "citd", "skill mission", "public"],
         "We deliver under central and state mandate — CITD Hyderabad under the Ministry of MSME, and MSME RAMP with World Bank support. Send us a tender document and we'll give you a straight answer on eligibility within a week.",
         [
-            ("Government programmes", "/programs"),
-            ("CITD Hyderabad", "/programs/citd-hyderabad"),
-            ("MSME RAMP", "/programs/msme-ramp"),
+            ("Government programmes", "/cloud-solutions/programs"),
+            ("CITD Hyderabad", "/cloud-solutions/programs/citd-hyderabad"),
+            ("MSME RAMP", "/cloud-solutions/programs/msme-ramp"),
         ],
     ),
     (
         ["consult", "transformation", "cloud", "automation", "analytics", "software development"],
         "Consulting engagements start with a two-week fixed-price diagnostic you can stop after. The people who assess the problem are the people who implement the fix.",
-        [("Consulting", "/services/consulting"), ("Portfolio", "/portfolio")],
+        [("Software & engineering services", "/technologies"), ("Portfolio", "/technologies/portfolio")],
     ),
     (
         ["job", "career", "hiring you", "vacancy", "apply", "role", "work at"],

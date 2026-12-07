@@ -25,11 +25,30 @@ export function StatCounter({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const reduced = useReducedMotion();
-  const [shown, setShown] = useState(0);
+  /**
+   * Starts at the FINAL value so the server-rendered HTML (crawlers, no-JS, slow
+   * hydration) always carries the real number, never 0. After hydration, a counter
+   * that is still off-screen is reset to 0 out of sight and counts up when it
+   * scrolls in. One already on screen at load is left alone rather than flashing.
+   */
+  const [shown, setShown] = useState(value);
+  const armed = useRef(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const visible = r.top < window.innerHeight && r.bottom > 0;
+    if (!visible) {
+      armed.current = true;
+      setShown(0);
+    }
+  }, [reduced]);
 
   useEffect(() => {
     if (!inView) return;
-    if (reduced) {
+    if (reduced || !armed.current) {
       setShown(value);
       return;
     }

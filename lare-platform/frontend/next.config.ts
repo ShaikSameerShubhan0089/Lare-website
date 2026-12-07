@@ -37,10 +37,31 @@ const allowedDevOrigins = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Lets a verification build run beside a live `next dev` without both writing
+  // to .next (e.g. NEXT_DIST_DIR=.next-verify). Unset in normal use.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   allowedDevOrigins,
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  /**
+   * Group-website restructure. Every old URL goes to its final address in one
+   * hop — no chains. Order matters: specific rules before the catch-alls.
+   * Query strings (e.g. /events?type=hackathon) are carried over by Next.
+   * Internal links already point at the new URLs; these are for bookmarks,
+   * search engines and inbound links only.
+   */
+  async redirects() {
+    const moved: [string, string][] = [
+      ["/services/consulting", "/technologies"],
+      ["/services/:path*", "/cloud-solutions/services/:path*"],
+      ["/programs/:path*", "/cloud-solutions/programs/:path*"],
+      ["/events/:path*", "/cloud-solutions/events/:path*"],
+      ["/portfolio", "/technologies/portfolio"],
+      ["/research", "/technologies/research"],
+    ];
+    return moved.map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
   async rewrites() {
     return [

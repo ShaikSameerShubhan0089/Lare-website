@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
+import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
 import { programs } from "@/content/programs";
 import { posts, caseStudies, events } from "@/content/knowledge";
@@ -12,17 +13,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: [string, number][] = [
     ["/", 1],
-    ["/services", 0.9],
+    ["/technologies", 0.9],
+    ["/cloud-solutions", 0.9],
+    ["/cloud-solutions/services", 0.9],
     ["/products", 0.9],
-    ["/programs", 0.9],
+    ["/cloud-solutions/programs", 0.9],
     ["/about", 0.8],
     ["/contact", 0.8],
     ["/careers", 0.8],
     ["/success-stories", 0.7],
-    ["/portfolio", 0.7],
+    ["/technologies/portfolio", 0.7],
     ["/partners", 0.6],
-    ["/events", 0.7],
-    ["/research", 0.6],
+    ["/cloud-solutions/events", 0.7],
+    ["/technologies/research", 0.6],
     ["/knowledge", 0.7],
     ["/knowledge/blog", 0.7],
     ["/knowledge/case-studies", 0.7],
@@ -46,6 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...services.map((s) => ({
       url: url(s.href),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...techOfferings.map((o) => ({
+      url: url(o.href),
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.8,
@@ -75,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     ...events.map((e) => ({
-      url: url(`/events/${e.slug}`),
+      url: url(`/cloud-solutions/events/${e.slug}`),
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.5,

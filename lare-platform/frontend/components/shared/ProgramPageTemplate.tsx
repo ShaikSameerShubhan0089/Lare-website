@@ -17,7 +17,7 @@ export function ProgramPageTemplate({ program }: { program: Program }) {
         eyebrow="Government & institutional programmes"
         title={program.fullName}
         intro={program.summary}
-        crumbs={[{ label: "Programmes", href: "/programs" }, { label: program.name }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Programmes", href: "/cloud-solutions/programs" }, { label: program.name }]}
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
             {[

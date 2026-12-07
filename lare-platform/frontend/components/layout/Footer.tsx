@@ -1,19 +1,29 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
+import { techOfferings } from "@/content/technologies";
 import { Logo } from "@/components/ui/Logo";
 import { Aurora } from "@/components/ui/Backdrops";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 const columns = [
   {
-    heading: "Services",
+    heading: "Technologies",
     links: [
-      { label: "Industry Training", href: "/services/training" },
-      { label: "Internships", href: "/services/internships" },
-      { label: "Recruitment", href: "/services/recruitment" },
-      { label: "Consulting", href: "/services/consulting" },
-      { label: "All services", href: "/services" },
+      ...techOfferings.slice(0, 4).map((o) => ({ label: o.name, href: o.href })),
+      { label: "All services", href: "/technologies" },
+      { label: "Portfolio", href: "/technologies/portfolio" },
+    ],
+  },
+  {
+    heading: "Cloud Solutions",
+    links: [
+      { label: "Overview", href: "/cloud-solutions" },
+      { label: "Industry Training", href: "/cloud-solutions/services/training" },
+      { label: "Internships", href: "/cloud-solutions/services/internships" },
+      { label: "Recruitment", href: "/cloud-solutions/services/recruitment" },
+      { label: "Programmes", href: "/cloud-solutions/programs" },
+      { label: "Events", href: "/cloud-solutions/events" },
     ],
   },
   {
@@ -21,28 +31,20 @@ const columns = [
     links: [
       { label: "LARE LMS", href: "/products/lare-lms" },
       { label: "LARE Drive", href: "/products/lare-drive" },
+      { label: "Vidya Verse", href: "/products/vidya-verse" },
+      { label: "Sarkari Quest", href: "/products/sarkari-quest" },
       { label: "Roadmap", href: "/products/roadmap" },
       { label: "Portals", href: "/portals" },
     ],
   },
   {
-    heading: "Programmes",
-    links: [
-      { label: "CITD Hyderabad", href: "/programs/citd-hyderabad" },
-      { label: "MSME RAMP", href: "/programs/msme-ramp" },
-      { label: "Skill development", href: "/programs/skill-development" },
-      { label: "Success stories", href: "/success-stories" },
-      { label: "Portfolio", href: "/portfolio" },
-    ],
-  },
-  {
-    heading: "Knowledge",
+    heading: "Insights",
     links: [
       { label: "Blog", href: "/knowledge/blog" },
       { label: "Case studies", href: "/knowledge/case-studies" },
+      { label: "Success stories", href: "/success-stories" },
       { label: "Downloads", href: "/knowledge/downloads" },
-      { label: "Events", href: "/events" },
-      { label: "Research", href: "/research" },
+      { label: "Research", href: "/technologies/research" },
     ],
   },
   {

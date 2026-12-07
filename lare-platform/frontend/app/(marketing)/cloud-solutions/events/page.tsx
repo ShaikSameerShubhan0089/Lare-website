@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Events",
   description:
     "Bootcamps, hackathons, workshops, seminars and faculty development programmes run by LARE.",
-  alternates: { canonical: "/events" },
+  alternates: { canonical: "/cloud-solutions/events" },
 };
 
 export default function EventsPage() {
@@ -26,7 +26,7 @@ export default function EventsPage() {
         eyebrow="Events"
         title="Where to find us."
         intro="Bootcamps, hackathons, workshops and faculty development programmes. Most are open to students from any institution — a few are partner-only, and that's stated on each."
-        crumbs={[{ label: "Events" }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Events" }]}
       />
 
       <section className="section">
@@ -55,7 +55,7 @@ export default function EventsPage() {
 
                       <h2 className="mt-5 font-display text-display-4 leading-tight">
                         <Link
-                          href={`/events/${event.slug}`}
+                          href={`/cloud-solutions/events/${event.slug}`}
                           className="transition-colors hover:text-accent"
                         >
                           {event.title}
@@ -65,7 +65,7 @@ export default function EventsPage() {
                       <p className="prose-editorial mt-4">{event.summary}</p>
 
                       <Link
-                        href={`/events/${event.slug}`}
+                        href={`/cloud-solutions/events/${event.slug}`}
                         className="link-arrow mt-6 inline-flex"
                       >
                         Details & registration

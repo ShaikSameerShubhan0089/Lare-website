@@ -2,19 +2,21 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Section } from "./Section";
 import { Reveal } from "./Reveal";
-import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
+import { LeadDialogTrigger, type LeadIntent } from "@/components/forms/LeadDialog";
 
 /** Closing CTA. Always a dark band, so every page ends on the same note. */
 export function CTABand({
   title = "Let's build the bridge.",
   intro = "Whether you run a campus, a department, or a hiring pipeline, the first conversation is free and specific to your situation.",
   primaryLabel = "Book a demo",
+  primaryIntent = "demo",
   secondaryHref = "/contact",
   secondaryLabel = "Talk to our team",
 }: {
   title?: string;
   intro?: string;
   primaryLabel?: string;
+  primaryIntent?: LeadIntent;
   secondaryHref?: string;
   secondaryLabel?: string;
 }) {
@@ -41,7 +43,7 @@ export function CTABand({
 
           <div className="relative mt-10 flex flex-wrap items-center justify-center gap-4">
             <LeadDialogTrigger
-              intent="demo"
+              intent={primaryIntent}
               className="btn-primary"
               label={
                 <>

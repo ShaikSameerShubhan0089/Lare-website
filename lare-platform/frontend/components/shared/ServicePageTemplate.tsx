@@ -21,7 +21,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         eyebrow={`${service.index} — Services`}
         title={service.tagline}
         intro={service.intro}
-        crumbs={[{ label: "Services", href: "/services" }, { label: service.name }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Services", href: "/cloud-solutions/services" }, { label: service.name }]}
         actions={
           <>
             <LeadDialogTrigger

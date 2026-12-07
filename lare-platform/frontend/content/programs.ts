@@ -28,7 +28,7 @@ export const programs: Program[] = [
     slug: "citd-hyderabad",
     name: "CITD Hyderabad",
     fullName: "Central Institute of Tool Design, Hyderabad",
-    href: "/programs/citd-hyderabad",
+    href: "/cloud-solutions/programs/citd-hyderabad",
     partner: "Ministry of MSME, Government of India",
     status: "Active",
     period: "2023 — present", // @placeholder
@@ -69,7 +69,7 @@ export const programs: Program[] = [
     slug: "msme-ramp",
     name: "MSME RAMP",
     fullName: "Raising and Accelerating MSME Performance",
-    href: "/programs/msme-ramp",
+    href: "/cloud-solutions/programs/msme-ramp",
     partner: "Ministry of MSME · World Bank-supported",
     status: "Active",
     period: "2024 — present", // @placeholder
@@ -110,7 +110,7 @@ export const programs: Program[] = [
     slug: "skill-development",
     name: "Skill Development",
     fullName: "State Skill Missions & Sector Skill Councils",
-    href: "/programs/skill-development",
+    href: "/cloud-solutions/programs/skill-development",
     partner: "State skill missions, sector skill councils",
     status: "Active",
     period: "Ongoing",

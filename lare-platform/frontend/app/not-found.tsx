@@ -16,7 +16,7 @@ export default function NotFound() {
         <Link href="/" className="btn-primary">
           Home
         </Link>
-        <Link href="/services" className="btn-secondary">
+        <Link href="/cloud-solutions/services" className="btn-secondary">
           Services
         </Link>
         <Link href="/products" className="btn-secondary">

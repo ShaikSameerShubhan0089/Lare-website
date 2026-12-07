@@ -30,7 +30,7 @@ const GREETING: Msg = {
   text: "Ask me what you're looking for — a service, a platform, a programme, an open role — and I'll point you to the right page. For anything specific to your situation, talk to the team.",
   links: [
     { label: "Book a demo", href: "/contact" },
-    { label: "All services", href: "/services" },
+    { label: "All services", href: "/cloud-solutions/services" },
   ],
 };
 

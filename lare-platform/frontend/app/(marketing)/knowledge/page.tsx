@@ -20,8 +20,8 @@ export default function KnowledgePage() {
     { href: "/knowledge/blog", title: "Blog", count: `${posts.length} articles`, body: "Practitioner notes on skilling, hiring and building software for hard conditions." },
     { href: "/knowledge/case-studies", title: "Case studies", count: `${caseStudies.length} studies`, body: "What we did on specific engagements, and what it produced." },
     { href: "/knowledge/downloads", title: "Downloads", count: `${downloads.length} files`, body: "Company profile, product brochures, capability statement and media kit." },
-    { href: "/events", title: "Events", count: `${events.length} upcoming`, body: "Bootcamps, hackathons, workshops, seminars and faculty development." },
-    { href: "/research", title: "Research", count: "5 areas", body: "Applied work on assessment integrity, grounded AI and readiness modelling." },
+    { href: "/cloud-solutions/events", title: "Events", count: `${events.length} upcoming`, body: "Bootcamps, hackathons, workshops, seminars and faculty development." },
+    { href: "/technologies/research", title: "Research", count: "5 areas", body: "Applied work on assessment integrity, grounded AI and readiness modelling." },
     { href: "/success-stories", title: "Success stories", count: "Outcomes", body: "Results across students, institutions, employers and government programmes." },
   ];
 

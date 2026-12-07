@@ -1,3 +1,4 @@
+import { techOfferings } from "./technologies";
 import { services } from "./services";
 import { products, roadmap } from "./products";
 import { programs } from "./programs";
@@ -26,16 +27,18 @@ export const searchIndex: SearchDoc[] = [
   { title: "Milestones", href: "/about/milestones", section: "Company", body: "Company journey timeline history growth" },
   { title: "Gallery", href: "/about/gallery", section: "Company", body: "Photographs programmes campuses events delivery" },
   { title: "Media & Press", href: "/about/media", section: "Company", body: "Press coverage media kit boilerplate press enquiries" },
-  { title: "Services", href: "/services", section: "Services", body: "Training internships recruitment consulting capabilities" },
+  { title: "Technologies", href: "/technologies", section: "Technologies", body: "Lare Consulting and Technologies software development engineering applied AI cloud automation data analytics digital transformation government projects consulting process" },
+  { title: "LARE Cloud Solutions", href: "/cloud-solutions", section: "Cloud Solutions", body: "Industry academia training internships recruitment colleges students institutions employers" },
+  { title: "Cloud Solutions services", href: "/cloud-solutions/services", section: "Cloud Solutions", body: "Training internships recruitment capabilities" },
   { title: "Products", href: "/products", section: "Products", body: "LARE LMS LARE Drive platforms compare pricing integrations security" },
   { title: "Product roadmap", href: "/products/roadmap", section: "Products", body: "Future products coming soon in development" },
-  { title: "Government & Institutional Programmes", href: "/programs", section: "Programmes", body: "Government institutional programmes collaborations public sector" },
+  { title: "Government & Institutional Programmes", href: "/cloud-solutions/programs", section: "Programmes", body: "Government institutional programmes collaborations public sector" },
   { title: "Success stories", href: "/success-stories", section: "Outcomes", body: "Students colleges companies government outcomes results metrics" },
-  { title: "Portfolio", href: "/portfolio", section: "Outcomes", body: "Projects AI government ERP LMS healthcare recruitment automation web mobile cloud" },
+  { title: "Portfolio", href: "/technologies/portfolio", section: "Outcomes", body: "Projects AI government ERP LMS healthcare recruitment automation web mobile cloud" },
   { title: "Partners", href: "/partners", section: "Company", body: "Educational institutions government bodies industry associations technology partners" },
   { title: "Careers", href: "/careers", section: "Careers", body: "Open positions culture benefits life at LARE internships apply" },
-  { title: "Events", href: "/events", section: "Events", body: "Training programmes hackathons seminars workshops bootcamps FDP" },
-  { title: "Research & Innovation", href: "/research", section: "Knowledge", body: "AI machine learning publications white papers innovation lab" },
+  { title: "Events", href: "/cloud-solutions/events", section: "Events", body: "Training programmes hackathons seminars workshops bootcamps FDP" },
+  { title: "Research & Innovation", href: "/technologies/research", section: "Knowledge", body: "AI machine learning publications white papers innovation lab" },
   { title: "Knowledge Center", href: "/knowledge", section: "Knowledge", body: "Blogs case studies research news documentation downloads media kit" },
   { title: "Blog", href: "/knowledge/blog", section: "Knowledge", body: "Articles practitioner notes skilling hiring engineering" },
   { title: "Case studies", href: "/knowledge/case-studies", section: "Knowledge", body: "Client work outcomes evidence results" },
@@ -48,6 +51,12 @@ export const searchIndex: SearchDoc[] = [
   { title: "Terms of Service", href: "/legal/terms", section: "Legal", body: "Terms conditions service agreement" },
 
   // Generated from the registry
+  ...techOfferings.map((o) => ({
+    title: o.name,
+    href: o.href,
+    section: "Technologies",
+    body: `${o.summary} ${o.detail}`,
+  })),
   ...services.map((s) => ({
     title: s.name,
     href: s.href,
@@ -102,7 +111,7 @@ export const searchIndex: SearchDoc[] = [
   })),
   ...events.map((e) => ({
     title: e.title,
-    href: `/events/${e.slug}`,
+    href: `/cloud-solutions/events/${e.slug}`,
     section: "Events",
     body: `${e.type} ${e.location} ${e.audience} ${e.summary}`,
   })),
@@ -120,7 +129,7 @@ export const searchIndex: SearchDoc[] = [
   })),
   ...portfolio.map((p) => ({
     title: p.title,
-    href: "/portfolio",
+    href: "/technologies/portfolio",
     section: "Portfolio",
     body: `${p.category} ${p.sector} ${p.body} ${p.stack.join(" ")}`,
   })),

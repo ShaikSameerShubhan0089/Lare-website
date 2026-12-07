@@ -13,7 +13,7 @@ const links = [
     icon: GraduationCap,
     body: "Training and internships built backwards from live job descriptions, producing reviewed work a hiring manager can inspect — not a certificate of attendance.",
     proof: "13,786+ trained · 95% completion",
-    href: "/services/training",
+    href: "/cloud-solutions/services/training",
     cta: "Training & internships",
   },
   {

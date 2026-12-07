@@ -11,16 +11,16 @@ export const metadata: Metadata = {
   title: "Services",
   description:
     "Industry training, internships, recruitment and consulting — four capabilities that stand alone and reinforce one another.",
-  alternates: { canonical: "/services" },
+  alternates: { canonical: "/cloud-solutions/services" },
 };
 
 const audienceRoutes = [
-  { audience: "You run a college or university", need: "Placement readiness across a batch", href: "/services/training", label: "Industry Training" },
-  { audience: "You run a placement cell", need: "Drives that don't collapse on logistics", href: "/services/recruitment", label: "Recruitment" },
-  { audience: "You're hiring at volume", need: "Assessment and interview infrastructure", href: "/services/recruitment", label: "Recruitment" },
-  { audience: "You're a student", need: "Real work, supervised, with a portfolio", href: "/services/internships", label: "Internships" },
-  { audience: "You run an MSME", need: "One bottleneck removed, affordably", href: "/services/consulting", label: "Consulting" },
-  { audience: "You run a government programme", need: "Delivery at scale with audit-ready reporting", href: "/programs", label: "Programmes" },
+  { audience: "You run a college or university", need: "Placement readiness across a batch", href: "/cloud-solutions/services/training", label: "Industry Training" },
+  { audience: "You run a placement cell", need: "Drives that don't collapse on logistics", href: "/cloud-solutions/services/recruitment", label: "Recruitment" },
+  { audience: "You're hiring at volume", need: "Assessment and interview infrastructure", href: "/cloud-solutions/services/recruitment", label: "Recruitment" },
+  { audience: "You're a student", need: "Real work, supervised, with a portfolio", href: "/cloud-solutions/services/internships", label: "Internships" },
+  { audience: "You run an MSME", need: "One bottleneck removed, affordably", href: "/technologies", label: "Software & engineering" },
+  { audience: "You run a government programme", need: "Delivery at scale with audit-ready reporting", href: "/cloud-solutions/programs", label: "Programmes" },
 ];
 
 export default function ServicesPage() {
@@ -30,7 +30,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Four capabilities. One chain."
         intro="Each of these stands on its own. Together they cover the full distance from a student's first module to an employer's signed offer — which is the point."
-        crumbs={[{ label: "Services" }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Services" }]}
         actions={
           <>
             <Link href="/contact" className="btn-primary">

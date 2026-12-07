@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { parent } from "@/content/site";
 
 /**
  * Brand mark.
@@ -80,7 +81,9 @@ export function Logo({
     );
   }
 
-  // Default: mark + typeset name — the only treatment that stays legible at header
+  // Default: mark + typeset name. The header represents the group, so the
+  // descriptor is the parent's ("Consulting and Technologies"), not the subsidiary's.
+  // — the only treatment that stays legible at header
   // height. The type echoes the real logotype: a geometric sans with open tracking,
   // not the site's display serif, which would fight the brand.
   return (
@@ -107,11 +110,10 @@ export function Logo({
         </span>
         <span
           className={cn(
-            "mt-1.5 font-mono text-[0.5625rem] uppercase leading-none tracking-[0.2em]",
-            onInk ? "text-fg-muted" : "text-fg-muted",
+            "mt-1.5 font-mono text-[0.5625rem] uppercase leading-none tracking-[0.14em] text-fg-muted",
           )}
         >
-          Cloud Solutions
+          {parent.descriptor}
         </span>
       </span>
     </span>

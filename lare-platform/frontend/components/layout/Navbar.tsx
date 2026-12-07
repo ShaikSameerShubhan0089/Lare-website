@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { navigation } from "@/content/site";
+import { navigation, isCloudSolutionsPath, parent } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -85,7 +85,13 @@ export function Navbar() {
    * whole header, so the nav, search and toggle flip to their light-on-dark
    * treatment without a single hardcoded colour.
    */
-  const overDarkHero = pathname === "/" && !scrolled && !openMenu;
+  const overDarkHero =
+    (pathname === "/" || pathname === "/cloud-solutions") && !scrolled && !openMenu;
+
+  /** Primary call to action follows the section: software by default, training on Cloud Solutions pages. */
+  const cta = isCloudSolutionsPath(pathname)
+    ? { intent: "callback" as const, label: "Book a training call", context: "LARE Cloud Solutions — training call" }
+    : { intent: "proposal" as const, label: "Start a project", context: "Lare Consulting and Technologies — new project" };
 
   return (
     <header
@@ -112,7 +118,7 @@ export function Navbar() {
 
       <div className="container-grid">
         <div className="flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" className="shrink-0" aria-label="LARE Cloud Solutions — home">
+          <Link href="/" className="shrink-0" aria-label={`${parent.name} — home`}>
             <Logo priority onInk={overDarkHero} />
           </Link>
 
@@ -180,8 +186,10 @@ export function Navbar() {
               Portals
             </Link>
             <LeadDialogTrigger
-              intent="demo"
-              label="Book a demo"
+              key={cta.label}
+              intent={cta.intent}
+              label={cta.label}
+              context={cta.context}
               className="btn-primary hidden !py-2 text-sm md:inline-flex"
             />
 
@@ -373,7 +381,13 @@ export function Navbar() {
               </ul>
 
               <div className="mt-6 flex flex-col gap-3">
-                <LeadDialogTrigger intent="demo" label="Book a demo" className="btn-primary w-full" />
+                <LeadDialogTrigger
+                  key={cta.label}
+                  intent={cta.intent}
+                  label={cta.label}
+                  context={cta.context}
+                  className="btn-primary w-full"
+                />
                 <Link href="/portals" className="btn-secondary w-full">
                   Portals
                 </Link>

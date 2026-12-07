@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import { getProgram } from "@/content/programs";
 import { ProgramPageTemplate } from "@/components/shared/ProgramPageTemplate";
 
-const program = getProgram("skill-development");
+const program = getProgram("msme-ramp");
 
 export const metadata: Metadata = {
   title: program?.fullName,
   description: program?.summary,
-  alternates: { canonical: "/programs/skill-development" },
+  alternates: { canonical: "/cloud-solutions/programs/msme-ramp" },
 };
 
 export default function Page() {

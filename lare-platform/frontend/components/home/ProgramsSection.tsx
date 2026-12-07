@@ -15,7 +15,7 @@ export function ProgramsSection() {
         title="Public programmes, delivered to public standards."
         intro="Working under central and state mandate means the reporting standard is as demanding as the delivery. Milestone contracts, biometric attendance, audit-ready documentation — and outcome numbers we can substantiate."
         aside={
-          <Link href="/programs" className="link-arrow mt-6">
+          <Link href="/cloud-solutions/programs" className="link-arrow mt-6">
             All programmes
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Link>

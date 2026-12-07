@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: event.title,
     description: event.summary,
-    alternates: { canonical: `/events/${event.slug}` },
+    alternates: { canonical: `/cloud-solutions/events/${event.slug}` },
   };
 }
 
@@ -40,7 +40,7 @@ export default async function EventPage({ params }: Params) {
         eyebrow={`Events — ${event.type}`}
         title={event.title}
         intro={event.summary}
-        crumbs={[{ label: "Events", href: "/events" }, { label: event.title }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Events", href: "/cloud-solutions/events" }, { label: event.title }]}
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
             {[
@@ -110,7 +110,7 @@ export default async function EventPage({ params }: Params) {
             {others.map((other) => (
               <Link
                 key={other.slug}
-                href={`/events/${other.slug}`}
+                href={`/cloud-solutions/events/${other.slug}`}
                 className="group bg-surface p-7 transition-colors hover:bg-canvas"
               >
                 <span className="badge-accent">{other.type}</span>

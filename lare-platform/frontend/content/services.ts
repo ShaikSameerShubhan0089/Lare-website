@@ -1,5 +1,6 @@
 /**
- * The four service pillars. Each drives its own route and the /services index.
+ * LARE Cloud Solutions service pillars. Each drives its own route under
+ * /cloud-solutions/services. Software and engineering work lives in technologies.ts.
  * TODO-CONTENT: metrics and client references marked @placeholder.
  */
 
@@ -31,7 +32,7 @@ export const services: Service[] = [
     slug: "training",
     index: "01",
     name: "Industry Training",
-    href: "/services/training",
+    href: "/cloud-solutions/services/training",
     tagline: "Curriculum that survives contact with the job.",
     intro:
       "We design and deliver technical training for campuses, corporates, faculty and government skill missions — built backwards from the roles people are actually hired into.",
@@ -124,7 +125,7 @@ export const services: Service[] = [
     slug: "internships",
     index: "02",
     name: "Internships",
-    href: "/services/internships",
+    href: "/cloud-solutions/services/internships",
     tagline: "Real work, supervised, with something to show for it.",
     intro:
       "Structured internship tracks that place students on live problems under practitioner supervision — and produce evidence of capability, not a completion letter.",
@@ -217,7 +218,7 @@ export const services: Service[] = [
     slug: "recruitment",
     index: "03",
     name: "Recruitment",
-    href: "/services/recruitment",
+    href: "/cloud-solutions/services/recruitment",
     tagline: "Hiring infrastructure, not a résumé pipeline.",
     intro:
       "We run the assessment, logistics and interview machinery behind campus, walk-in, mass and lateral hiring — powered by LARE Drive and staffed by people who have run drives at scale.",
@@ -297,93 +298,6 @@ export const services: Service[] = [
       {
         q: "Can you run drives outside Telangana?",
         a: "Yes. We have operated multi-centre drives across South India and coordinate remote centres through partner venues. Travel and venue costs are quoted separately and transparently.",
-      },
-    ],
-  },
-  {
-    slug: "consulting",
-    index: "04",
-    name: "Consulting",
-    href: "/services/consulting",
-    tagline: "Engineering advice from people who then build it.",
-    intro:
-      "Digital transformation, applied AI, cloud, automation and data work for MSMEs, enterprises and public-sector programmes — scoped honestly and delivered by the team that scoped it.",
-    problem:
-      "The consulting model most organisations encounter is a senior team that wins the work and a junior team that does it. Recommendations arrive as a deck, ownership transfers at exactly the moment things get difficult, and the client is left holding an implementation plan nobody on site knows how to execute.",
-    approach: [
-      "The people who assess the problem are the people who implement the fix.",
-      "Every engagement starts with a two-week diagnostic priced separately, so you can stop after it.",
-      "We write down what we will not do, and why, before work starts.",
-      "Your team pairs with ours throughout — capability transfer is a deliverable, not a courtesy.",
-      "We hand over documentation, runbooks and training, then we leave.",
-    ],
-    offerings: [
-      {
-        name: "Digital Transformation",
-        summary: "Sequenced modernisation, not a big-bang rewrite.",
-        detail:
-          "Current-state assessment, target architecture, and a phased roadmap where each phase delivers standalone value in case the next one is deferred.",
-      },
-      {
-        name: "Applied AI",
-        summary: "AI where it pays for itself, and only there.",
-        detail:
-          "Use-case identification, feasibility testing against your actual data, LLM application development, evaluation harnesses, and honest advice about which ideas to drop.",
-      },
-      {
-        name: "Software Development",
-        summary: "Custom systems built to be maintained by you.",
-        detail:
-          "Web, mobile and backend engineering with tests, documentation and a handover that assumes we will not be here in two years.",
-      },
-      {
-        name: "Cloud",
-        summary: "Migration, cost control and operational maturity.",
-        detail:
-          "AWS, Azure and GCP migration, landing-zone design, cost optimisation and the monitoring you need before you need it.",
-      },
-      {
-        name: "Automation",
-        summary: "Removing the work nobody should be doing.",
-        detail:
-          "Process mapping, workflow automation and integration between systems that were never designed to speak to each other.",
-      },
-      {
-        name: "Data & Analytics",
-        summary: "Reporting people actually open.",
-        detail:
-          "Pipeline engineering, warehouse design, dashboards and the governance to keep numbers trustworthy as the organisation grows.",
-      },
-      {
-        name: "Government Projects",
-        summary: "Public-sector delivery with public-sector discipline.",
-        detail:
-          "Tender-compliant proposals, milestone-based delivery, audit-ready documentation and the reporting cadence public programmes require.",
-      },
-    ],
-    audiences: ["MSMEs", "Startups", "Enterprises", "Government departments", "Educational institutions"],
-    outcomes: [
-      { value: 120, suffix: "+", label: "Engagements delivered", note: "@placeholder" },
-      { value: 14, label: "Days to diagnostic", note: "Fixed-scope, fixed-price" },
-      { value: 3, label: "Public programmes", note: "Central and state" },
-      { value: 100, suffix: "%", label: "Handover with runbooks" },
-    ],
-    faqs: [
-      {
-        q: "What does the two-week diagnostic actually produce?",
-        a: "A written assessment of the current state, a prioritised list of problems with estimated cost of inaction, a recommended sequence, and an indicative budget per phase. It is priced as a standalone deliverable, and a reasonable number of clients take it and implement internally. That is a legitimate outcome.",
-      },
-      {
-        q: "Do you work with MSMEs, or only large organisations?",
-        a: "MSMEs are a significant share of our consulting work, partly through the RAMP programme. Engagements are scoped to what an MSME can absorb — a fortnight of focused work that removes one real bottleneck usually beats a six-month transformation the organisation cannot staff.",
-      },
-      {
-        q: "Can you work within government procurement rules?",
-        a: "Yes. We respond to GeM and departmental tenders, deliver against milestone-based contracts, and maintain the documentation trail that public audit requires. Our CITD and RAMP work runs on exactly this basis.",
-      },
-      {
-        q: "Who owns the code?",
-        a: "You do, on payment, including the repository history. We do not retain licensing hooks over client deliverables, and we will sign your IP assignment before starting rather than negotiating it at handover.",
       },
     ],
   },

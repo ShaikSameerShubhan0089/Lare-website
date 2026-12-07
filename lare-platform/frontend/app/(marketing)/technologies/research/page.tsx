@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Research & Innovation",
   description:
     "Applied work on assessment integrity, grounded educational AI, readiness modelling, low-bandwidth delivery and skills-demand signalling.",
-  alternates: { canonical: "/research" },
+  alternates: { canonical: "/technologies/research" },
 };
 
 export default function ResearchPage() {
@@ -21,7 +21,7 @@ export default function ResearchPage() {
         eyebrow="Research & Innovation"
         title="Problems we're working on."
         intro="This is applied research, not an academic programme. Each area below is something we hit in delivery, could not solve with what existed, and are still working on."
-        crumbs={[{ label: "Research" }]}
+        crumbs={[{ label: "Technologies", href: "/technologies" }, { label: "Research" }]}
       />
 
       <section className="section">

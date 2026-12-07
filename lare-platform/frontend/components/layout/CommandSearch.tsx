@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 const SUGGESTIONS: SearchDoc[] = [
   { title: "LARE LMS", href: "/products/lare-lms", section: "Products", body: "" },
   { title: "LARE Drive", href: "/products/lare-drive", section: "Products", body: "" },
-  { title: "Industry Training", href: "/services/training", section: "Services", body: "" },
-  { title: "Government & Institutional Programmes", href: "/programs", section: "Programmes", body: "" },
+  { title: "Industry Training", href: "/cloud-solutions/services/training", section: "Services", body: "" },
+  { title: "Government & Institutional Programmes", href: "/cloud-solutions/programs", section: "Programmes", body: "" },
   { title: "Careers", href: "/careers", section: "Careers", body: "" },
   { title: "Contact", href: "/contact", section: "Pages", body: "" },
 ];

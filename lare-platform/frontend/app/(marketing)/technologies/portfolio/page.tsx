@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Portfolio",
   description:
     "Projects delivered across education, government, manufacturing, healthcare and enterprise — AI, ERP, LMS, cloud, automation, web and mobile.",
-  alternates: { canonical: "/portfolio" },
+  alternates: { canonical: "/technologies/portfolio" },
 };
 
 export default function PortfolioPage() {
@@ -19,7 +19,7 @@ export default function PortfolioPage() {
         eyebrow="Portfolio"
         title="Projects we've delivered."
         intro="Anonymised where client confidentiality applies. The stack is listed because it tells you more about the work than the description does."
-        crumbs={[{ label: "Portfolio" }]}
+        crumbs={[{ label: "Technologies", href: "/technologies" }, { label: "Portfolio" }]}
       />
 
       <section className="section">
