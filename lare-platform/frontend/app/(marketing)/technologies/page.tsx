@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 /**
  * Hub for the parent's software and engineering services. Replaces the former
  * /services/consulting page, whose process and FAQs now live here.
- * TODO (stage 3): expand content; outcome stats removed pending verification.
+ * Former consulting outcome stats stay off (pending verification).
  */
 export default function TechnologiesPage() {
   return (
@@ -36,7 +36,7 @@ export default function TechnologiesPage() {
             <LeadDialogTrigger
               intent="proposal"
               className="btn-primary"
-              context={`${parent.name} — new project`}
+              enquiry={{ company: "parent" }}
               label={
                 <>
                   Start a project
@@ -66,8 +66,8 @@ export default function TechnologiesPage() {
       <Section tone="light" backdrop="grid">
         <SectionHeader
           index={1}
-          label="Services"
-          title={`${techOfferings.length} ways we deliver.`}
+          label="What we build"
+          title={`${techOfferings.length} services.`}
           intro="Most engagements combine two or three. We will tell you which combination we think fits, including when the answer is none of them."
         />
 
@@ -159,6 +159,7 @@ export default function TechnologiesPage() {
         intro="Tell us the outcome you need and the constraints you're under. The first call is diagnostic, not a pitch."
         primaryLabel="Start a project"
         primaryIntent="proposal"
+        enquiry={{ company: "parent" }}
       />
     </>
   );

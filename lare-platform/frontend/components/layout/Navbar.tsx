@@ -91,8 +91,8 @@ export function Navbar() {
 
   /** Primary call to action follows the section: software by default, training on Cloud Solutions pages. */
   const cta = isCloudSolutionsPath(pathname)
-    ? { intent: "callback" as const, label: "Book a training call", context: "LARE Cloud Solutions — training call" }
-    : { intent: "proposal" as const, label: "Start a project", context: "Lare Consulting and Technologies — new project" };
+    ? { intent: "callback" as const, label: "Book a training call", enquiry: { company: "cloud-solutions" as const } }
+    : { intent: "proposal" as const, label: "Start a project", enquiry: { company: "parent" as const } };
 
   return (
     <header
@@ -192,7 +192,7 @@ export function Navbar() {
               key={cta.label}
               intent={cta.intent}
               label={cta.label}
-              context={cta.context}
+              enquiry={cta.enquiry}
               className="btn-primary hidden whitespace-nowrap !py-2 text-sm md:inline-flex"
             />
 
@@ -388,7 +388,7 @@ export function Navbar() {
                   key={cta.label}
                   intent={cta.intent}
                   label={cta.label}
-                  context={cta.context}
+                  enquiry={cta.enquiry}
                   className="btn-primary w-full"
                 />
                 <Link href="/portals" className="btn-secondary w-full">

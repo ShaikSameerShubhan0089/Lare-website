@@ -31,7 +31,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
             <LeadDialogTrigger
               intent="proposal"
               className="btn-primary"
-              context={service.name}
+              enquiry={{ company: "cloud-solutions", service: service.name }}
               label={
                 <>
                   Request a proposal

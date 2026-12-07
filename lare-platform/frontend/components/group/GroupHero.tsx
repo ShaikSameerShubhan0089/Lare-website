@@ -56,7 +56,7 @@ export function GroupHero() {
           <Reveal delay={0.4} className="mt-10 flex flex-wrap items-center gap-4">
             <LeadDialogTrigger
               intent="proposal"
-              context={`${parent.name} — homepage: start a project`}
+              enquiry={{ company: "parent" }}
               className="btn-primary"
               label={
                 <>

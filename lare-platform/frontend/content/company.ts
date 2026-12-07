@@ -1,5 +1,5 @@
 import type { Verifiable } from "@/lib/verified";
-import type { CompanyAssignment } from "./group";
+import type { CompanyAssignment, CompanyKey } from "./group";
 /**
  * About LARE — story, values, leadership, milestones, partners, portfolio, research.
  * TODO-CONTENT: every name, date, award and client reference here is @placeholder.
@@ -59,6 +59,12 @@ export type Person = {
   initials: string;
   /** Path under /public. Omit to render the initials monogram. */
   photo?: string;
+  /**
+   * The group company this person's role belongs to. Set ONLY once the company
+   * confirms it — the card shows a label only when present. No one is assigned
+   * a parent-company role until confirmed.
+   */
+  company?: CompanyKey;
   expertise: string[];
 };
 
@@ -206,12 +212,26 @@ export const portfolio: PortfolioItem[] = [
   { title: "Cloud landing zone", category: "Cloud", sector: "Enterprise", year: "2024", body: "Multi-account AWS landing zone with cost guardrails and centralised logging.", company: "unconfirmed", stack: ["AWS", "Terraform", "CloudWatch"] },
 ];
 
-export const researchAreas = [
-  { name: "Assessment integrity", body: "How to make remote assessment defensible rather than merely surveilled — measurement design, similarity analysis, and the review process around automated flags." },
-  { name: "Grounded educational AI", body: "Constraining assistants so they explain without completing. Retrieval grounding, refusal behaviour, and measuring whether an assistant improved learning or replaced it." },
-  { name: "Readiness modelling", body: "Composite scoring that predicts hiring outcomes better than marks do, and the fairness questions that come with any such model." },
-  { name: "Low-bandwidth delivery", body: "Learning and assessment software that degrades gracefully on intermittent connections — local-first patterns, conflict resolution, sync." },
-  { name: "Skills-demand signalling", body: "Extracting regional skills demand from hiring activity, and feeding it back into curriculum design faster than the accreditation cycle allows." },
+/**
+ * Research. `status` separates finished work from interests:
+ *   "done"     — completed work with a result. Only set once confirmed.
+ *   "interest" — an open question we are working on or want to.
+ * All five are "interest" until the company confirms otherwise; `writeup`
+ * links related blog writing without presenting it as a result.
+ */
+export type ResearchArea = {
+  name: string;
+  body: string;
+  status: "done" | "interest";
+  writeup?: { title: string; href: string };
+};
+
+export const researchAreas: ResearchArea[] = [
+  { name: "Assessment integrity", status: "interest", writeup: { title: "What actually goes wrong on drive day", href: "/knowledge/blog/what-goes-wrong-on-drive-day" }, body: "How to make remote assessment defensible rather than merely surveilled — measurement design, similarity analysis, and the review process around automated flags." },
+  { name: "Grounded educational AI", status: "interest", writeup: { title: "Building an AI mentor that refuses to do the work", href: "/knowledge/blog/ai-mentor-that-refuses" }, body: "Constraining assistants so they explain without completing. Retrieval grounding, refusal behaviour, and measuring whether an assistant improved learning or replaced it." },
+  { name: "Readiness modelling", status: "interest", writeup: { title: "Completion is not readiness", href: "/knowledge/blog/completion-is-not-readiness" }, body: "Composite scoring that predicts hiring outcomes better than marks do, and the fairness questions that come with any such model." },
+  { name: "Low-bandwidth delivery", status: "interest", writeup: { title: "Designing for the worse network", href: "/knowledge/blog/designing-for-the-worse-network" }, body: "Learning and assessment software that degrades gracefully on intermittent connections — local-first patterns, conflict resolution, sync." },
+  { name: "Skills-demand signalling", status: "interest", body: "Extracting regional skills demand from hiring activity, and feeding it back into curriculum design faster than the accreditation cycle allows." },
 ];
 
 /** @placeholder — no publications exist yet. Remove this section or populate it. */

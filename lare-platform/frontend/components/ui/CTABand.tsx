@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Section } from "./Section";
 import { Reveal } from "./Reveal";
 import { LeadDialogTrigger, type LeadIntent } from "@/components/forms/LeadDialog";
+import type { Enquiry } from "@/content/enquiry";
 
 /** Closing CTA. Always a dark band, so every page ends on the same note. */
 export function CTABand({
@@ -10,6 +11,7 @@ export function CTABand({
   intro = "Whether you run a campus, a department, or a hiring pipeline, the first conversation is free and specific to your situation.",
   primaryLabel = "Book a demo",
   primaryIntent = "demo",
+  enquiry,
   secondaryHref = "/contact",
   secondaryLabel = "Talk to our team",
 }: {
@@ -17,6 +19,8 @@ export function CTABand({
   intro?: string;
   primaryLabel?: string;
   primaryIntent?: LeadIntent;
+  /** Company/service the primary button's enquiry is for. */
+  enquiry?: Enquiry;
   secondaryHref?: string;
   secondaryLabel?: string;
 }) {
@@ -44,6 +48,7 @@ export function CTABand({
           <div className="relative mt-10 flex flex-wrap items-center justify-center gap-4">
             <LeadDialogTrigger
               intent={primaryIntent}
+              enquiry={enquiry}
               className="btn-primary"
               label={
                 <>

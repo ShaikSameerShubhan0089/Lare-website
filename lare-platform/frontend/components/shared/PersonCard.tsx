@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { companies } from "@/content/group";
 import type { Person } from "@/content/company";
 import { cn } from "@/lib/utils";
 
@@ -69,6 +70,12 @@ export function PersonCard({
             {person.name}
           </h3>
           <p className="mt-1.5 text-caption leading-snug text-white/70">{person.role}</p>
+          {/* Confirmed company only — see Person.company */}
+          {person.company && (
+            <p className="mt-2 font-mono text-eyebrow uppercase text-white/60">
+              {companies[person.company].name}
+            </p>
+          )}
         </div>
       </div>
 

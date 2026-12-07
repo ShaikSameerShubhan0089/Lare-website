@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GraduationCap } from "lucide-react";
+import { parent, site } from "@/content/site";
+import { isConfirmedCompany } from "@/content/group";
+import type { Job } from "@/content/careers";
 import { jobs, benefits, culture } from "@/content/careers";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -11,15 +14,25 @@ import { formatDate } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Open roles across engineering, delivery, programmes and talent solutions at LARE Cloud Solutions.",
+    "Open roles across engineering, delivery, programmes and talent solutions in the LARE group.",
   alternates: { canonical: "/careers" },
 };
 
 export default function CareersPage() {
+  const groups = [
+    { key: "parent", heading: parent.name, jobs: jobs.filter((j) => j.company === "parent") },
+    { key: "cloud-solutions", heading: site.name, jobs: jobs.filter((j) => j.company === "cloud-solutions") },
+    {
+      key: "unconfirmed",
+      heading: "Other open roles",
+      jobs: jobs.filter((j) => !isConfirmedCompany(j.company)),
+    },
+  ].filter((g) => g.jobs.length > 0);
+
   return (
     <>
       <PageHero
-        eyebrow="Careers"
+        eyebrow="Careers at LARE"
         title="Small teams, wide surface area."
         intro="Everyone here touches delivery — engineers take drive-day rotations, trainers review product changes. It is the cheapest way we know to stop the product drifting from what the field actually needs."
         crumbs={[{ label: "Careers" }]}
@@ -46,48 +59,39 @@ export default function CareersPage() {
             intro="Every listing states the experience band and whether it involves travel. We would rather filter honestly at the top of the funnel than waste your interview time."
           />
 
-          <ul className="border-t border-hairline">
-            {jobs.map((job, i) => (
-              <Reveal key={job.slug} as="li" delay={Math.min(i, 6) * 0.04}>
-                <Link
-                  href={`/careers/${job.slug}`}
-                  className="group grid grid-cols-1 gap-3 border-b border-hairline py-7
-                             transition-colors hover:bg-surface md:grid-cols-12 md:gap-8"
-                >
-                  <div className="md:col-span-5">
-                    <h3 className="font-display text-xl leading-snug transition-colors group-hover:text-accent">
-                      {job.title}
-                    </h3>
-                    <p className="mt-1.5 text-caption text-fg-muted">{job.summary}</p>
-                  </div>
+          {/* Students go to the subsidiary's internship programme, not the job list */}
+          <Reveal className="mb-12">
+            <Link
+              href="/cloud-solutions/services/internships"
+              className="group glass glass-hover flex flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between md:p-8"
+            >
+              <span className="flex items-start gap-4">
+                <GraduationCap className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
+                <span>
+                  <span className="block font-display text-lg font-semibold transition-colors group-hover:text-accent">
+                    Student or recent graduate?
+                  </span>
+                  <span className="mt-1 block text-caption text-fg-muted">
+                    Internships are run by {site.name}: real work, supervised, with something to
+                    show for it.
+                  </span>
+                </span>
+              </span>
+              <span className="link-arrow shrink-0">
+                See internships
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </span>
+            </Link>
+          </Reveal>
 
-                  <div className="md:col-span-2">
-                    <span className="font-mono text-eyebrow uppercase text-accent">
-                      {job.department}
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <span className="font-mono text-eyebrow uppercase text-fg-muted">
-                      {job.location}
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <span className="font-mono text-eyebrow uppercase text-fg-muted">
-                      {job.type} · {job.experience}
-                    </span>
-                  </div>
-
-                  <div className="flex items-start md:col-span-1 md:justify-end">
-                    <span className="font-mono text-eyebrow uppercase text-fg-muted">
-                      {formatDate(job.posted)}
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
+          {/* Roles grouped by confirmed company, parent first. Roles whose company is
+              not yet confirmed are listed without a company label. */}
+          {groups.map((g) => (
+            <div key={g.key} className="mb-12 last:mb-0">
+              {groups.length > 1 && <p className="eyebrow mb-4">{g.heading}</p>}
+              <JobList jobs={g.jobs} />
+            </div>
+          ))}
 
           <Reveal className="mt-10">
             <div className="border border-hairline bg-surface p-8">
@@ -158,5 +162,44 @@ export default function CareersPage() {
         secondaryLabel="Apply now"
       />
     </>
+  );
+}
+
+function JobList({ jobs }: { jobs: Job[] }) {
+  return (
+    <ul className="border-t border-hairline">
+      {jobs.map((job, i) => (
+        <Reveal key={job.slug} as="li" delay={Math.min(i, 6) * 0.04}>
+          <Link
+            href={`/careers/${job.slug}`}
+            className="group grid grid-cols-1 gap-3 border-b border-hairline py-7
+                       transition-colors hover:bg-surface md:grid-cols-12 md:gap-8"
+          >
+            <div className="md:col-span-5">
+              <h3 className="font-display text-xl leading-snug transition-colors group-hover:text-accent">
+                {job.title}
+              </h3>
+              <p className="mt-1.5 text-caption text-fg-muted">{job.summary}</p>
+            </div>
+            <div className="md:col-span-2">
+              <span className="font-mono text-eyebrow uppercase text-accent">{job.department}</span>
+            </div>
+            <div className="md:col-span-2">
+              <span className="font-mono text-eyebrow uppercase text-fg-muted">{job.location}</span>
+            </div>
+            <div className="md:col-span-2">
+              <span className="font-mono text-eyebrow uppercase text-fg-muted">
+                {job.type} · {job.experience}
+              </span>
+            </div>
+            <div className="flex items-start md:col-span-1 md:justify-end">
+              <span className="font-mono text-eyebrow uppercase text-fg-muted">
+                {formatDate(job.posted)}
+              </span>
+            </div>
+          </Link>
+        </Reveal>
+      ))}
+    </ul>
   );
 }

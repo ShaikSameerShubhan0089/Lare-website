@@ -100,7 +100,7 @@ export function CloudSolutionsSection({ index, tone }: HomeSectionProps) {
       <div className="mt-10">
         <LeadDialogTrigger
           intent="callback"
-          context={`${site.name} — homepage: training call`}
+          enquiry={{ company: "cloud-solutions", service: "Industry Training" }}
           className="btn-secondary"
           label="Book a training call"
         />

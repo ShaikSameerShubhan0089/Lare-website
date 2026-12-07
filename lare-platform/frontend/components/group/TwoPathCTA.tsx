@@ -16,7 +16,7 @@ const PATHS = [
     body: "Custom software, applied AI, cloud, automation or data work.",
     company: parent.name,
     intent: "proposal" as const,
-    context: `${parent.name} — homepage CTA: I need software`,
+    enquiry: { company: "parent" as const },
     cta: "Start a project",
     Icon: Code2,
   },
@@ -25,7 +25,7 @@ const PATHS = [
     body: "Training, workshops, internships or a government programme.",
     company: site.name,
     intent: "callback" as const,
-    context: `${site.name} — homepage CTA: I need training`,
+    enquiry: { company: "cloud-solutions" as const, service: "Industry Training" },
     cta: "Book a training call",
     Icon: GraduationCap,
   },
@@ -44,7 +44,7 @@ export function TwoPathCTA() {
       </Reveal>
 
       <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
-        {PATHS.map(({ heading, body, company, intent, context, cta, Icon }, i) => (
+        {PATHS.map(({ heading, body, company, intent, enquiry, cta, Icon }, i) => (
           <Reveal key={heading} delay={i * 0.1} variant="scale">
             <div className="glass border-gradient flex h-full flex-col rounded-3xl p-8 md:p-10">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-400/[0.12] ring-1 ring-gold-400/25">
@@ -55,7 +55,7 @@ export function TwoPathCTA() {
               <p className="mt-6 font-mono text-eyebrow uppercase text-fg-subtle">{company}</p>
               <LeadDialogTrigger
                 intent={intent}
-                context={context}
+                enquiry={enquiry}
                 className="btn-primary mt-4 w-full sm:w-auto"
                 label={
                   <>

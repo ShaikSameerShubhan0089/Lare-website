@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { researchAreas, publications } from "@/content/company";
+import { researchAreas, type ResearchArea } from "@/content/company";
+import { sectionIndex } from "@/lib/utils";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
 };
 
 export default function ResearchPage() {
+  const done = researchAreas.filter((a) => a.status === "done");
+  const interests = researchAreas.filter((a) => a.status === "interest");
+  let n = 0;
+  const next = () => ++n;
+
   return (
     <>
       <PageHero
@@ -24,37 +30,32 @@ export default function ResearchPage() {
         crumbs={[{ label: "Technologies", href: "/technologies" }, { label: "Research" }]}
       />
 
-      <section className="section">
+      {/* Finished work — only areas confirmed as done, with a result. None yet. */}
+      {done.length > 0 && (
+        <section className="section">
+          <div className="container-grid">
+            <SectionHeader index={next()} label="Work done" title="Finished, with a result." />
+            <AreaList areas={done} />
+          </div>
+        </section>
+      )}
+
+      <section className={done.length > 0 ? "section border-t border-hairline" : "section"}>
         <div className="container-grid">
           <SectionHeader
-            index={1}
-            label="Active areas"
-            title="Five open questions."
-            intro="We publish what we learn where it is useful and admit where we are still guessing. None of these is solved."
+            index={next()}
+            label="Areas of interest"
+            title={`${countWord(interests.length)} open questions.`}
+            intro="These are questions we are working on, not results. Where we have written about one, the article is linked — it is thinking in progress, not a finding."
           />
-
-          <ol className="border-t border-hairline">
-            {researchAreas.map((area, i) => (
-              <Reveal key={area.name} as="li" delay={Math.min(i, 5) * 0.05}>
-                <div className="grid grid-cols-1 gap-4 border-b border-hairline py-8 md:grid-cols-12 md:gap-8">
-                  <span className="font-mono text-eyebrow uppercase text-accent md:col-span-1">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="font-display text-2xl leading-tight md:col-span-4">
-                    {area.name}
-                  </h2>
-                  <p className="prose-editorial md:col-span-7">{area.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
+          <AreaList areas={interests} />
         </div>
       </section>
 
       <section className="surface-dark noise">
         <div className="container-grid py-20 md:py-section">
           <Reveal>
-            <p className="section-index mb-6">02 — How we work on this</p>
+            <p className="section-index mb-6">{sectionIndex(next())} — How we work on this</p>
             <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
               <h2 className="text-display-3 max-w-headline md:col-span-6">
                 Research that has to survive Tuesday.
@@ -79,7 +80,7 @@ export default function ResearchPage() {
       <section className="section">
         <div className="container-grid">
           <SectionHeader
-            index={3}
+            index={next()}
             label="Publications"
             title="Written output."
             intro="Nothing formally published yet. Our practitioner writing is on the blog, which is where the current thinking actually lives."
@@ -109,5 +110,37 @@ export default function ResearchPage() {
         primaryLabel="Get in touch"
       />
     </>
+  );
+}
+
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+const countWord = (n: number) => WORDS[n] ?? String(n);
+
+function AreaList({ areas }: { areas: ResearchArea[] }) {
+  return (
+    <ol className="border-t border-hairline">
+      {areas.map((area, i) => (
+        <Reveal key={area.name} as="li" delay={Math.min(i, 5) * 0.05}>
+          <div className="grid grid-cols-1 gap-4 border-b border-hairline py-8 md:grid-cols-12 md:gap-8">
+            <span className="font-mono text-eyebrow uppercase text-accent md:col-span-1">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className="font-display text-2xl leading-tight md:col-span-4">{area.name}</h3>
+            <div className="md:col-span-7">
+              <p className="prose-editorial">{area.body}</p>
+              {area.writeup && (
+                <p className="mt-4 text-caption text-fg-muted">
+                  Related writing:{" "}
+                  <Link href={area.writeup.href} className="link-arrow inline-flex">
+                    {area.writeup.title}
+                    <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </Link>
+                </p>
+              )}
+            </div>
+          </div>
+        </Reveal>
+      ))}
+    </ol>
   );
 }

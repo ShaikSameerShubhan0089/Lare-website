@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { companies, isConfirmedCompany } from "@/content/group";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
@@ -43,7 +44,7 @@ export default async function JobPage({ params }: Params) {
     employmentType: job.type.toUpperCase().replace("-", "_"),
     hiringOrganization: {
       "@type": "Organization",
-      name: site.name,
+      name: isConfirmedCompany(job.company) ? companies[job.company].name : site.name,
       sameAs: site.url,
     },
     jobLocation: {
@@ -59,13 +60,21 @@ export default async function JobPage({ params }: Params) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
-      />
+      {/* JobPosting data is published only once the hiring company is confirmed,
+          so job search engines never index a role under the wrong company. */}
+      {isConfirmedCompany(job.company) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
+        />
+      )}
 
       <PageHero
-        eyebrow={`Careers — ${job.department}`}
+        eyebrow={
+          isConfirmedCompany(job.company)
+            ? `Careers — ${job.department} · ${companies[job.company].name}`
+            : `Careers — ${job.department}`
+        }
         title={job.title}
         intro={job.summary}
         crumbs={[{ label: "Careers", href: "/careers" }, { label: job.title }]}

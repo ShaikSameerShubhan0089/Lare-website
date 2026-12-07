@@ -10,7 +10,7 @@ import { PersonCard } from "@/components/shared/PersonCard";
 export const metadata: Metadata = {
   title: "Leadership",
   description:
-    "The founding committee and advisory committee behind LARE Cloud Solutions.",
+    "The founding committee and advisory committee of the LARE group.",
   alternates: { canonical: "/about/leadership" },
 };
 

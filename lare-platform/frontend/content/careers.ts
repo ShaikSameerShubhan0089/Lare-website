@@ -1,3 +1,4 @@
+import type { CompanyAssignment } from "./group";
 /**
  * Careers. Job list here is the fallback/seed — the live site reads /api/jobs and
  * falls back to this when the backend is unreachable, so the page never renders empty.
@@ -16,11 +17,14 @@ export type Job = {
   responsibilities: string[];
   requirements: string[];
   niceToHave?: string[];
+  /** Hiring company. "unconfirmed" until the company confirms it. */
+  company: CompanyAssignment;
 };
 
 export const jobs: Job[] = [
   {
     slug: "senior-full-stack-engineer",
+    company: "unconfirmed",
     title: "Senior Full-Stack Engineer",
     department: "Engineering",
     location: "Hyderabad · Hybrid",
@@ -51,6 +55,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "technical-trainer-cloud-devops",
+    company: "unconfirmed",
     title: "Technical Trainer — Cloud & DevOps",
     department: "Delivery",
     location: "Hyderabad · Travel required",
@@ -75,6 +80,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "programme-manager-government",
+    company: "unconfirmed",
     title: "Programme Manager — Government Programmes",
     department: "Programmes",
     location: "Hyderabad",
@@ -99,6 +105,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "placement-partnerships-lead",
+    company: "unconfirmed",
     title: "Placement Partnerships Lead",
     department: "Talent Solutions",
     location: "Hyderabad · Travel required",
@@ -122,6 +129,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "ux-engineer",
+    company: "unconfirmed",
     title: "UX Engineer",
     department: "Engineering",
     location: "Hyderabad · Hybrid",
@@ -144,6 +152,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "internship-engineering",
+    company: "unconfirmed",
     title: "Engineering Internship",
     department: "Engineering",
     location: "Hyderabad · Hybrid",

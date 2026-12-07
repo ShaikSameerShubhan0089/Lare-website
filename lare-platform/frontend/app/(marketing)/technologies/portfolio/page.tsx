@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 /** No publishable projects → no page, and every link to it is withdrawn. */
 export default function PortfolioPage() {
   if (!projectsLive) notFound();
+  // Derived from what is actually visible, so the copy never describes hidden work.
+  const sectors = listFormat([...new Set(portfolio.map((p) => p.sector.toLowerCase()))]);
+  const companiesShown = new Set(portfolio.map((p) => p.company)).size;
 
   return (
     <>
@@ -32,7 +35,7 @@ export default function PortfolioPage() {
             index={1}
             label="Projects"
             title={portfolio.length === 1 ? "One engagement." : `${portfolio.length} engagements.`}
-            intro="Across education, government, manufacturing, healthcare and enterprise. Filter by discipline."
+            intro={`Across ${sectors}. Filter by discipline${companiesShown > 1 ? " or company" : ""}.`}
           />
 
           <PortfolioGrid />
@@ -48,7 +51,14 @@ export default function PortfolioPage() {
         title="Have a project in mind?"
         intro="Every engagement starts with a fixed-scope, fixed-price diagnostic. A reasonable number of clients take that and implement internally, which is a legitimate outcome."
         primaryLabel="Request a proposal"
+        primaryIntent="proposal"
+        enquiry={{ company: "parent" }}
       />
     </>
   );
+}
+
+function listFormat(items: string[]) {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }

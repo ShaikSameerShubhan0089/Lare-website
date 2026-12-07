@@ -5,7 +5,7 @@ import { ApplyForm } from "@/components/forms/ApplyForm";
 
 export const metadata: Metadata = {
   title: "Apply",
-  description: "Apply to a role at LARE Cloud Solutions.",
+  description: "Apply to a role in the LARE group.",
   alternates: { canonical: "/careers/apply" },
   robots: { index: false, follow: true },
 };
