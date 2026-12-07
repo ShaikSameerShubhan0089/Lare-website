@@ -14,7 +14,7 @@ export type Post = {
   date: string;
   readingTime: string;
   body: string[];
-};
+} & Verifiable;
 
 export const posts: Post[] = [
   {
@@ -261,7 +261,7 @@ export type Download = {
   id: string;
   body: string;
   gated: boolean;
-};
+} & Verifiable;
 
 /** @placeholder — files do not exist yet; the endpoint returns 404 until they do. */
 export const downloads: Download[] = [
@@ -289,7 +289,7 @@ export type LareEvent = {
   summary: string;
   agenda: { time: string; item: string }[];
   registrationOpen: boolean;
-};
+} & Verifiable;
 
 /** @placeholder — all events invented. */
 export const events: LareEvent[] = [
@@ -404,7 +404,7 @@ export const getEvent = (slug: string) => events.find((e) => e.slug === slug);
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** @placeholder — every testimonial requires written consent before publication. */
-export const testimonials = [
+export const testimonials: ({ quote: string; name: string; role: string; org: string } & Verifiable)[] = [
   { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a student.", name: "Name pending", role: "Student", org: "Institution pending", hold: true },
   { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a placement officer.", name: "Name pending", role: "Head of Training & Placement", org: "Institution pending", hold: true },
   { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a recruiter.", name: "Name pending", role: "Talent Acquisition Lead", org: "Company pending", hold: true },

@@ -4,7 +4,8 @@ import { ArrowRight, GraduationCap } from "lucide-react";
 import { parent, site } from "@/content/site";
 import { isConfirmedCompany } from "@/content/group";
 import type { Job } from "@/content/careers";
-import { jobs, benefits, culture } from "@/content/careers";
+import { benefits, culture } from "@/content/careers";
+import { visibleJobs as jobs, jobsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,7 +15,7 @@ import { formatDate } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Open roles across engineering, delivery, programmes and talent solutions in the LARE group.",
+    "Careers in the LARE group. Students looking for internships can start with LARE Cloud Solutions.",
   alternates: { canonical: "/careers" },
 };
 
@@ -37,15 +38,22 @@ export default function CareersPage() {
         intro="Everyone here touches delivery — engineers take drive-day rotations, trainers review product changes. It is the cheapest way we know to stop the product drifting from what the field actually needs."
         crumbs={[{ label: "Careers" }]}
         actions={
-          <>
-            <Link href="#openings" className="btn-primary">
-              {jobs.length} open roles
+          jobsLive ? (
+            <>
+              <Link href="#openings" className="btn-primary">
+                {jobs.length} open {jobs.length === 1 ? "role" : "roles"}
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <Link href="/careers/apply" className="btn-secondary">
+                General application
+              </Link>
+            </>
+          ) : (
+            <Link href="/cloud-solutions/services/internships" className="btn-primary">
+              Looking for an internship?
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
-            <Link href="/careers/apply" className="btn-secondary">
-              General application
-            </Link>
-          </>
+          )
         }
       />
 
@@ -55,8 +63,12 @@ export default function CareersPage() {
           <SectionHeader
             index={1}
             label="Open positions"
-            title="What we're hiring for."
-            intro="Every listing states the experience band and whether it involves travel. We would rather filter honestly at the top of the funnel than waste your interview time."
+            title={jobsLive ? "What we're hiring for." : "No open roles right now."}
+            intro={
+              jobsLive
+                ? "Every listing states the experience band and whether it involves travel. We would rather filter honestly at the top of the funnel than waste your interview time."
+                : "There are no open roles at the moment. New roles will be listed here when they open."
+            }
           />
 
           {/* Students go to the subsidiary's internship programme, not the job list */}
@@ -93,6 +105,7 @@ export default function CareersPage() {
             </div>
           ))}
 
+          {jobsLive && (
           <Reveal className="mt-10">
             <div className="border border-hairline bg-surface p-8">
               <h3 className="font-display text-xl">Nothing quite right?</h3>
@@ -106,6 +119,7 @@ export default function CareersPage() {
               </Link>
             </div>
           </Reveal>
+          )}
         </div>
       </section>
 
@@ -144,7 +158,7 @@ export default function CareersPage() {
           <SectionHeader index={3} label="Benefits" title="What we offer." />
 
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((b) => (
+            {benefits.filter((b) => !b.hold).map((b) => (
               <article key={b.name} className="bg-surface p-7">
                 <h3 className="font-display text-lg">{b.name}</h3>
                 <p className="mt-2.5 text-caption text-fg-muted">{b.body}</p>
@@ -154,13 +168,25 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <CTABand
-        title="Think you'd fit?"
-        intro="Apply to a specific role if one matches, or send a general application making the case for what you'd own."
-        primaryLabel="Get in touch"
-        secondaryHref="/careers/apply"
-        secondaryLabel="Apply now"
-      />
+      {jobsLive ? (
+        <CTABand
+          title="Think you'd fit?"
+          intro="Apply to a specific role if one matches, or send a general application making the case for what you'd own."
+          primaryLabel="Get in touch"
+          secondaryHref="/careers/apply"
+          secondaryLabel="Apply now"
+        />
+      ) : (
+        <CTABand
+          title="Students: start with an internship."
+          intro="Internships are run by LARE Cloud Solutions: real work, supervised, with something to show for it."
+          primaryLabel="Ask about internships"
+          primaryIntent="callback"
+          enquiry={{ company: "cloud-solutions", service: "Internships" }}
+          secondaryHref="/cloud-solutions/services/internships"
+          secondaryLabel="See internships"
+        />
+      )}
     </>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { posts } from "@/content/knowledge";
+import { visiblePosts as posts } from "@/content/availability";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,6 +12,8 @@ export function KnowledgePreview({
   tone = "light",
 }: { index?: number; tone?: "light" | "dark" } = {}) {
   const recent = posts.slice(0, 3);
+  // No publishable posts → no section (the pages that use it also drop its number).
+  if (recent.length === 0) return null;
 
   return (
     <Section tone={tone}>

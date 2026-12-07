@@ -62,10 +62,9 @@ const allColumns = [
   },
 ];
 
-const columns = allColumns.map((col) => ({
-  ...col,
-  links: col.links.filter((l) => isRouteLive(l.href)),
-}));
+const columns = allColumns
+  .map((col) => ({ ...col, links: col.links.filter((l) => isRouteLive(l.href)) }))
+  .filter((col) => col.links.length > 0);
 
 /** Each profile appears only once a real URL is in content/site.ts. */
 const social = [

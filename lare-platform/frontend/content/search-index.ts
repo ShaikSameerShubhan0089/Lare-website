@@ -2,10 +2,19 @@ import { techOfferings } from "./technologies";
 import { services } from "./services";
 import { products, roadmap } from "./products";
 import { programs } from "./programs";
-import { posts, events, downloads } from "./knowledge";
-import { visibleStories, visibleProjects, isRouteLive } from "./availability";
-import { jobs } from "./careers";
-import { leadership, milestones } from "./company";
+
+import {
+  visibleStories,
+  visibleProjects,
+  visiblePosts as posts,
+  visibleEvents as events,
+  visibleDownloads as downloads,
+  visibleJobs as jobs,
+  visibleMilestones as milestones,
+  isRouteLive,
+} from "./availability";
+
+import { leadership } from "./company";
 import { portals } from "./site";
 
 export type SearchDoc = {
@@ -76,10 +85,10 @@ const allDocs: SearchDoc[] = [
     title: p.name,
     href: p.href,
     section: "Products",
-    body: `${p.tagline} ${p.intro} ${p.features.map((f) => `${f.name} ${f.body}`).join(" ")}`,
+    body: `${p.tagline} ${p.intro} ${p.features.filter((f) => !f.hold).map((f) => `${f.name} ${f.body}`).join(" ")}`,
   })),
   ...products.flatMap((p) =>
-    p.features.map((f) => ({
+    p.features.filter((f) => !f.hold).map((f) => ({
       title: f.name,
       href: p.href,
       section: `Products · ${p.name}`,

@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Loader2, Upload } from "lucide-react";
 import { InlineError, LoadingState, SuccessState } from "@/components/ui/States";
 import { useAuth } from "@/context/AuthContext";
-import { jobs } from "@/content/careers";
+import { visibleJobs as jobs } from "@/content/availability";
 import { API_BASE, cn } from "@/lib/utils";
 
 const STEPS = ["Personal", "Education", "Experience", "Application"] as const;
@@ -117,7 +117,9 @@ export function ApplyForm() {
     const fd = new FormData(e.currentTarget);
     fd.set("is_fresher", String(isFresher));
     fd.set("resume", resume);
-    if (targetJob) fd.set("job_id", String(jobs.indexOf(targetJob) + 1));
+    // The API looks the role up by slug. (Previously this sent the list position
+    // as job_id, which the API rejected because it expects a UUID.)
+    if (targetJob) fd.set("job_slug", targetJob.slug);
 
     // Strip empty optional fields so FastAPI doesn't coerce "" into a number.
     for (const [key, value] of Array.from(fd.entries())) {

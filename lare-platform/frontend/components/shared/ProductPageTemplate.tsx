@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { downloadAvailable } from "@/content/availability";
 import { real } from "@/lib/placeholder";
 import { shown } from "@/lib/verified";
 import { ArrowRight, Check } from "lucide-react";
@@ -60,12 +61,15 @@ export function ProductPageTemplate({ product }: { product: Product }) {
                 </>
               }
             />
-            <LeadDialogTrigger
-              intent="brochure"
-              className="btn-secondary"
-              context={`${product.slug}-brochure`}
-              label="Download brochure"
-            />
+            {/* Only when the brochure itself is publishable (none are yet) */}
+            {downloadAvailable(`${product.slug}-brochure`) && (
+              <LeadDialogTrigger
+                intent="brochure"
+                className="btn-secondary"
+                context={`${product.slug}-brochure`}
+                label="Download brochure"
+              />
+            )}
           </>
         }
         aside={
@@ -127,11 +131,11 @@ export function ProductPageTemplate({ product }: { product: Product }) {
           index={next()}
           label="Capabilities"
           title="What's in it."
-          intro={`${product.features.length} capabilities, each of which exists because something specific went wrong without it.`}
+          intro={`${product.features.filter((f) => !f.hold).length} capabilities, each of which exists because something specific went wrong without it.`}
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {product.features.map((feature, i) => (
+          {product.features.filter((f) => !f.hold).map((feature, i) => (
             <Reveal key={feature.name} delay={Math.min(i, 8) * 0.05} variant="scale">
               <article className="glass glass-hover h-full rounded-2xl p-7">
                 <span
@@ -206,7 +210,7 @@ export function ProductPageTemplate({ product }: { product: Product }) {
         />
 
         <ol className="grid gap-4">
-          {product.journey.map((step, i) => (
+          {product.journey.filter((s) => !s.hold).map((step, i) => (
             <Reveal key={step.step} as="li" delay={Math.min(i, 7) * 0.05} variant="left">
               <div className="glass glass-hover grid items-start gap-5 rounded-2xl p-6 md:grid-cols-12 md:p-7">
                 <div className="flex items-center gap-4 md:col-span-3">
@@ -365,7 +369,7 @@ export function ProductPageTemplate({ product }: { product: Product }) {
             </p>
           </div>
           <div className="md:col-span-8">
-            <FaqAccordion items={product.faqs} />
+            <FaqAccordion items={product.faqs.filter((f) => !f.hold)} />
           </div>
         </div>
       </Section>

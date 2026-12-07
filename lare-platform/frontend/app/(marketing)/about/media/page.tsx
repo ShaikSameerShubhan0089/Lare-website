@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { downloadAvailable } from "@/content/availability";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { site } from "@/content/site";
@@ -14,14 +15,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/media" },
 };
 
+/**
+ * Boilerplate. Ownership of the products is unconfirmed, the location is the
+ * registered address (Guntur), and government relationships are not described
+ * here until confirmed. Earlier wording kept in git history (commit cc77df4).
+ */
 const boilerplate = {
   short:
-    "LARE Cloud Solutions is an industry-academia technology company. It builds the platforms, runs the programmes and operates the hiring infrastructure that connect Indian classrooms to Indian industry.",
-  long: `LARE Cloud Solutions is an industry-academia technology company headquartered in Hyderabad. Founded in ${site.founded}, it operates across four connected areas: industry training, structured internships, recruitment and assessment services, and technology consulting.
+    "LARE Cloud Solutions is an industry-academia company and a subsidiary of Lare Consulting and Technologies. It runs training, workshops, internships and hiring support that connect Indian classrooms to Indian industry.",
+  long: `LARE Cloud Solutions is an industry-academia company based in Guntur, Andhra Pradesh, and a subsidiary of Lare Consulting and Technologies. Founded in ${site.founded}, it works across industry training, workshops, structured internships, and recruitment and assessment services.
 
-The company builds and runs two production platforms. LARE LMS is learning infrastructure for institutions, organised around placement readiness rather than course completion. LARE Drive is an assessment and hiring-drive engine used to operate campus, walk-in, mass and lateral hiring.
-
-LARE delivers under central and state government mandate, including a technical skilling collaboration with the Central Institute of Tool Design (CITD) Hyderabad under the Ministry of MSME, and digital capability building for MSMEs under the World Bank-supported RAMP programme.`,
+Software development and engineering services are delivered by its parent, Lare Consulting and Technologies.`,
 };
 
 export default function MediaPage() {
@@ -38,12 +42,14 @@ export default function MediaPage() {
               <Mail className="h-4 w-4" strokeWidth={1.5} />
               Press enquiry
             </a>
-            <LeadDialogTrigger
-              intent="brochure"
-              context="media-kit"
-              className="btn-secondary"
-              label="Download media kit"
-            />
+            {downloadAvailable("media-kit") && (
+              <LeadDialogTrigger
+                intent="brochure"
+                context="media-kit"
+                className="btn-secondary"
+                label="Download media kit"
+              />
+            )}
           </>
         }
       />

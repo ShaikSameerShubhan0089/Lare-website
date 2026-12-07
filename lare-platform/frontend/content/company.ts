@@ -129,7 +129,13 @@ export const leadership: Person[] = [...foundingCommittee, ...advisoryCommittee]
  * Drawn from the company LinkedIn profile. Exact months are @placeholder — order
  * within a year may need correcting.
  */
-export const milestones = [
+/**
+ * Milestones — all LARE Cloud Solutions. Unverified until confirmed, so the
+ * production site shows none (and /about/milestones redirects to /about).
+ */
+export type Milestone = { year: string; title: string; body: string } & Verifiable;
+
+export const milestones: Milestone[] = [
   { year: "2024", title: "LARE Cloud Solutions founded", body: "Started in Guntur, Andhra Pradesh, as an AWS and AI/ML services practice working with healthcare, life sciences and education clients." },
   { year: "2024", title: "ProEdge launched", body: "Real-world AWS, DevOps, Data and AI/ML training and mentorship — the programme that became the company's campus training practice." },
   { year: "2024", title: "First campus programmes", body: "MSME-ESDP web development training at Vagdevi College and AI/ML industrial training at Krishnaveni Degree College." },

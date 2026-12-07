@@ -9,6 +9,8 @@ export type Feature = {
   body: string;
   /** lucide-react icon name, resolved in the component. */
   icon: string;
+  /** Claim with no source — kept in the file, never rendered. */
+  hold?: boolean;
 };
 
 export type JourneyStep = {
@@ -16,6 +18,7 @@ export type JourneyStep = {
   actor: string;
   title: string;
   body: string;
+  hold?: boolean;
 };
 
 export type PricingTier = {
@@ -40,7 +43,7 @@ export type Product = {
   solution: { title: string; body: string[] };
   features: Feature[];
   differentiators: { title: string; body: string }[];
-  faqs: { q: string; a: string }[];
+  faqs: { q: string; a: string; hold?: boolean }[];
   stats: VerifiableStat[];
 
   /**
@@ -160,7 +163,7 @@ export const products: Product[] = [
         price: "₹—", // @placeholder
         unit: "per student / year",
         summary: "A single department or branch running one or two tracks.",
-        includes: ["Up to 300 students", "Student, faculty & HoD dashboards", "Project-based tracks", "Continuous assessment", "Verifiable certificates", "Email support"],
+        includes: [/* HIDDEN — no source: "Up to 300 students", */ "Student, faculty & HoD dashboards", "Project-based tracks", "Continuous assessment", "Verifiable certificates", "Email support"],
         cta: "Request pricing",
       },
       {
@@ -188,7 +191,7 @@ export const products: Product[] = [
       { q: "What happens to student data if we leave?", a: "You export everything — student records, submissions, artefacts, scores and certificates — in open formats, and we delete our copy on written confirmation. This is in the contract, not just the sales conversation." },
       { q: "Do students need reliable internet?", a: "No. Track content caches on the device and submissions queue until the connection returns. We built it this way because we deliver on campuses where the network drops several times a day." },
       { q: "How long does deployment take?", a: "Two to four weeks for a department, four to eight for a campus-wide rollout including SSO, ERP sync and faculty training. The constraint is almost always your IT team's availability for the integration work, so we plan around it up front." },
-      { q: "Is it accessible?", a: "The student and faculty interfaces target WCAG 2.1 AA — keyboard operable throughout, screen-reader labelled, and tested at 200% zoom. We will share the current conformance report on request, including the gaps we are still working on." },
+      { q: "Is it accessible?", a: "The student and faculty interfaces target WCAG 2.1 AA — keyboard operable throughout, screen-reader labelled, and tested at 200% zoom. We will share the current conformance report on request, including the gaps we are still working on.", hold: true },
     ],
 
     // Subsidiary figures (6 institutions, 13,786+ students, 95% completion)
@@ -231,12 +234,12 @@ export const products: Product[] = [
 
     features: [
       { name: "AI question generation", icon: "Sparkles", body: "Generate per-candidate question sets from a role blueprint and difficulty curve. Every item is reviewable and editable before it goes live." },
-      { name: "Coding platform", icon: "Terminal", body: "Real execution across 14 languages against hidden test cases, with time and memory limits and partial scoring." },
+      { name: "Coding platform", icon: "Terminal", body: "Real execution across 14 languages against hidden test cases, with time and memory limits and partial scoring.", hold: true },
       { name: "Remote proctoring", icon: "Eye", body: "Tab-switch, face-absence and multi-face detection with a session recording. Flags are evidence for human review, never automatic disqualification." },
       { name: "Drive orchestration", icon: "CalendarClock", body: "Registration, eligibility rules, slot allocation, venue capacity and check-in — the logistics, handled." },
       { name: "Interview workflow", icon: "Users", body: "Panel scheduling, structured rubrics, per-round scoring and written recommendations captured in the room rather than afterwards." },
       { name: "Mock drives", icon: "Repeat", body: "Full-fidelity practice runs for students on the real interface, so drive day is not their first encounter with it." },
-      { name: "Reports in 48 hours", icon: "FileText", body: "Per-candidate evidence, round-by-round scoring, funnel analytics and a shortlist you can act on immediately." },
+      { name: "Reports in 48 hours", icon: "FileText", body: "Per-candidate evidence, round-by-round scoring, funnel analytics and a shortlist you can act on immediately.", hold: true },
       { name: "Offline resilience", icon: "WifiOff", body: "The assessment client buffers locally and syncs on reconnect. A network drop does not cost a candidate their attempt." },
       { name: "Integrations", icon: "Plug", body: "Push shortlists to your ATS, pull cohorts from LARE LMS, and wire the whole thing through the REST API." },
     ],
@@ -288,7 +291,7 @@ export const products: Product[] = [
       { step: "04", actor: "Student", title: "Assessment", body: "Per-candidate question set, real code execution, proctored session, local buffering against network loss." },
       { step: "05", actor: "Company", title: "Review & shortlist", body: "Scores, submitted code and proctoring evidence in one view. Flags reviewed by a human before anyone is cut." },
       { step: "06", actor: "Company", title: "Interview rounds", body: "Panels scheduled automatically, scoring against the pre-agreed rubric, recommendations written in the room." },
-      { step: "07", actor: "All", title: "Report in 48 hours", body: "Company gets the shortlist and funnel. Institution gets participation and conversion. Students get their results." },
+      { step: "07", actor: "All", title: "Report in 48 hours", body: "Company gets the shortlist and funnel. Institution gets participation and conversion. Students get their results.", hold: true },
     ],
 
     differentiators: [
@@ -304,7 +307,7 @@ export const products: Product[] = [
         price: "₹—", // @placeholder
         unit: "per drive",
         summary: "One-off campus or walk-in drives.",
-        includes: ["Up to 500 candidates", "Assessment & coding platform", "Standard proctoring", "Interview workflow", "48-hour report", "Email support"],
+        includes: [/* HIDDEN — no source: "Up to 500 candidates", */ "Assessment & coding platform", "Standard proctoring", "Interview workflow", /* HIDDEN — no source: "48-hour report", */ "Email support"],
         cta: "Request pricing",
       },
       {
@@ -330,8 +333,8 @@ export const products: Product[] = [
       { q: "How do you stop candidates from cheating?", a: "Layered, and honestly: per-candidate generated question sets make leaked papers near-worthless, code is checked against hidden tests plus similarity analysis across the cohort, and proctoring flags tab switches, face absence and multiple faces. No proctoring is perfect. Ours is designed to be defensible when a candidate challenges a decision, which matters more than claiming it is airtight." },
       { q: "What if a candidate's internet drops mid-assessment?", a: "The client buffers answers locally and syncs on reconnect, and the timer accounts for verified disconnection. The candidate resumes where they were. We built this because it happens on nearly every campus drive." },
       { q: "Can we use our own question bank?", a: "Yes. Import your existing bank, use AI generation, or mix both. Generated items always go through human review before a live drive — nothing reaches a candidate unreviewed." },
-      { q: "Which languages does the coding platform support?", a: "C, C++, Java, Python, JavaScript, TypeScript, Go, Rust, Kotlin, Swift, C#, PHP, Ruby and SQL, each with configurable time and memory limits." },
-      { q: "Do you provide on-ground support on drive day?", a: "Yes, and for anything above roughly 300 candidates we strongly recommend it. Coordinators handle check-in, queueing and incidents so your panel only interviews. We also run a dress rehearsal on the actual venue hardware the day before." },
+      { q: "Which languages does the coding platform support?", a: "C, C++, Java, Python, JavaScript, TypeScript, Go, Rust, Kotlin, Swift, C#, PHP, Ruby and SQL, each with configurable time and memory limits.", hold: true },
+      { q: "Do you provide on-ground support on drive day?", a: "Yes, and for anything above roughly 300 candidates we strongly recommend it. Coordinators handle check-in, queueing and incidents so your panel only interviews. We also run a dress rehearsal on the actual venue hardware the day before.", hold: true },
       { q: "How is candidate data handled?", a: "Stored in India, encrypted at rest and in transit, retained for a contractually agreed window and then deleted. Candidates are told at registration what is collected, what is monitored and how long it is kept." },
     ],
 

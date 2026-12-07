@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, CalendarX, Loader2 } from "lucide-react";
 import { postJSON } from "@/lib/utils";
 import { EmptyState, InlineError, SuccessState } from "@/components/ui/States";
@@ -9,12 +9,23 @@ export function EventRegistrationForm({
   eventSlug,
   eventTitle,
   open,
+  closesAt,
+  past = false,
 }: {
   eventSlug: string;
   eventTitle: string;
   open: boolean;
+  /** ISO timestamp after which registration closes, checked in the browser too. */
+  closesAt?: string;
+  past?: boolean;
 }) {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  // The page is regenerated hourly; this closes the form the moment the event
+  // ends even on a page served from cache. The backend refuses late entries too.
+  const [expired, setExpired] = useState(past);
+  useEffect(() => {
+    if (closesAt && Date.now() > new Date(closesAt).getTime()) setExpired(true);
+  }, [closesAt]);
   const [error, setError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -38,6 +49,16 @@ export function EventRegistrationForm({
       setState("idle");
       setError(err instanceof Error ? err.message : "Registration failed.");
     }
+  }
+
+  if (expired) {
+    return (
+      <EmptyState
+        icon={<CalendarX className="h-6 w-6" strokeWidth={1.5} aria-hidden />}
+        title="This event has finished"
+        body="Registration is closed."
+      />
+    );
   }
 
   if (!open) {

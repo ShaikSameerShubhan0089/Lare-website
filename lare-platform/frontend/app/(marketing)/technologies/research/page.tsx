@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { researchAreas, type ResearchArea } from "@/content/company";
 import { sectionIndex } from "@/lib/utils";
+import { isRouteLive, postsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -46,7 +47,11 @@ export default function ResearchPage() {
             index={next()}
             label="Areas of interest"
             title={`${countWord(interests.length)} open questions.`}
-            intro="These are questions we are working on, not results. Where we have written about one, the article is linked — it is thinking in progress, not a finding."
+            intro={
+              postsLive
+                ? "These are questions we are working on, not results. Where we have written about one, the article is linked — it is thinking in progress, not a finding."
+                : "These are questions we are working on, not results."
+            }
           />
           <AreaList areas={interests} />
         </div>
@@ -83,12 +88,18 @@ export default function ResearchPage() {
             index={next()}
             label="Publications"
             title="Written output."
-            intro="Nothing formally published yet. Our practitioner writing is on the blog, which is where the current thinking actually lives."
+            intro={
+              postsLive
+                ? "Nothing formally published yet. Our practitioner writing is on the blog, which is where the current thinking actually lives."
+                : "Nothing formally published yet."
+            }
             aside={
-              <Link href="/knowledge/blog" className="link-arrow mt-6">
-                Read the blog
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-              </Link>
+              isRouteLive("/knowledge/blog") ? (
+                <Link href="/knowledge/blog" className="link-arrow mt-6">
+                  Read the blog
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </Link>
+              ) : undefined
             }
           />
 
@@ -128,7 +139,7 @@ function AreaList({ areas }: { areas: ResearchArea[] }) {
             <h3 className="font-display text-2xl leading-tight md:col-span-4">{area.name}</h3>
             <div className="md:col-span-7">
               <p className="prose-editorial">{area.body}</p>
-              {area.writeup && (
+              {area.writeup && isRouteLive(area.writeup.href) && (
                 <p className="mt-4 text-caption text-fg-muted">
                   Related writing:{" "}
                   <Link href={area.writeup.href} className="link-arrow inline-flex">

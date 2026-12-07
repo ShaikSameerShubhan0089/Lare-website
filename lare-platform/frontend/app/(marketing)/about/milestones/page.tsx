@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { milestones } from "@/content/company";
+import { notFound } from "next/navigation";
+import { visibleMilestones as milestones, milestonesLive } from "@/content/availability";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,11 +13,12 @@ export const metadata: Metadata = {
 };
 
 export default function MilestonesPage() {
+  if (!milestonesLive) notFound();
   return (
     <>
       <PageHero
         eyebrow={`About — Milestones · ${site.name}`}
-        title="Seven years, in order."
+        title="Milestones."
         intro="Each of these changed what the company could do next. The platforms in particular exist because the previous stage ran into a wall."
         crumbs={[{ label: "About", href: "/about" }, { label: "Milestones" }]}
       />

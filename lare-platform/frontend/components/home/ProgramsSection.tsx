@@ -32,9 +32,7 @@ export function ProgramsSection() {
                   <ShieldCheck className="h-3 w-3" strokeWidth={2} aria-hidden />
                   {program.status}
                 </span>
-                <span className="font-mono text-eyebrow uppercase text-fg-subtle">
-                  {program.period}
-                </span>
+                {/* Programme period hidden — "active since" dates are unconfirmed */}
               </div>
 
               <h3 className="text-display-4 font-semibold">{program.name}</h3>

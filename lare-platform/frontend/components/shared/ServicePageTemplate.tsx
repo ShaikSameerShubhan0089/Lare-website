@@ -174,7 +174,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
             </p>
           </div>
           <div className="md:col-span-8">
-            <FaqAccordion items={service.faqs} />
+            <FaqAccordion items={service.faqs.filter((f) => !f.hold)} />
           </div>
         </div>
       </Section>

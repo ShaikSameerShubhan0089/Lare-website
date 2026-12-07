@@ -62,7 +62,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products"
         title="Software we run before we sell."
-        intro="Two platforms, both in production. They exist because the alternatives could not model an Indian academic calendar or survive a campus network — and we needed them for our own delivery first."
+        intro="Two platforms, both in production. They exist because the alternatives could not model an Indian academic calendar or survive a campus network."
         crumbs={[{ label: "Products" }]}
         actions={
           <>
@@ -124,7 +124,7 @@ export default function ProductsPage() {
                       <p className="prose-editorial">{product.intro}</p>
 
                       <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                        {product.features.slice(0, 6).map((f) => (
+                        {product.features.filter((f) => !f.hold).slice(0, 6).map((f) => (
                           <li key={f.name} className="flex items-start gap-3">
                             <Check
                               className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { jobsLive } from "@/content/availability";
 import { Suspense } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { ApplyForm } from "@/components/forms/ApplyForm";
@@ -11,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function ApplyPage() {
+  // No publishable jobs → no application form (middleware redirects to /careers).
+  if (!jobsLive) notFound();
   return (
     <>
       <PageHero

@@ -25,7 +25,7 @@ export function ProgramPageTemplate({ program }: { program: Program }) {
             {[
               ["Partner", program.partner],
               ["Status", program.status],
-              ["Period", program.period],
+              // "Period" hidden — "active since" dates are unconfirmed
               ["Location", program.location],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">

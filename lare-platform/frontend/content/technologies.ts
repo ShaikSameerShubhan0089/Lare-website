@@ -27,7 +27,7 @@ export const technologies = {
   /** "How we work" — the process section on /technologies. */
   approach: [
     "The people who assess the problem are the people who implement the fix.",
-    "Every engagement starts with a two-week diagnostic priced separately, so you can stop after it.",
+    "Every engagement starts with a short diagnostic, priced separately, so you can stop after it.",
     "We write down what we will not do, and why, before work starts.",
     "Your team pairs with ours throughout — capability transfer is a deliverable, not a courtesy.",
     "We hand over documentation, runbooks and training, then we leave.",
@@ -35,12 +35,12 @@ export const technologies = {
   audiences: ["MSMEs", "Startups", "Enterprises", "Government departments", "Educational institutions"],
   faqs: [
     {
-      q: "What does the two-week diagnostic actually produce?",
+      q: "What does the diagnostic actually produce?",
       a: "A written assessment of the current state, a prioritised list of problems with estimated cost of inaction, a recommended sequence, and an indicative budget per phase. It is priced as a standalone deliverable, and a reasonable number of clients take it and implement internally. That is a legitimate outcome.",
     },
     {
       q: "Do you work with MSMEs, or only large organisations?",
-      a: "MSMEs are a significant share of our consulting work. Engagements are scoped to what an MSME can absorb — a fortnight of focused work that removes one real bottleneck usually beats a six-month transformation the organisation cannot staff.",
+      a: "MSMEs are a significant share of our consulting work. Engagements are scoped to what an MSME can absorb — a short, focused piece of work that removes one real bottleneck usually beats a six-month transformation the organisation cannot staff.",
     },
     {
       q: "Can you work within government procurement rules?",
@@ -48,7 +48,7 @@ export const technologies = {
     },
     {
       q: "Who owns the code?",
-      a: "You do, on payment, including the repository history. We do not retain licensing hooks over client deliverables, and we will sign your IP assignment before starting rather than negotiating it at handover.",
+      a: "Code ownership and licensing are agreed in writing before work starts.",
     },
   ],
 };

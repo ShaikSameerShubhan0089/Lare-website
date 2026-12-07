@@ -54,7 +54,7 @@ export function PlatformsShowcase() {
                 <p className="relative mt-6 text-body text-fg-muted">{product.intro}</p>
 
                 <ul className="relative mt-8 grid gap-2.5 border-t border-white/10 pt-7 sm:grid-cols-2">
-                  {product.features.slice(0, 6).map((f) => (
+                  {product.features.filter((f) => !f.hold).slice(0, 6).map((f) => (
                     <li key={f.name} className="flex items-start gap-2.5">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"

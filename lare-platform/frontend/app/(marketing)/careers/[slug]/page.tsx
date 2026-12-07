@@ -3,7 +3,7 @@ import { companies, isConfirmedCompany } from "@/content/group";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { jobs, getJob } from "@/content/careers";
+import { visibleJobs as jobs, getVisibleJob as getJob } from "@/content/availability";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -11,6 +11,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Only publishable jobs get a page; middleware sends the rest to /careers. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return jobs.map((j) => ({ slug: j.slug }));

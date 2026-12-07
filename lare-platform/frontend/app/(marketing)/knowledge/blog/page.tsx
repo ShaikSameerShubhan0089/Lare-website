@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { posts } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visiblePosts as posts, postsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  if (!postsLive) notFound();
   const [lead, ...rest] = posts;
 
   return (

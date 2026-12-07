@@ -3,7 +3,8 @@ import { real } from "@/lib/placeholder";
 import { cloudMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin, Users } from "lucide-react";
-import { events } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visibleEvents, eventsLive, isPastEvent } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,8 +18,12 @@ export const metadata: Metadata = cloudMeta({
   path: "/cloud-solutions/events",
 });
 
+/** Regenerated hourly so an event flips to "past" without a redeploy. */
+export const revalidate = 3600;
+
 export default function EventsPage() {
-  const sorted = [...events].sort(
+  if (!eventsLive) notFound();
+  const sorted = [...visibleEvents].sort(
     (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
   );
 
@@ -35,7 +40,7 @@ export default function EventsPage() {
         <div className="container-grid">
           <SectionHeader
             index={1}
-            label="Upcoming"
+            label="Events"
             title={`${sorted.length} events.`}
             intro="Registration is handled here. Seats are real numbers, not scarcity theatre — when a cohort fills we close it."
           />
@@ -48,7 +53,9 @@ export default function EventsPage() {
                     <div className="lg:col-span-7">
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="badge-accent">{event.type}</span>
-                        {event.registrationOpen ? (
+                        {isPastEvent(event) ? (
+                          <span className="badge">Past event · Registration closed</span>
+                        ) : event.registrationOpen ? (
                           <span className="badge">Registration open</span>
                         ) : (
                           <span className="badge">Closed</span>

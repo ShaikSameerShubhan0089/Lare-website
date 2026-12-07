@@ -4,9 +4,9 @@ import { services } from "@/content/services";
 import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
 import { programs } from "@/content/programs";
-import { posts, events } from "@/content/knowledge";
-import { visibleStories, isRouteLive } from "@/content/availability";
-import { jobs } from "@/content/careers";
+
+import { visibleStories, visiblePosts as posts, visibleEvents as events, visibleJobs as jobs, isRouteLive } from "@/content/availability";
+
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { shown } from "@/lib/verified";
-import { story, vision, values, milestones } from "@/content/company";
+import { story, vision, values } from "@/content/company";
+import { visibleMilestones as milestones, isRouteLive } from "@/content/availability";
 import { confirmed, headlineStats, parent, site } from "@/content/site";
 import { techOfferings } from "@/content/technologies";
 import { PageHero } from "@/components/ui/PageHero";
@@ -180,7 +181,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 05 — Milestones: LARE Cloud Solutions only. No parent milestones yet. */}
+      {/* 05 — Milestones: LARE Cloud Solutions only, verified only. No parent milestones yet. */}
+      {milestones.length > 0 && (
       <section className="surface-dark noise">
         <div className="container-grid py-20 md:py-section">
           <SectionHeader
@@ -210,18 +212,19 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
+      )}
 
       {/* Elsewhere */}
       <section className="section">
         <div className="container-grid">
-          <p className="section-index mb-8">06 — More about us</p>
+          <p className="section-index mb-8">{milestones.length > 0 ? "06" : "05"} — More about us</p>
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
             {[
               { href: "/about/leadership", title: "Leadership", body: "Who runs what, and what they did before." },
-              { href: "/about/milestones", title: "Milestones", body: "The full timeline since 2019." },
+              { href: "/about/milestones", title: "Milestones", body: `The ${site.name} timeline.` },
               { href: "/about/gallery", title: "Gallery", body: "Programmes, campuses and delivery in progress." },
               { href: "/about/media", title: "Media & press", body: "Coverage, boilerplate and the media kit." },
-            ].map((link) => (
+            ].filter((link) => isRouteLive(link.href)).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

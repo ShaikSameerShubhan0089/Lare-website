@@ -43,7 +43,7 @@ const links = [
     actor: "Employers",
     verb: "We enable",
     icon: Briefcase,
-    body: "LARE Drive runs the assessment, proctoring and interview machinery so drives are decided on evidence within forty-eight hours instead of three weeks.",
+    body: "LARE Drive runs the assessment, proctoring and interview machinery so drives are decided on evidence.", // HIDDEN — no source: "within forty-eight hours instead of three weeks"
     proof: [{ stat: stat("Hiring drives run"), text: (s: VerifiableStat) => `${fmt(s)} drives run` }],
     href: "/products/lare-drive",
     cta: "LARE Drive",

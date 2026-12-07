@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { posts, downloads, events } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visiblePosts as posts, visibleDownloads as downloads, visibleEvents as events, knowledgeLive } from "@/content/availability";
 import { visibleStories, isRouteLive } from "@/content/availability";
+import { postsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function KnowledgePage() {
+  if (!knowledgeLive) notFound();
   const allSections = [
     { href: "/knowledge/blog", title: "Blog", count: `${posts.length} articles`, body: "Practitioner notes on skilling, hiring and building software for hard conditions." },
     { href: "/knowledge/case-studies", title: "Case studies", count: `${visibleStories.length} studies`, body: "What we did on specific engagements, and what it produced." },

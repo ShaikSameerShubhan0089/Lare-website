@@ -238,12 +238,15 @@ const allNavigation: NavItem[] = [
 ];
 
 /** Navigation with links to withdrawn (unverified-only) pages removed. */
-export const navigation: NavItem[] = allNavigation.map((item) => ({
-  ...item,
-  columns: item.columns
-    ?.map((col) => ({ ...col, links: col.links.filter((l) => isRouteLive(l.href)) }))
-    .filter((col) => col.links.length > 0),
-}));
+export const navigation: NavItem[] = allNavigation
+  .map((item) => ({
+    ...item,
+    columns: item.columns
+      ?.map((col) => ({ ...col, links: col.links.filter((l) => isRouteLive(l.href)) }))
+      .filter((col) => col.links.length > 0),
+  }))
+  // A menu whose every link is withdrawn (e.g. Insights) disappears entirely.
+  .filter((item) => (item.columns ? item.columns.length > 0 : isRouteLive(item.href)));
 
 /** Portal entry points — the bridge from marketing site to product. */
 export const portals = [

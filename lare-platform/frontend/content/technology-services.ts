@@ -5,7 +5,8 @@
  * approach and the FAQs in content/technologies.ts. Where a page applies one of
  * those general promises to a specific service in a more specific way, the line
  * is marked `// EXTENDS:` so it can be checked — nothing here sets a price, a
- * timeline beyond the existing two-week diagnostic, or a support commitment.
+ * timeline, or a support commitment. The diagnostic is described as "short"
+ * and ownership as "agreed in writing before work starts", per the approved wording.
  */
 
 export type TechServiceDetail = {
@@ -18,11 +19,11 @@ export type TechServiceDetail = {
   related: string[];
 };
 
-const DIAGNOSTIC = "Two weeks, priced separately — you can stop after it.";
+const DIAGNOSTIC = "A short diagnostic, priced separately — you can stop after it.";
 const HANDOVER = "Documentation, runbooks and training for your team. Then we leave.";
 const OWNERSHIP_FAQ = {
   q: "Who owns what you build?",
-  a: "You do, on payment, including the repository history. We do not retain licensing hooks over client deliverables, and we will sign your IP assignment before starting rather than negotiating it at handover.",
+  a: "Code ownership and licensing are agreed in writing before work starts.",
 };
 
 export const techServiceDetails: TechServiceDetail[] = [
@@ -43,7 +44,8 @@ export const techServiceDetails: TechServiceDetail[] = [
       { step: "Hand over", body: HANDOVER },
     ],
     receive: [
-      "The source code and its full repository history, owned by you on payment",
+      "The source code",
+      "Code ownership and licensing are agreed in writing before work starts.",
       "Automated tests",
       "Documentation of how the system works and why",
       "Runbooks and training for your team",
@@ -79,7 +81,8 @@ export const techServiceDetails: TechServiceDetail[] = [
     receive: [
       "A written list of use cases: which to pursue, which to drop, and why",
       "Feasibility results against your own data",
-      "The application, with its source code owned by you on payment",
+      "The application and its source code",
+      "Code ownership and licensing are agreed in writing before work starts.",
       // EXTENDS: the evaluation harness is handed over with the application.
       "The evaluation harness, so you can keep measuring quality",
       "Documentation, runbooks and training",
@@ -120,8 +123,8 @@ export const techServiceDetails: TechServiceDetail[] = [
       // EXTENDS: monitoring is in place before handover.
       "Monitoring in place before handover",
       "Runbooks for operating the environment, and training for your team",
-      // EXTENDS: ownership on payment applied to infrastructure configuration.
-      "Infrastructure configuration, owned by you on payment",
+      "Infrastructure configuration",
+      "Code ownership and licensing are agreed in writing before work starts.",
     ],
     faqs: [
       { q: "Which cloud providers do you work with?", a: "AWS, Azure and Google Cloud." },
@@ -150,7 +153,8 @@ export const techServiceDetails: TechServiceDetail[] = [
     ],
     receive: [
       "A map of the process as it actually runs",
-      "Working automations and integrations, owned by you on payment",
+      "Working automations and integrations",
+      "Code ownership and licensing are agreed in writing before work starts.",
       "Documentation and runbooks for the people who will maintain them",
       "Training for the staff who use them",
     ],
@@ -188,8 +192,8 @@ export const techServiceDetails: TechServiceDetail[] = [
       "Data pipelines and a warehouse design",
       "Dashboards built on agreed definitions",
       "Written definitions and a named owner for each key figure",
-      // EXTENDS: ownership on payment applied to pipeline code and configuration.
-      "Pipeline code and configuration, owned by you on payment",
+      "Pipeline code and configuration",
+      "Code ownership and licensing are agreed in writing before work starts.",
       "Documentation, runbooks and training",
     ],
     faqs: [
@@ -234,7 +238,7 @@ export const techServiceDetails: TechServiceDetail[] = [
         a: "No. Each phase delivers standalone value in case the next is deferred, and the diagnostic is priced separately so you can stop after it.",
       },
       {
-        q: "What does the two-week diagnostic actually produce?",
+        q: "What does the diagnostic actually produce?",
         a: "A written assessment of the current state, a prioritised list of problems with estimated cost of inaction, a recommended sequence, and an indicative budget per phase. It is priced as a standalone deliverable, and a reasonable number of clients take it and implement internally. That is a legitimate outcome.",
       },
     ],

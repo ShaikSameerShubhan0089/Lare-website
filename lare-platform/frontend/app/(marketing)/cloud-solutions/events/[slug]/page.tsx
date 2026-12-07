@@ -4,7 +4,7 @@ import { cloudMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { events, getEvent } from "@/content/knowledge";
+import { visibleEvents, getVisibleEvent, isPastEvent } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,13 +13,17 @@ import { formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/** Only publishable events get a page. Regenerated hourly for the past/closed state. */
+export const dynamicParams = false;
+export const revalidate = 3600;
+
 export function generateStaticParams() {
-  return events.map((e) => ({ slug: e.slug }));
+  return visibleEvents.map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const event = getEvent(slug);
+  const event = getVisibleEvent(slug);
   if (!event) return { title: "Event not found" };
 
   return cloudMeta({
@@ -31,15 +35,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function EventPage({ params }: Params) {
   const { slug } = await params;
-  const event = getEvent(slug);
+  const event = getVisibleEvent(slug);
   if (!event) notFound();
 
-  const others = events.filter((e) => e.slug !== event.slug).slice(0, 3);
+  const past = isPastEvent(event);
+  const others = visibleEvents.filter((e) => e.slug !== event.slug).slice(0, 3);
 
   return (
     <>
       <PageHero
-        eyebrow={`Events — ${event.type}`}
+        eyebrow={past ? `Past event — ${event.type}` : `Events — ${event.type}`}
         title={event.title}
         intro={event.summary}
         crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Events", href: "/cloud-solutions/events" }, { label: event.title }]}
@@ -99,7 +104,9 @@ export default async function EventPage({ params }: Params) {
                 <EventRegistrationForm
                   eventSlug={event.slug}
                   eventTitle={event.title}
-                  open={event.registrationOpen}
+                  open={event.registrationOpen && !past}
+                  closesAt={`${event.endDate ?? event.date}T23:59:59+05:30`}
+                  past={past}
                 />
               </div>
             </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { downloadAvailable } from "@/content/availability";
 import { cloudMeta } from "@/lib/metadata";
 import { shown } from "@/lib/verified";
 import Link from "next/link";
@@ -31,9 +32,11 @@ export default function ProgramsPage() {
               Discuss a programme
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
-            <Link href="/knowledge/downloads" className="btn-secondary">
-              Capability statement
-            </Link>
+            {downloadAvailable("government-capability") && (
+              <Link href="/knowledge/downloads" className="btn-secondary">
+                Capability statement
+              </Link>
+            )}
           </>
         }
       />
@@ -54,9 +57,7 @@ export default function ProgramsPage() {
                     <div className="lg:col-span-5">
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="badge-accent">{program.status}</span>
-                        <span className="font-mono text-eyebrow uppercase text-fg-muted">
-                          {program.period}
-                        </span>
+                        {/* Programme period hidden — "active since" dates are unconfirmed */}
                       </div>
                       <h3 className="mt-5 font-display text-display-4">
                         {program.name}

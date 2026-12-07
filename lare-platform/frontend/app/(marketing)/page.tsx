@@ -10,6 +10,7 @@ import { GroupStructure } from "@/components/group/GroupStructure";
 import { CloudSolutionsSection } from "@/components/group/CloudSolutionsSection";
 import { GroupStories, homeStories } from "@/components/group/GroupStories";
 import { KnowledgePreview } from "@/components/home/KnowledgePreview";
+import { postsLive } from "@/content/availability";
 import { TwoPathCTA } from "@/components/group/TwoPathCTA";
 import type { HomeSectionProps } from "@/components/group/types";
 
@@ -50,7 +51,7 @@ const entries: Entry[] = [
   { key: "group", render: (p) => <GroupStructure {...p} /> },
   { key: "cloud", render: (p) => <CloudSolutionsSection {...p} /> },
   ...(homeStories.length ? [{ key: "stories", render: (p: HomeSectionProps) => <GroupStories {...p} /> }] : []),
-  { key: "knowledge", render: (p) => <KnowledgePreview {...p} /> },
+  ...(postsLive ? [{ key: "knowledge", render: (p: HomeSectionProps) => <KnowledgePreview {...p} /> }] : []),
 ];
 
 /**

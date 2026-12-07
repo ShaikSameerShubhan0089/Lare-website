@@ -3,7 +3,7 @@ import { real } from "@/lib/placeholder";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { posts, getPost } from "@/content/knowledge";
+import { visiblePosts as posts, getVisiblePost as getPost } from "@/content/availability";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,6 +11,9 @@ import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Only publishable posts get a page. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));

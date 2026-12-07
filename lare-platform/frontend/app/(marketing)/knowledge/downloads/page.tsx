@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { real } from "@/lib/placeholder";
 import { FileText, Lock } from "lucide-react";
-import { downloads } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visibleDownloads as downloads, downloadsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function DownloadsPage() {
+  if (!downloadsLive) notFound();
   return (
     <>
       <PageHero

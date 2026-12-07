@@ -28,7 +28,12 @@ served by the **backend**, so one backend file changed:
 
 | File | Change |
 |---|---|
-| `backend/routes/assistant.py` | Suggested-link URLs updated to the new routes; the "Consulting" link is relabelled "Software & engineering services" and points to `/technologies` |
+| `backend/routes/assistant.py` | Suggested links point only at always-live pages (no portfolio, events, blog or job links); answers carry no unverified claims (turnaround times, certifications, government relationships, product ownership) |
+| `backend/routes/events.py` | `OPEN_EVENTS` replaces the seat table: registration is refused (410) for any event not listed there and for any event whose last day has passed (India time). Empty today, so every registration is refused |
+| `backend/routes/jobs.py` | `OPEN_JOB_SLUGS` (empty today): `/api/jobs` lists no roles, `/api/jobs/{slug}` 404s, and applications to a specific role are refused (410). Applications can now name a role by `job_slug`; general applications are unaffected |
+
+When a real event or role is published on the website, add it to `OPEN_EVENTS` /
+`OPEN_JOB_SLUGS` in the same release — otherwise the page shows it but the API refuses it.
 
 **Deploy both in the same release.** The old URLs keep working through single-hop 301
 redirects in `frontend/next.config.ts`, so a mismatch will not break anything, but:

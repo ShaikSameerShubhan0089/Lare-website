@@ -17,10 +17,10 @@ import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
  * FAQs); nothing here is a new claim.
  */
 const SPEC: [string, string][] = [
-  ["diagnostic", "Two weeks, priced separately — you can stop after it"],
+  ["diagnostic", "Short and priced separately — you can stop after it"],
   ["team", "The people who scope the work build it"],
   ["pairing", "Your team works alongside ours throughout"],
-  ["ownership", "Your code, including the repository history"],
+  ["ownership", "Code ownership and licensing agreed in writing before work starts"],
   ["handover", "Documentation, runbooks and training"],
 ];
 

@@ -57,7 +57,8 @@ const nextConfig: NextConfig = {
       ["/services/consulting", "/technologies"],
       ["/services/:path*", "/cloud-solutions/services/:path*"],
       ["/programs/:path*", "/cloud-solutions/programs/:path*"],
-      ["/events/:path*", "/cloud-solutions/events/:path*"],
+      // /events[/…] is handled in middleware.ts (destination depends on whether
+      // any event is publishable).
       // /portfolio is handled in middleware.ts: its target depends on whether
       // the portfolio currently has publishable projects.
       ["/research", "/technologies/research"],

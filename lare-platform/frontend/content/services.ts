@@ -25,7 +25,7 @@ export type Service = {
   offerings: ServiceOffering[];
   audiences: string[];
   outcomes: VerifiableStat[];
-  faqs: { q: string; a: string }[];
+  faqs: { q: string; a: string; hold?: boolean }[];
 };
 
 export const services: Service[] = [
@@ -52,7 +52,7 @@ export const services: Service[] = [
         summary: "Role-specific upskilling for engineering and delivery teams.",
         detail:
           "Cloud, DevOps, data engineering, applied AI and secure development, scoped against your stack and delivered around your release calendar.",
-        duration: "2–12 weeks",
+        // HIDDEN — no source: duration: "2–12 weeks",
         format: "On-site, remote or hybrid",
       },
       {
@@ -60,15 +60,16 @@ export const services: Service[] = [
         summary: "Placement-readiness programmes embedded into the academic calendar.",
         detail:
           "Multi-semester tracks covering fundamentals, applied projects, aptitude and interview practice, with per-student readiness scoring visible to the placement cell.",
-        duration: "1–4 semesters",
+        // HIDDEN — no source: duration: "1–4 semesters",
         format: "On campus + LMS",
       },
       {
         name: "Faculty Development",
         summary: "FDPs that leave departments able to teach the content themselves.",
         detail:
-          "AICTE-aligned faculty development programmes with lab setup, teaching material, assessment banks and a term of post-programme support.",
-        duration: "5–10 days",
+          // HIDDEN — no source: "AICTE-aligned faculty development programmes with lab setup, teaching material, assessment banks and a term of post-programme support.",
+          "Faculty development programmes with lab setup, teaching material and assessment banks.",
+        // HIDDEN — no source: duration: "5–10 days",
         format: "On campus or at LARE",
       },
       {
@@ -76,7 +77,7 @@ export const services: Service[] = [
         summary: "Applied AI for people who ship, not people who present.",
         detail:
           "LLM application development, RAG systems, evaluation, prompt and context engineering, and the operational discipline of running models in production.",
-        duration: "3–8 weeks",
+        // HIDDEN — no source: duration: "3–8 weeks",
         format: "Cohort-based",
       },
       {
@@ -84,7 +85,7 @@ export const services: Service[] = [
         summary: "Large-cohort delivery under public skilling mandates.",
         detail:
           "Programme design, trainer deployment, biometric attendance, compliance reporting and outcome audits for state skill missions and central institutes.",
-        duration: "Programme-dependent",
+        // HIDDEN — no source: duration: "Programme-dependent",
         format: "Multi-centre",
       },
       {
@@ -92,7 +93,7 @@ export const services: Service[] = [
         summary: "Intensive formats with an assessed credential at the end.",
         detail:
           "Short, high-intensity tracks ending in a proctored assessment on LARE Drive and a verifiable certificate tied to demonstrated work.",
-        duration: "1–6 weeks",
+        // HIDDEN — no source: duration: "1–6 weeks",
         format: "Full-time or weekend",
       },
     ],
@@ -107,6 +108,7 @@ export const services: Service[] = [
       {
         q: "Can you align a programme to AICTE or NEP requirements?",
         a: "Yes. Campus and faculty programmes are mapped to AICTE model curriculum outcomes and NEP 2020 multidisciplinary and vocational credit requirements. We provide the mapping document as part of the proposal so your academic council can review it before approval.",
+        hold: true, // HIDDEN — no source (AICTE / NEP 2020 alignment)
       },
       {
         q: "Who actually delivers the training?",
@@ -145,7 +147,7 @@ export const services: Service[] = [
         summary: "A single scoped deliverable, start to finish.",
         detail:
           "Four to six weeks on one well-defined problem. Suited to summer and winter breaks where the constraint is calendar time.",
-        duration: "4–6 weeks",
+        // HIDDEN — no source: duration: "4–6 weeks",
         format: "Remote or hybrid",
       },
       {
@@ -153,7 +155,7 @@ export const services: Service[] = [
         summary: "Semester-length placement inside a delivery team.",
         detail:
           "Three to six months embedded in an active project with incremental responsibility, sprint participation and a formal mid-term review.",
-        duration: "3–6 months",
+        // HIDDEN — no source: duration: "3–6 months",
         format: "Hybrid or on-site",
       },
       {
@@ -161,7 +163,7 @@ export const services: Service[] = [
         summary: "Client work, with client stakes.",
         detail:
           "Small teams on a genuine client deliverable under a LARE lead. Scope is real, the review bar is the same as for staff, and the work ships.",
-        duration: "6–12 weeks",
+        // HIDDEN — no source: duration: "6–12 weeks",
         format: "Team-based",
       },
       {
@@ -169,7 +171,7 @@ export const services: Service[] = [
         summary: "Fully remote, structured, and still supervised.",
         detail:
           "For students who cannot relocate. Asynchronous by default with two synchronous reviews a week and the same artefact requirement as on-site tracks.",
-        duration: "6–10 weeks",
+        // HIDDEN — no source: duration: "6–10 weeks",
         format: "Fully remote",
       },
       {
@@ -177,7 +179,7 @@ export const services: Service[] = [
         summary: "Remote execution, on-site milestones.",
         detail:
           "Weekly remote work with fortnightly on-campus or on-site intensives for review, pairing and demonstration.",
-        duration: "8–12 weeks",
+        // HIDDEN — no source: duration: "8–12 weeks",
         format: "Hybrid",
       },
       {
@@ -185,7 +187,7 @@ export const services: Service[] = [
         summary: "Structured exposure, not a day out.",
         detail:
           "Facilitated visits to partner engineering and manufacturing environments with a pre-brief, a guided observation framework and a post-visit assessment.",
-        duration: "1–3 days",
+        // HIDDEN — no source: duration: "1–3 days",
         format: "Group",
       },
     ],
@@ -230,7 +232,7 @@ export const services: Service[] = [
       "LARE Drive handles the mechanics — question generation, proctoring, coding evaluation, scheduling.",
       "On-ground coordinators run the day so your panel only interviews.",
       "Decisions are made against a rubric agreed before the drive, not reconstructed after it.",
-      "The report lands within forty-eight hours, with per-candidate evidence attached.",
+      // HIDDEN — no source: "The report lands within forty-eight hours, with per-candidate evidence attached.",
     ],
     offerings: [
       {
