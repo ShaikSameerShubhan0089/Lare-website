@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Honeypot, PrivacyNote } from "./FormExtras";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { postJSON } from "@/lib/utils";
 import { InlineError } from "@/components/ui/States";
@@ -12,11 +13,12 @@ export function NewsletterForm() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const email = new FormData(e.currentTarget).get("email");
+    const fd = new FormData(e.currentTarget);
+    const email = fd.get("email");
     setState("sending");
     setError(null);
     try {
-      await postJSON("/api/newsletter/subscribe", { email });
+      await postJSON("/api/newsletter/subscribe", { email, fax_number: fd.get("fax_number") });
       setState("sent");
     } catch (err) {
       setState("idle");
@@ -36,7 +38,8 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="max-w-md">
+    <form onSubmit={handleSubmit} className="relative max-w-md">
+      <Honeypot />
       <div className="flex gap-2.5">
         <label htmlFor="newsletter-email" className="sr-only">
           Email address
@@ -67,6 +70,7 @@ export function NewsletterForm() {
           {error}
         </p>
       )}
+      <PrivacyNote purpose="send you the newsletter, and you can unsubscribe at any time" className="mt-3" />
     </form>
   );
 }

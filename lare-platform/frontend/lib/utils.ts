@@ -21,6 +21,23 @@ export function formatDate(iso: string) {
 /** Base for API calls. Same-origin in the browser (next.config rewrites /api). */
 export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
+/**
+ * Readable message from a FastAPI error body. `detail` is a string for errors
+ * the API raises itself (409, 410, 429…) but a list of field errors for 422
+ * validation failures, which would otherwise render as "[object Object]".
+ */
+export function apiErrorMessage(data: unknown, fallback = "Something went wrong. Please try again."): string {
+  const detail = (data as { detail?: unknown } | null)?.detail;
+  if (typeof detail === "string" && detail) return detail;
+  if (Array.isArray(detail) && detail.length > 0) {
+    const first = detail[0] as { loc?: unknown[]; msg?: string };
+    const field = Array.isArray(first?.loc) ? String(first.loc[first.loc.length - 1] ?? "") : "";
+    const msg = first?.msg ? first.msg.replace(/^Value error, /, "") : "";
+    if (msg) return field && field !== "body" ? `${field.replace(/_/g, " ")}: ${msg}` : msg;
+  }
+  return fallback;
+}
+
 export async function postJSON<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
@@ -29,7 +46,7 @@ export async function postJSON<T>(path: string, body: unknown): Promise<T> {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data?.detail ?? "Something went wrong. Please try again.");
+    throw new Error(apiErrorMessage(data));
   }
   return data as T;
 }

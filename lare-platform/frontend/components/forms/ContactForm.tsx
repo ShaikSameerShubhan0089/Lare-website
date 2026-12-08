@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Honeypot } from "./FormExtras";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { postJSON } from "@/lib/utils";
 import { InlineError, SuccessState } from "@/components/ui/States";
@@ -53,6 +54,7 @@ export function ContactForm() {
           ? `company=${PATHS[path].company}; service=${fd.get("subject")}; page=/contact`.slice(0, 255)
           : fd.get("subject"),
         message: fd.get("message"),
+        fax_number: fd.get("fax_number"),
       });
       setState("sent");
     } catch (err) {
@@ -71,7 +73,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="relative space-y-5">
+      <Honeypot />
       <fieldset>
         <legend className="mb-2 block text-caption font-medium">
           What do you need?<span className="text-accent"> *</span>

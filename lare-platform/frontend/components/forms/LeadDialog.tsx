@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Honeypot } from "./FormExtras";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Loader2, X } from "lucide-react";
@@ -129,6 +130,7 @@ function LeadDialogContent({
           email: fd.get("email"),
           name: fd.get("name"),
           organisation: fd.get("organisation"),
+          fax_number: fd.get("fax_number"),
         });
       } else {
         await postJSON("/api/leads", {
@@ -142,6 +144,7 @@ function LeadDialogContent({
           organisation: fd.get("organisation"),
           audience: fd.get("audience"),
           message: fd.get("message"),
+          fax_number: fd.get("fax_number"),
         });
       }
       setState("sent");
@@ -185,7 +188,8 @@ function LeadDialogContent({
             }
           />
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="relative space-y-4">
+            <Honeypot />
             <Field label="Full name" name="name" required autoComplete="name" />
             <Field label="Work email" name="email" type="email" required autoComplete="email" />
 

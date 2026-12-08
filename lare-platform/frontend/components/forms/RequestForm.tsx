@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Honeypot } from "./FormExtras";
 import { usePathname } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { postJSON } from "@/lib/utils";
@@ -60,6 +61,7 @@ export function RequestForm({
         organisation: fd.get("organisation"),
         audience: fd.get("audience"),
         message: fd.get("message"),
+        fax_number: fd.get("fax_number"),
       });
       setState("sent");
     } catch (err) {
@@ -75,7 +77,8 @@ export function RequestForm({
   const label = "mb-1.5 block text-caption font-medium";
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="relative space-y-4">
+      <Honeypot />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-name`} className={label}>

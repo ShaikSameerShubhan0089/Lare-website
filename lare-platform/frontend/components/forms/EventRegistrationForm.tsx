@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Honeypot, PrivacyNote } from "./FormExtras";
 import { ArrowRight, CalendarX, Loader2 } from "lucide-react";
 import { postJSON } from "@/lib/utils";
 import { EmptyState, InlineError, SuccessState } from "@/components/ui/States";
@@ -37,6 +38,7 @@ export function EventRegistrationForm({
     try {
       await postJSON("/api/events/register", {
         event_slug: eventSlug,
+        fax_number: fd.get("fax_number"),
         name: fd.get("name"),
         email: fd.get("email"),
         phone: fd.get("phone"),
@@ -83,9 +85,10 @@ export function EventRegistrationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="glass rounded-2xl p-7"
+      className="glass relative rounded-2xl p-7"
       aria-label={`Register for ${eventTitle}`}
     >
+      <Honeypot />
       <h2 className="font-display text-xl">Register</h2>
       <p className="mt-2 text-caption text-fg-muted">
         Takes under a minute. We only use this to run the event.
@@ -151,6 +154,7 @@ export function EventRegistrationForm({
         )}
         {state === "sending" ? "Registering…" : "Confirm registration"}
       </button>
+      <PrivacyNote purpose="run the event and contact you about it" className="mt-4" />
     </form>
   );
 }
