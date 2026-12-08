@@ -47,6 +47,48 @@ DEBUG = _bool("DEBUG", False)
 # as_posix() so Windows backslashes don't corrupt the sqlite:/// URL.
 DATABASE_URL = _str("DATABASE_URL", f"sqlite:///{(BASE_DIR / 'lare.db').as_posix()}")
 
+# ── Environment guard ────────────────────────────────────────────────────────
+# APP_ENV: "development" (default), "staging" or "production".
+#
+# In development the database MUST be local — SQLite, or Postgres on this
+# machine / a local Docker container. Anything else (in particular the live
+# Supabase database) stops the process before a single query runs, so local
+# testing can never read or write real people's data. Supabase's pooler host is
+# shared by every project in a region, so a host allow-list could not tell a
+# live project from a test one; "local only" is the rule that cannot be fooled.
+#
+# Staging and production must set APP_ENV explicitly. If production is deployed
+# without it, the backend refuses to start — a loud failure, not a silent one.
+APP_ENV = _str("APP_ENV", "development").lower()
+IS_PRODUCTION = APP_ENV == "production"
+
+_LOCAL_DB_HOSTS = {"localhost", "127.0.0.1", "::1", "host.docker.internal", "db", "postgres"}
+
+
+def _database_host(url: str) -> str | None:
+    """Host part of a database URL, or None for SQLite. Never returns credentials."""
+    from urllib.parse import urlsplit
+
+    if url.startswith("sqlite"):
+        return None
+    return (urlsplit(url).hostname or "").lower()
+
+
+if APP_ENV not in {"development", "staging", "production"}:
+    raise SystemExit(f'APP_ENV must be "development", "staging" or "production" (got "{APP_ENV}").')
+
+if APP_ENV == "development":
+    _host = _database_host(DATABASE_URL)
+    if _host is not None and _host not in _LOCAL_DB_HOSTS:
+        # Deliberately prints neither the URL nor any credential — only the
+        # kind of host, so the message is safe in logs and screenshots.
+        raise SystemExit(
+            "Refusing to start: APP_ENV is \"development\" but DATABASE_URL points at a "
+            "non-local database host. Local development must use a local or test "
+            "database (see backend/README-local-db.md). If this really is a staging or "
+            "production server, set APP_ENV accordingly."
+        )
+
 # ── CORS ─────────────────────────────────────────────────────────────────────
 # Driven entirely by env — no hardcoded production origin, and localhost is only
 # added when DEBUG is on.
@@ -73,7 +115,9 @@ NOTIFICATION_EMAIL = _str("NOTIFICATION_EMAIL", SMTP_USER)
 EMAIL_ENABLED = bool(SMTP_USER and SMTP_PASSWORD)
 
 # ── Uploads ──────────────────────────────────────────────────────────────────
-UPLOAD_DIR = BASE_DIR / "uploads"
+# Résumés are written here and are never served publicly (no static mount).
+# Overridable so tests can write to a throwaway folder.
+UPLOAD_DIR = Path(_str("UPLOAD_DIR", str(BASE_DIR / "uploads")))
 RESUME_DIR = UPLOAD_DIR / "resumes"
 DOWNLOAD_DIR = BASE_DIR / "documents"
 MAX_RESUME_BYTES = 5 * 1024 * 1024

@@ -82,6 +82,20 @@ JOBS = [
 ]
 
 
+_LIST_FIELDS = ("responsibilities", "requirements", "nice_to_have")
+
+
+def _with_list_fields(data: dict) -> dict:
+    """Postgres text[] columns need lists. A bare string used to be stored one
+    character per element (['F', 'i', 'n', …]); split sentences on ';' instead."""
+    out = dict(data)
+    for key in _LIST_FIELDS:
+        value = out.get(key)
+        if isinstance(value, str):
+            out[key] = [part.strip() for part in value.split(";") if part.strip()]
+    return out
+
+
 def main() -> None:
     logger.info("Creating tables…")
     Base.metadata.create_all(bind=engine)
@@ -90,6 +104,7 @@ def main() -> None:
     try:
         created = updated = 0
         for data in JOBS:
+            data = _with_list_fields(data)
             existing = db.query(JobPosting).filter(JobPosting.slug == data["slug"]).first()
             if existing:
                 for key, value in data.items():
