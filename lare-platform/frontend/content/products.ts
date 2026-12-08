@@ -113,7 +113,7 @@ export const products: Product[] = [
           "Readiness score with a breakdown of what's dragging it down",
           "AI mentor grounded in the student's own material",
           "Portfolio of reviewed artefacts, exportable and shareable",
-          "Certificates with public verification links",
+          // HIDDEN until confirmed (certificate claim): "Certificates with public verification links",
         ],
       },
       {

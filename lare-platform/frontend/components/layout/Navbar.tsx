@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { navigation, isCloudSolutionsPath, parent } from "@/content/site";
+import { isCloudSolutionsPath, parent, type NavItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -14,7 +14,8 @@ import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { ScrollProgress } from "@/components/ui/Reveal";
 import { OPEN_ASSISTANT_EVENT } from "./AssistantPanel";
 
-export function Navbar() {
+/** `navigation` comes from the root layout (content/navigation.ts, server-only), already filtered to live pages. */
+export function Navbar({ navigation }: { navigation: NavItem[] }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);

@@ -3,8 +3,10 @@ import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { parent, site } from "@/content/site";
 import { GROUP_TITLE, GROUP_DESCRIPTION, orgSchema } from "@/lib/schema";
+import { IS_PRODUCTION_SITE } from "@/lib/env";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
+import { navigation } from "@/content/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { AssistantPanel } from "@/components/layout/AssistantPanel";
 
@@ -60,11 +62,14 @@ export const metadata: Metadata = {
     description: GROUP_DESCRIPTION,
     images: ["/og-image-group.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
-  },
+  // Indexable only in a production build (see lib/env.ts).
+  robots: IS_PRODUCTION_SITE
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+      }
+    : { index: false, follow: false },
   formatDetection: { telephone: false },
 };
 
@@ -88,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
         <Providers>
-          <Navbar />
+          <Navbar navigation={navigation} />
           <main id="main">{children}</main>
           <Footer />
           <AssistantPanel />

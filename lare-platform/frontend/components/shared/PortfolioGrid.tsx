@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { visibleProjects as portfolio } from "@/content/availability";
+import type { PortfolioItem } from "@/content/company";
 import { companyName, type CompanyAssignment } from "@/content/group";
 import { CompanyLabel } from "@/components/shared/CompanyLabel";
 import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
@@ -14,16 +14,17 @@ const ALL = "All";
 /**
  * Client island: only the filters need interactivity.
  *
- * Projects arrive already gated (production: verified AND confirmed company).
+ * Projects arrive as a prop, already gated on the server (production: verified
+ * AND confirmed company), so unpublished projects never reach the browser bundle.
  * The company filter appears only when the visible projects span more than one
  * company, so it never offers an empty or meaningless choice.
  */
-export function PortfolioGrid() {
+export function PortfolioGrid({ projects: portfolio }: { projects: PortfolioItem[] }) {
   const [category, setCategory] = useState(ALL);
   const [company, setCompany] = useState<CompanyAssignment | typeof ALL>(ALL);
 
-  const categories = useMemo(() => count(portfolio.map((p) => p.category)), []);
-  const companiesPresent = useMemo(() => count(portfolio.map((p) => p.company)), []);
+  const categories = useMemo(() => count(portfolio.map((p) => p.category)), [portfolio]);
+  const companiesPresent = useMemo(() => count(portfolio.map((p) => p.company)), [portfolio]);
 
   const shown = portfolio.filter(
     (p) => (category === ALL || p.category === category) && (company === ALL || p.company === company),

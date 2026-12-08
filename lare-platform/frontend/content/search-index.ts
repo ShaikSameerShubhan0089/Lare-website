@@ -173,33 +173,5 @@ const allDocs: SearchDoc[] = [
 /** Search never surfaces a withdrawn page or an unverified item. */
 export const searchIndex: SearchDoc[] = allDocs.filter((d) => isRouteLive(d.href));
 
-/**
- * Token-AND scoring: a document must contain every token, ranked by where the
- * match lands. Good enough for ~150 docs and avoids shipping a fuzzy-search
- * library for a site this size.
- */
-export function searchContent(query: string, limit = 12): SearchDoc[] {
-  const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
-
-  const scored = searchIndex
-    .map((doc) => {
-      const title = doc.title.toLowerCase();
-      const section = doc.section.toLowerCase();
-      const body = doc.body.toLowerCase();
-
-      let score = 0;
-      for (const t of tokens) {
-        if (title.startsWith(t)) score += 12;
-        else if (title.includes(t)) score += 8;
-        else if (section.includes(t)) score += 3;
-        else if (body.includes(t)) score += 1;
-        else return null; // every token must appear somewhere
-      }
-      return { doc, score };
-    })
-    .filter((r): r is { doc: SearchDoc; score: number } => r !== null)
-    .sort((a, b) => b.score - a.score);
-
-  return scored.slice(0, limit).map((r) => r.doc);
-}
+// Ranking lives in lib/search.ts; clients fetch this index as /search-index.json
+// (app/search-index.json/route.ts) rather than importing this module.

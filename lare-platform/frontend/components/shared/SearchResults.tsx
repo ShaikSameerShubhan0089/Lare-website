@@ -5,15 +5,16 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
 import { NoResultsState } from "@/components/ui/States";
-import { searchContent } from "@/content/search-index";
+import { rankDocs, useSearchIndex } from "@/lib/search";
 
 export function SearchResults() {
   const params = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
 
+  const index = useSearchIndex(true);
   const results = useMemo(
-    () => (query.trim() ? searchContent(query, 40) : []),
-    [query],
+    () => (query.trim() ? rankDocs(index, query, 40) : []),
+    [index, query],
   );
 
   // Group by section so a long result list stays readable

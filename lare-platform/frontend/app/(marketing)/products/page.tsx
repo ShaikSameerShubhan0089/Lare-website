@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { real } from "@/lib/placeholder";
 import { shown } from "@/lib/verified";
 import Link from "next/link";
@@ -11,12 +12,12 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Products",
   description:
     "LARE LMS and LARE Drive — learning infrastructure and hiring infrastructure, both in production.",
-  alternates: { canonical: "/products" },
-};
+  path: "/products",
+});
 
 /** Comparison matrix. `true` = included, `false` = not applicable to that platform. */
 const comparison: { capability: string; lms: boolean; drive: boolean }[] = [
@@ -25,7 +26,7 @@ const comparison: { capability: string; lms: boolean; drive: boolean }[] = [
   { capability: "Continuous assessment", lms: true, drive: false },
   { capability: "Placement readiness scoring", lms: true, drive: false },
   { capability: "AI mentor (grounded)", lms: true, drive: false },
-  { capability: "Verifiable certificates", lms: true, drive: false },
+  // HIDDEN until confirmed (certificate claim): { capability: "Verifiable certificates", lms: true, drive: false },
   { capability: "Drive orchestration", lms: false, drive: true },
   { capability: "AI question generation", lms: false, drive: true },
   { capability: "Real code execution", lms: true, drive: true },

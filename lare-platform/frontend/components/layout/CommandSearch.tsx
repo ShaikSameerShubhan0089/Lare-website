@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { CornerDownLeft, Search, X } from "lucide-react";
-import { searchContent, type SearchDoc } from "@/content/search-index";
+import type { SearchDoc } from "@/content/search-index";
+import { rankDocs, useSearchIndex } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
 /** Shown when the field is empty — the most common destinations. */
@@ -24,9 +25,10 @@ export function CommandSearch() {
   const router = useRouter();
   const listRef = useRef<HTMLUListElement>(null);
 
+  const index = useSearchIndex(open);
   const results = useMemo(
-    () => (query.trim() ? searchContent(query) : SUGGESTIONS),
-    [query],
+    () => (query.trim() ? rankDocs(index, query) : SUGGESTIONS),
+    [index, query],
   );
 
   // ⌘K / Ctrl+K anywhere on the site

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MessageSquare, Send, X } from "lucide-react";
 import { API_BASE, cn } from "@/lib/utils";
-import { searchContent } from "@/content/search-index";
+import type { SearchDoc } from "@/content/search-index";
+import { rankDocs, useSearchIndex } from "@/lib/search";
 
 /**
  * Site assistant.
@@ -34,8 +35,8 @@ const GREETING: Msg = {
   ],
 };
 
-function localAnswer(query: string): Msg {
-  const hits = searchContent(query, 4);
+function localAnswer(index: SearchDoc[], query: string): Msg {
+  const hits = rankDocs(index, query, 4);
 
   if (hits.length === 0) {
     return {
@@ -60,6 +61,7 @@ export const OPEN_ASSISTANT_EVENT = "lare:open-assistant";
 export function AssistantPanel() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
+  const index = useSearchIndex(open);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -105,7 +107,7 @@ export function AssistantPanel() {
       ]);
     } catch {
       // Backend down or not yet implemented — route locally instead of erroring.
-      setMessages((m) => [...m, localAnswer(q)]);
+      setMessages((m) => [...m, localAnswer(index, q)]);
     } finally {
       setBusy(false);
     }
