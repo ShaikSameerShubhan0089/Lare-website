@@ -418,3 +418,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Content wrapped in <Reveal>/<RevealWords> must never stay hidden for people
+   who prefer reduced motion — whatever state the animation library is in. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

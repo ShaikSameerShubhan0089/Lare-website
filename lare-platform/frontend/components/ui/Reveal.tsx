@@ -59,19 +59,27 @@ export function Reveal({
   const reduced = useReducedMotion();
   const MotionTag = m[as];
 
-  if (reduced) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
+  // Same markup on server and client whatever the motion preference: swapping
+  // to a plain tag when `reduced` resolved caused hydration mismatches, and on
+  // pages that hydrated cleanly it left content stuck at opacity 0 for people
+  // who prefer reduced motion. Visibility under that preference is now
+  // guaranteed by CSS ([data-reveal] in globals.css); `reduced` only zeroes
+  // the duration.
   return (
     <MotionTag
+      data-reveal=""
       className={className}
       variants={VARIANTS[variant]}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-90px" }}
-      transition={spring ? { ...SPRING_SOFT, delay } : { duration, delay, ease: EASE }}
+      transition={
+        reduced
+          ? { duration: 0 }
+          : spring
+            ? { ...SPRING_SOFT, delay }
+            : { duration, delay, ease: EASE }
+      }
     >
       {children}
     </MotionTag>
@@ -116,18 +124,19 @@ export function RevealWords({
 }) {
   const reduced = useReducedMotion();
   const words = text.split(" ");
-
-  if (reduced) return <span className={className}>{text}</span>;
+  // No early return for `reduced` (it caused React hydration error #418);
+  // see Reveal above and [data-reveal] in globals.css.
 
   return (
     <span className={className}>
       {words.map((word, i) => (
         <span key={i} className="inline-block overflow-hidden align-bottom">
           <m.span
+            data-reveal=""
             className={`inline-block ${wordClassName ?? ""}`}
             initial={{ y: "112%" }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.9, delay: delay + i * 0.05, ease: EASE }}
+            transition={reduced ? { duration: 0 } : { duration: 0.9, delay: delay + i * 0.05, ease: EASE }}
           >
             {word}
             {i < words.length - 1 ? " " : ""}
@@ -168,17 +177,11 @@ export function Parallax({
   });
   const y = useTransform(smooth, [0, 1], [distance, -distance]);
 
-  if (reduced) {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
-  }
-
+  // Same markup either way (a different tree caused hydration error #418);
+  // reduced motion just drops the scroll-linked offset.
   return (
     <div ref={ref} className={className}>
-      <m.div style={{ y }}>{children}</m.div>
+      <m.div style={reduced ? undefined : { y }}>{children}</m.div>
     </div>
   );
 }

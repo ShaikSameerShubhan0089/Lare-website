@@ -12,7 +12,6 @@ import type { HomeSectionProps } from "./types";
  * The subsidiary, introduced from the parent's homepage. No figures: the
  * subsidiary's stats belong on its own pages, never on `/`.
  *
- * Workshops has no page until stage 4, so it renders as a plain card with no link.
  */
 type Card = { name: string; line: string; href?: string };
 
@@ -25,6 +24,7 @@ const CARDS: Card[] = [
   {
     name: "Workshops",
     line: "Hands-on technical workshops for students and faculty.",
+    href: "/cloud-solutions/services/workshops",
   },
   {
     name: "Internships",

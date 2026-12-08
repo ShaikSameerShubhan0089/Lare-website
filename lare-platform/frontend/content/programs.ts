@@ -1,4 +1,4 @@
-import type { VerifiableStat } from "@/lib/verified";
+import type { Verifiable, VerifiableStat } from "@/lib/verified";
 /**
  * Government & institutional programmes.
  *
@@ -22,7 +22,7 @@ export type Program = {
   delivery: string[];
   outcomes: VerifiableStat[];
   compliance: string[];
-};
+} & Verifiable;
 
 export const programs: Program[] = [
   {
@@ -154,6 +154,11 @@ export const programs: Program[] = [
 export const getProgram = (slug: string) => programs.find((p) => p.slug === slug);
 
 /** Institutional collaboration types shown on the /programs index. */
+/**
+ * HELD — names colleges, CITD / Ministry of MSME, RAMP clusters and a state
+ * pilot. Not rendered until the company approves each name (stage 4 brief:
+ * list every government, World Bank and partner name for approval).
+ */
 export const collaborationTypes = [
   {
     name: "Engineering colleges",

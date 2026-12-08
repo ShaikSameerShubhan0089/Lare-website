@@ -17,14 +17,14 @@ export const cloudStories = visibleStories
   .filter((s) => s.company === "cloud-solutions")
   .slice(0, 3);
 
-export function OutcomesSection() {
+export function OutcomesSection({ index = 5, tone = "dark" }: { index?: number; tone?: "light" | "dark" } = {}) {
   const featured = cloudStories;
   if (featured.length === 0) return null;
 
   return (
-    <Section tone="dark" backdrop="aurora">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={5}
+        index={index}
         label="Outcomes"
         title={
           <>

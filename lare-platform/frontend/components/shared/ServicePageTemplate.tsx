@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { shown } from "@/lib/verified";
 import { sectionIndex } from "@/lib/utils";
@@ -14,7 +15,18 @@ import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
 /** One layout for all four service pages — they share a structure, so they share code. */
-export function ServicePageTemplate({ service }: { service: Service }) {
+/**
+ * `lead` adds a section straight after the hero (e.g. the course catalogue on
+ * Training); every later section number shifts to stay continuous.
+ */
+export function ServicePageTemplate({
+  service,
+  lead,
+}: {
+  service: Service;
+  lead?: { label: string; title: ReactNode; intro?: ReactNode; content: ReactNode; id?: string };
+}) {
+  const o = lead ? 1 : 0;
   const others = services.filter((s) => s.slug !== service.slug);
   const outcomes = shown(service.outcomes);
   const hasOutcomes = outcomes.length > 0;
@@ -22,7 +34,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
   return (
     <>
       <PageHero
-        eyebrow={`${service.index} — Services`}
+        eyebrow={`Services · LARE Cloud Solutions`}
         title={service.tagline}
         intro={service.intro}
         crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Services", href: "/cloud-solutions/services" }, { label: service.name }]}
@@ -55,9 +67,16 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         }
       />
 
+      {lead && (
+        <Section tone="dark" backdrop="aurora" id={lead.id}>
+          <SectionHeader index={1} label={lead.label} title={lead.title} intro={lead.intro} />
+          {lead.content}
+        </Section>
+      )}
+
       {/* Problem */}
       <Section tone="light">
-        <SectionHeader index={1} label="The problem" title="What's actually broken." />
+        <SectionHeader index={1 + o} label="The problem" title="What's actually broken." />
         <Reveal>
           <div className="grid md:grid-cols-12">
             <p className="text-lead text-pretty text-fg-muted md:col-span-9 md:col-start-2">
@@ -70,7 +89,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       {/* Approach */}
       <Section tone="dark" backdrop="aurora">
         <SectionHeader
-          index={2}
+          index={2 + o}
           label="Our approach"
           title={
             <>
@@ -100,7 +119,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       {/* Offerings */}
       <Section tone="light" backdrop="grid">
         <SectionHeader
-          index={3}
+          index={3 + o}
           label="Offerings"
           title={`${service.offerings.length} ways we deliver this.`}
           intro="Most engagements combine two or three. We will tell you which combination we think fits, including when the answer is none of them."
@@ -146,7 +165,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       {hasOutcomes && (
         <Section tone="dark" backdrop="aurora">
           <SectionHeader
-            index={4}
+            index={4 + o}
             label="Outcomes"
             title="The numbers, with their caveats."
             intro="Figures marked as pending verification are exactly that. We would rather show you the gap than fill it in generously."
@@ -164,7 +183,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       <Section tone={hasOutcomes ? "light" : "dark"} backdrop={hasOutcomes ? "mesh" : "aurora"}>
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="section-index mb-6">{sectionIndex(hasOutcomes ? 5 : 4)} — Questions</p>
+            <p className="section-index mb-6">{sectionIndex((hasOutcomes ? 5 : 4) + o)} — Questions</p>
             <h2 className="text-display-4 max-w-headline">
               What people ask before signing.
             </h2>
@@ -181,7 +200,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
 
       {/* Cross-links */}
       <Section tone="light">
-        <p className="section-index mb-8">{sectionIndex(hasOutcomes ? 6 : 5)} — Also relevant</p>
+        <p className="section-index mb-8">{sectionIndex((hasOutcomes ? 6 : 5) + o)} — Also relevant</p>
         <div className="grid gap-5 md:grid-cols-3">
           {others.map((other, i) => (
             <Reveal key={other.slug} delay={i * 0.08} variant="scale">

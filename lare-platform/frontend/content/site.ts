@@ -162,23 +162,21 @@ const allNavigation: NavItem[] = [
     href: "/cloud-solutions",
     columns: [
       {
-        heading: "LARE Cloud Solutions",
+        heading: "Learning",
         links: [
           { label: "Overview", href: "/cloud-solutions", desc: "Industry × Academia" },
-          { label: "Industry Training", href: "/cloud-solutions/services/training", desc: "Corporate, campus, faculty and government programmes" },
-          { label: "Internships", href: "/cloud-solutions/services/internships", desc: "Short, long, virtual, hybrid and live-project tracks" },
-          { label: "Recruitment", href: "/cloud-solutions/services/recruitment", desc: "Campus, walk-in, mass and lateral hiring" },
+          { label: "Industry Training", href: "/cloud-solutions/services/training", desc: "13 courses · 20 days, 2 hours a day" },
+          { label: "Workshops", href: "/cloud-solutions/services/workshops", desc: "Hands-on sessions for students and faculty" },
+          { label: "Internships", href: "/cloud-solutions/services/internships", desc: "Supervised, with work to show" },
         ],
       },
       {
-        heading: "Programmes & events",
+        heading: "Institutions & employers",
         links: [
-          { label: "CITD Hyderabad", href: "/cloud-solutions/programs/citd-hyderabad" },
-          { label: "MSME RAMP", href: "/cloud-solutions/programs/msme-ramp" },
-          { label: "Skill development", href: "/cloud-solutions/programs/skill-development" },
-          { label: "Events & bootcamps", href: "/cloud-solutions/events" },
-          { label: "Hackathons", href: "/cloud-solutions/events?type=hackathon" },
-          { label: "Faculty development", href: "/cloud-solutions/events?type=fdp" },
+          { label: "Recruitment", href: "/cloud-solutions/services/recruitment", desc: "Campus, walk-in, mass and lateral hiring" },
+          { label: "Programmes", href: "/cloud-solutions/programs", desc: "Government and institutional programmes" },
+          { label: "Events", href: "/cloud-solutions/events" },
+          { label: "Portals", href: "/portals" },
         ],
       },
       {

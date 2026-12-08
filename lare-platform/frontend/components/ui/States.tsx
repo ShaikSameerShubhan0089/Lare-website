@@ -217,7 +217,7 @@ export function NoResultsState({
       role="status"
       icon={<SearchX className="h-6 w-6" strokeWidth={1.5} aria-hidden />}
       title={query ? `No matches for “${query}”` : "No matches"}
-      body="Try a broader term — a service name, a product like Drive, or a programme like RAMP."
+      body="Try a broader term — a service name, a product like Drive, or a course like Data Science."
       actions={actions}
       className={className}
     />

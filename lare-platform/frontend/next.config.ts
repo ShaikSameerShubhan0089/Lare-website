@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
     const moved: [string, string][] = [
       ["/services/consulting", "/technologies"],
       ["/services/:path*", "/cloud-solutions/services/:path*"],
-      ["/programs/:path*", "/cloud-solutions/programs/:path*"],
+      // /programs[/…] is handled in middleware.ts (each programme page may be withdrawn).
       // /events[/…] is handled in middleware.ts (destination depends on whether
       // any event is publishable).
       // /portfolio is handled in middleware.ts: its target depends on whether

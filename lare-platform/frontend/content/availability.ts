@@ -11,6 +11,7 @@ import { publishable, shown } from "@/lib/verified";
 import { caseStudies, testimonials, posts, events, downloads, type LareEvent } from "./knowledge";
 import { portfolio, milestones } from "./company";
 import { jobs } from "./careers";
+import { programs } from "./programs";
 
 export const visibleStories = publishable(caseStudies);
 export const visibleTestimonials = shown(testimonials);
@@ -21,6 +22,8 @@ export const visibleDownloads = shown(downloads);
 /** Jobs follow the stories/projects rule: verified AND a confirmed company. */
 export const visibleJobs = publishable(jobs);
 export const visibleMilestones = shown(milestones);
+/** Programme detail pages — unverified until checked against the MoUs. */
+export const visiblePrograms = shown(programs);
 
 export const storiesLive = visibleStories.length > 0;
 export const projectsLive = visibleProjects.length > 0;
@@ -29,6 +32,8 @@ export const eventsLive = visibleEvents.length > 0;
 export const downloadsLive = visibleDownloads.length > 0;
 export const jobsLive = visibleJobs.length > 0;
 export const milestonesLive = visibleMilestones.length > 0;
+/** No photographs yet — the gallery page is a shot list (placeholder). */
+export const galleryLive = false;
 /** The /knowledge hub exists only while one of its libraries has content. */
 export const knowledgeLive = postsLive || downloadsLive || storiesLive;
 
@@ -65,6 +70,15 @@ export const gates: Gate[] = [
   { path: "/cloud-solutions/events", match: "tree", live: eventsLive, fallback: "/cloud-solutions" },
   { path: "/careers", match: "children", live: jobsLive, fallback: "/careers" },
   { path: "/about/milestones", match: "tree", live: milestonesLive, fallback: "/about" },
+  // Gallery is a photo shot-list placeholder until real photographs exist.
+  { path: "/about/gallery", match: "tree", live: galleryLive, fallback: "/about" },
+  // Each programme page on its own: the hub stays live and is where they fall back to.
+  ...programs.map((p) => ({
+    path: p.href,
+    match: "tree" as const,
+    live: visiblePrograms.some((v) => v.slug === p.slug),
+    fallback: "/cloud-solutions/programs",
+  })),
 ];
 
 function matches(g: Gate, path: string) {

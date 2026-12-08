@@ -1,3 +1,4 @@
+import { courses, courseFormatLabel } from "./cloud-solutions";
 import { techOfferings } from "./technologies";
 import { services } from "./services";
 import { products, roadmap } from "./products";
@@ -61,6 +62,12 @@ const allDocs: SearchDoc[] = [
   { title: "Terms of Service", href: "/legal/terms", section: "Legal", body: "Terms conditions service agreement" },
 
   // Generated from the registry
+  ...courses.map((c) => ({
+    title: c.name,
+    href: "/cloud-solutions/services/training#courses",
+    section: "Courses",
+    body: `${c.area} course LARE Cloud Solutions training ${courseFormatLabel}`,
+  })),
   ...techOfferings.map((o) => ({
     title: o.name,
     href: o.href,

@@ -9,11 +9,11 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { StatCounter } from "@/components/ui/StatCounter";
 
 /** The biggest visual moment on the page — dark, glowing, glass. */
-export function PlatformsShowcase() {
+export function PlatformsShowcase({ index = 3, tone = "dark" }: { index?: number; tone?: "light" | "dark" } = {}) {
   return (
-    <Section tone="dark" backdrop="aurora">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={3}
+        index={index}
         label="Platforms"
         title={
           <>
@@ -21,7 +21,7 @@ export function PlatformsShowcase() {
             <span className="text-gradient-gold">both in production.</span>
           </>
         }
-        intro="We built these because the alternatives could not model an Indian academic calendar or survive a campus network. They run our own delivery before they run anyone else's."
+        intro="Platforms used alongside our training and hiring work."
       />
 
       <div className="grid gap-6 lg:grid-cols-2">

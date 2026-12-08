@@ -1,156 +1,108 @@
 import type { Metadata } from "next";
-import { downloadAvailable } from "@/content/availability";
-import { cloudMeta } from "@/lib/metadata";
-import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { programs, collaborationTypes } from "@/content/programs";
+import { cloudMeta } from "@/lib/metadata";
+import { visiblePrograms } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
+import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
+import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
 export const metadata: Metadata = cloudMeta({
   title: "Government & Institutional Programmes",
   description:
-    "CITD Hyderabad, MSME RAMP and state skill missions — public programmes delivered to public reporting standards.",
+    "LARE Cloud Solutions delivers training for colleges and public bodies under government and institutional programmes.",
   path: "/cloud-solutions/programs",
 });
 
+/**
+ * Programmes hub. Supported facts only, and no wording that implies government
+ * endorsement. Named programmes appear only once verified against their MoUs
+ * (content/programs.ts); named collaborations are held pending approval.
+ */
 export default function ProgramsPage() {
+  const enquiry = { company: "cloud-solutions" as const, service: "Government programmes" };
+
   return (
     <>
       <PageHero
-        eyebrow="Government & institutional"
-        title="Public programmes, public standards."
-        intro="Working under central and state mandate means the documentation standard is as demanding as the delivery. Milestone contracts, biometric attendance, third-party audit — and outcome figures we can substantiate line by line."
+        eyebrow="Programmes · LARE Cloud Solutions"
+        title="Government and institutional programmes."
+        intro="Training for colleges and public bodies, delivered as part of government and institutional skilling programmes."
         crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Programmes" }]}
         actions={
-          <>
-            <Link href="/contact" className="btn-primary">
-              Discuss a programme
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </Link>
-            {downloadAvailable("government-capability") && (
-              <Link href="/knowledge/downloads" className="btn-secondary">
-                Capability statement
-              </Link>
-            )}
-          </>
+          <LeadDialogTrigger
+            intent="proposal"
+            enquiry={enquiry}
+            className="btn-primary"
+            label={
+              <>
+                Discuss a programme
+                <ArrowRight className="h-4 w-4" strokeWidth={2} />
+              </>
+            }
+          />
         }
       />
 
-      <section className="section">
-        <div className="container-grid">
-          <SectionHeader
-            index={1}
-            label="Active programmes"
-            title="Where we're currently deployed."
-          />
-
-          <div className="space-y-px bg-hairline">
-            {programs.map((program, i) => (
-              <Reveal key={program.slug} delay={i * 0.06}>
-                <article className="bg-surface p-8 md:p-10">
-                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-                    <div className="lg:col-span-5">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="badge-accent">{program.status}</span>
-                        {/* Programme period hidden — "active since" dates are unconfirmed */}
-                      </div>
-                      <h3 className="mt-5 font-display text-display-4">
-                        {program.name}
-                      </h3>
-                      <p className="mt-1.5 text-caption text-fg-muted">
-                        {program.fullName}
-                      </p>
-                      <p className="mt-4 text-sm font-medium text-accent">
-                        {program.partner}
-                      </p>
-
-                      <Link href={program.href} className="link-arrow mt-6 inline-flex">
-                        Full programme detail
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      </Link>
-                    </div>
-
-                    <div className="lg:col-span-7">
-                      <p className="prose-editorial">{program.summary}</p>
-
-                      {shown(program.outcomes).length > 0 && (
-                        <div className="mt-8 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
-                          {shown(program.outcomes).map((o) => (
-                            <StatCounter key={o.label} {...o} note={undefined} />
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </article>
+      {/* Named programmes — verified only */}
+      {visiblePrograms.length > 0 && (
+        <Section tone="dark" backdrop="aurora">
+          <SectionHeader index={1} label="Programmes" title="Where we deliver." />
+          <div className="grid gap-5 md:grid-cols-2">
+            {visiblePrograms.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.06} variant="scale">
+                <Link href={p.href} className="group glass glass-hover flex h-full flex-col rounded-2xl p-7">
+                  <h3 className="font-display text-xl font-semibold transition-colors group-hover:text-accent">
+                    {p.name}
+                  </h3>
+                  <p className="mt-3 flex-1 text-caption text-fg-muted">{p.summary}</p>
+                </Link>
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
+        </Section>
+      )}
 
-      <section className="section border-t border-hairline">
-        <div className="container-grid">
-          <SectionHeader
-            index={2}
-            label="Institutional collaboration"
-            title="Who we work with."
-            intro="Different institution types need different things from us. These are the six patterns most of our institutional work falls into."
-          />
-
-          <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {collaborationTypes.map((type) => (
-              <article key={type.name} className="bg-surface p-7">
-                <p className="font-mono text-eyebrow uppercase text-accent">
-                  {type.count}
-                </p>
-                <h3 className="mt-3 font-display text-lg">{type.name}</h3>
-                <p className="mt-2.5 text-caption text-fg-muted">{type.body}</p>
-              </article>
-            ))}
-          </div>
+      {/* What we can deliver — drawn from the course areas, no named partners */}
+      {/* Always light: the closing CTA and footer are dark, so this keeps the rhythm */}
+      <Section tone="light" backdrop="grid">
+        <SectionHeader
+          index={visiblePrograms.length > 0 ? 2 : 1}
+          label="What we deliver"
+          title="Training inside a programme's rules."
+          intro="Programmes come with their own requirements for reporting, attendance and documentation. Tell us what yours are and we will tell you whether we can meet them."
+        />
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            { title: "Technical training", body: "Courses from our catalogue, delivered to a programme's cohort.", href: "/cloud-solutions/services/training" },
+            { title: "Workshops", body: "Hands-on sessions for students or faculty on a chosen topic.", href: "/cloud-solutions/services/workshops" },
+            { title: "Internships", body: "Supervised internship tracks for a programme's students.", href: "/cloud-solutions/services/internships" },
+          ].map((c, i) => (
+            <Reveal key={c.title} delay={i * 0.06} variant="scale">
+              <Link href={c.href} className="group glass glass-hover flex h-full flex-col rounded-2xl p-7">
+                <h3 className="font-display text-xl font-semibold transition-colors group-hover:text-accent">
+                  {c.title}
+                </h3>
+                <p className="mt-2 flex-1 text-caption text-fg-muted">{c.body}</p>
+                <span className="link-arrow mt-5">
+                  Explore
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
         </div>
-      </section>
-
-      <section className="surface-dark noise">
-        <div className="container-grid py-20 md:py-section">
-          <Reveal>
-            <p className="section-index mb-6">03 — Procurement</p>
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-              <h2 className="text-display-3 max-w-headline md:col-span-6">
-                How to engage us.
-              </h2>
-              <div className="md:col-span-6">
-                <p className="text-lead text-fg-muted">
-                  We respond to GeM listings and departmental tenders, deliver
-                  against milestone-based contracts, and maintain the documentation
-                  trail public audit requires.
-                </p>
-                <p className="mt-5 text-body text-fg-muted">
-                  If your procurement route requires certifications we do not hold,
-                  we will tell you at the outset rather than after you have shortlisted
-                  us. Send the tender document and we will give you a straight answer
-                  on eligibility within a week.
-                </p>
-                <Link href="/contact" className="btn-primary mt-8">
-                  Send us a tender
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      </Section>
 
       <CTABand
         title="Have a programme to place?"
-        intro="Tell us the scope, the scale and the reporting requirement. We'll tell you whether we can deliver it, and what it would take."
-        primaryLabel="Request a proposal"
+        intro="Send us the programme details or tender document, and we will tell you whether we can deliver it."
+        primaryLabel="Discuss a programme"
+        primaryIntent="proposal"
+        enquiry={enquiry}
       />
     </>
   );

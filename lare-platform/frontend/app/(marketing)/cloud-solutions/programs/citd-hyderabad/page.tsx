@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from "next";
+import { visiblePrograms } from "@/content/availability";
 import { cloudMeta } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { getProgram } from "@/content/programs";
@@ -14,6 +15,6 @@ export const metadata: Metadata = cloudMeta({
 });
 
 export default function Page() {
-  if (!program) notFound();
+  if (!program || !visiblePrograms.some((v) => v.slug === program.slug)) notFound();
   return <ProgramPageTemplate program={program} />;
 }

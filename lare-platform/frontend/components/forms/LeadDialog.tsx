@@ -134,7 +134,7 @@ function LeadDialogContent({
         await postJSON("/api/leads", {
           intent,
           context: enquiry
-            ? enquiryContext(enquiry.company, String(fd.get("service") ?? NOT_SURE), pathname)
+            ? enquiryContext(enquiry.company, String(fd.get("service") ?? NOT_SURE), pathname, enquiry.detail)
             : (context ?? null),
           name: fd.get("name"),
           email: fd.get("email"),

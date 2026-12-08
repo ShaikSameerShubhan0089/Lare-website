@@ -9,6 +9,7 @@ import { withdrawnTo } from "@/content/availability";
  *
  *   /portfolio      → /technologies/portfolio (301) when live, else /technologies (307)
  *   /events[/…]     → /cloud-solutions/events[/…] (301) when live, else /cloud-solutions (307)
+ *   /programs[/…]   → /cloud-solutions/programs[/…] (301) when live, else the programmes hub (307)
  *
  * Everything withdrawn uses 307 so browsers and search engines do not cache it:
  * once an item is verified, the next build serves the real page unchanged.
@@ -21,7 +22,12 @@ export function middleware(req: NextRequest) {
   // Old URLs: resolve to their final address in one hop.
   let moved: string | null = null;
   if (pathname === "/portfolio") moved = "/technologies/portfolio";
-  else if (pathname === "/events" || pathname.startsWith("/events/"))
+  else if (
+    pathname === "/events" ||
+    pathname.startsWith("/events/") ||
+    pathname === "/programs" ||
+    pathname.startsWith("/programs/")
+  )
     moved = `/cloud-solutions${pathname}`;
   if (moved) {
     const fallback = withdrawnTo(moved);
@@ -38,11 +44,15 @@ export const config = {
     "/portfolio",
     "/events",
     "/events/:path*",
+    "/programs",
+    "/programs/:path*",
     "/success-stories/:path*",
     "/knowledge/:path*",
     "/technologies/portfolio/:path*",
     "/cloud-solutions/events/:path*",
     "/careers/:path+",
     "/about/milestones/:path*",
+    "/about/gallery/:path*",
+    "/cloud-solutions/programs/:path+",
   ],
 };

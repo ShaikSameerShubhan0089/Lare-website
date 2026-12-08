@@ -1,3 +1,4 @@
+import { workshops, internships, courseAreas, courses } from "./cloud-solutions";
 import type { VerifiableStat } from "@/lib/verified";
 /**
  * LARE Cloud Solutions service pillars. Each drives its own route under
@@ -11,6 +12,8 @@ export type ServiceOffering = {
   detail: string;
   duration?: string;
   format?: string;
+  /** Claim with no source — kept in the file, never rendered. */
+  hold?: boolean;
 };
 
 export type Service = {
@@ -28,7 +31,7 @@ export type Service = {
   faqs: { q: string; a: string; hold?: boolean }[];
 };
 
-export const services: Service[] = [
+const allServices: Service[] = [
   {
     slug: "training",
     index: "01",
@@ -36,7 +39,7 @@ export const services: Service[] = [
     href: "/cloud-solutions/services/training",
     tagline: "Curriculum that survives contact with the job.",
     intro:
-      "We design and deliver technical training for campuses, corporates, faculty and government skill missions — built backwards from the roles people are actually hired into.",
+      "Technical training for campuses, corporates and faculty, in 13 course areas from full-stack development to placement readiness. The standard format is 20 days, 2 hours a day.",
     problem:
       "Most training is measured by attendance. The syllabus is written once, delivered by a generalist, and assessed with a multiple-choice test. Learners leave with a certificate and no evidence they can do the work. Employers discount the certificate accordingly, and the institution has no way to tell which of its students are genuinely ready.",
     approach: [
@@ -89,6 +92,9 @@ export const services: Service[] = [
         format: "Multi-centre",
       },
       {
+        // HIDDEN — certificates and LARE Drive assessment are unconfirmed (stage 4 brief:
+        // no certificates may be stated).
+        hold: true,
         name: "Bootcamps & Certification",
         summary: "Intensive formats with an assessed credential at the end.",
         detail:
@@ -113,6 +119,7 @@ export const services: Service[] = [
       {
         q: "Who actually delivers the training?",
         a: "Practising engineers and delivery leads who spend most of their year on client work. Every trainer is assessed on a live session before they are put in front of a cohort, and cohort feedback is collected at the midpoint, not just at the end.",
+        hold: true, // HIDDEN — trainer claims have no source
       },
       {
         q: "What does the institution get to see during the programme?",
@@ -121,110 +128,54 @@ export const services: Service[] = [
       {
         q: "What is the minimum cohort size?",
         a: "Twenty-five for campus programmes and eight for corporate programmes. Below that the economics stop working in your favour and we will usually recommend a blended cohort instead.",
+        hold: true, // HIDDEN — no source (cohort sizes)
       },
     ],
+  },
+  {
+    slug: "workshops",
+    index: "02",
+    name: "Workshops",
+    href: "/cloud-solutions/services/workshops",
+    tagline: workshops.tagline,
+    intro: workshops.intro,
+    problem:
+      "Colleges often need hands-on time with a topic without committing a batch to a full course.",
+    approach: workshops.steps.map((s) => `${s.step}: ${s.body}`),
+    offerings: courseAreas.map((area) => ({
+      name: area,
+      summary: courses.filter((c) => c.area === area).map((c) => c.name).join(", "),
+      detail: courses.filter((c) => c.area === area).map((c) => c.name).join(", "),
+    })),
+    audiences: workshops.audiences.map((a) => a.name),
+    outcomes: [],
+    faqs: workshops.faqs,
   },
   {
     slug: "internships",
-    index: "02",
+    index: "03",
     name: "Internships",
     href: "/cloud-solutions/services/internships",
-    tagline: "Real work, supervised, with something to show for it.",
-    intro:
-      "Structured internship tracks that place students on live problems under practitioner supervision — and produce evidence of capability, not a completion letter.",
+    tagline: internships.tagline,
+    intro: internships.intro,
     problem:
-      "The internship market has largely collapsed into certificate-selling. Students pay for a six-week programme, watch recorded videos, submit a toy project, and receive a PDF. It teaches nothing, proves nothing, and has trained an entire generation of recruiters to ignore the internship line on a résumé.",
-    approach: [
-      "Every intern is assigned to a real problem with a real reviewer and a real deadline.",
-      "Work happens in version control, in the open, and is code-reviewed.",
-      "Supervision ratio is capped so reviews are substantive.",
-      "The output is a portfolio artefact the student owns and can show.",
-      "Institutions receive a supervisor's report, not a template certificate.",
-    ],
-    offerings: [
-      {
-        name: "Short-Term Internship",
-        summary: "A single scoped deliverable, start to finish.",
-        detail:
-          "Four to six weeks on one well-defined problem. Suited to summer and winter breaks where the constraint is calendar time.",
-        // HIDDEN — no source: duration: "4–6 weeks",
-        format: "Remote or hybrid",
-      },
-      {
-        name: "Long-Term Internship",
-        summary: "Semester-length placement inside a delivery team.",
-        detail:
-          "Three to six months embedded in an active project with incremental responsibility, sprint participation and a formal mid-term review.",
-        // HIDDEN — no source: duration: "3–6 months",
-        format: "Hybrid or on-site",
-      },
-      {
-        name: "Live Projects",
-        summary: "Client work, with client stakes.",
-        detail:
-          "Small teams on a genuine client deliverable under a LARE lead. Scope is real, the review bar is the same as for staff, and the work ships.",
-        // HIDDEN — no source: duration: "6–12 weeks",
-        format: "Team-based",
-      },
-      {
-        name: "Virtual Internship",
-        summary: "Fully remote, structured, and still supervised.",
-        detail:
-          "For students who cannot relocate. Asynchronous by default with two synchronous reviews a week and the same artefact requirement as on-site tracks.",
-        // HIDDEN — no source: duration: "6–10 weeks",
-        format: "Fully remote",
-      },
-      {
-        name: "Hybrid Internship",
-        summary: "Remote execution, on-site milestones.",
-        detail:
-          "Weekly remote work with fortnightly on-campus or on-site intensives for review, pairing and demonstration.",
-        // HIDDEN — no source: duration: "8–12 weeks",
-        format: "Hybrid",
-      },
-      {
-        name: "Industrial Visits",
-        summary: "Structured exposure, not a day out.",
-        detail:
-          "Facilitated visits to partner engineering and manufacturing environments with a pre-brief, a guided observation framework and a post-visit assessment.",
-        // HIDDEN — no source: duration: "1–3 days",
-        format: "Group",
-      },
-    ],
-    audiences: ["Students", "Colleges", "Placement cells", "Enterprises hosting interns"],
-    outcomes: [
-      { value: 2800, suffix: "+", label: "Interns placed", hold: true },
-      { value: 1, suffix: ":6", label: "Supervision ratio", note: "Reviewer to intern" },
-      { value: 100, suffix: "%", label: "Produce a portfolio artefact" },
-      { value: 34, suffix: "%", label: "Convert to an offer", note: "Where a host is involved" },
-    ],
-    faqs: [
-      {
-        q: "Are these internships paid?",
-        a: "Live-project and long-term tracks hosted with an employer carry a stipend set by the host. Training-led tracks are fee-based, and we say so plainly on the application form. We do not run unpaid tracks that are really jobs.",
-      },
-      {
-        q: "How is this different from a certificate programme?",
-        a: "The deliverable. A certificate programme's output is the certificate. Ours is a piece of reviewed work in a repository the student controls, plus a supervisor's report that describes what they actually did. The certificate is incidental.",
-      },
-      {
-        q: "Can our college run this for an entire batch?",
-        a: "Yes, and most of our institutional work is batch-scale. We stream students by readiness so the cohort does not move at the pace of its least prepared member, and the placement cell sees per-student progress throughout.",
-      },
-      {
-        q: "Does it satisfy university internship credit requirements?",
-        a: "In every case so far, yes — but the requirement varies by university. Send us your internship regulation and we will confirm in writing before you commit, including the documentation your examination cell will need.",
-      },
-    ],
+      "Many internships have turned into certificate-selling: recorded videos, a toy project and a PDF. They teach little and prove less, and recruiters have learned to ignore them.",
+    approach: internships.steps.map((s) => `${s.step}: ${s.body}`),
+    offerings: internships.tracks.map((t) => ({ name: t.name, summary: t.body, detail: t.body })),
+    audiences: internships.audiences.map((a) => a.name),
+    // Earlier figures (interns placed, supervision ratio, offer conversion) are
+    // unverified and stay off the site.
+    outcomes: [],
+    faqs: internships.faqs,
   },
   {
     slug: "recruitment",
-    index: "03",
+    index: "04",
     name: "Recruitment",
     href: "/cloud-solutions/services/recruitment",
     tagline: "Hiring infrastructure, not a résumé pipeline.",
     intro:
-      "We run the assessment, logistics and interview machinery behind campus, walk-in, mass and lateral hiring — powered by LARE Drive and staffed by people who have run drives at scale.",
+      "We run the assessment, logistics and interview machinery behind campus, walk-in, mass and lateral hiring — supported by the LARE Drive platform.", // HIDDEN — no source: "staffed by people who have run drives at scale"
     problem:
       "A campus drive is a logistics problem disguised as a hiring problem. Eight hundred candidates, four rooms, unreliable Wi-Fi, a proctoring tool nobody tested, and a panel that has to make decisions by six o'clock. Most drives fail on operations long before they fail on candidate quality — and the post-drive report, if it arrives at all, arrives three weeks later as a spreadsheet.",
     approach: [
@@ -246,14 +197,15 @@ export const services: Service[] = [
         name: "Walk-in Drives",
         summary: "High-throughput same-day hiring events.",
         detail:
-          "Registration, queue management, staged assessment and same-day panel interviews, designed so candidates are not left waiting for six hours.",
+          "Registration, queue management, staged assessment and same-day panel interviews, designed to keep waiting time down.",
         format: "Venue-based",
       },
       {
         name: "Mass Hiring",
         summary: "Volume roles without volume compromises.",
         detail:
-          "Hundreds to thousands of candidates through a standardised funnel with consistent evaluation, built for BPO, support, field and entry-level technical roles.",
+          // HIDDEN — no source: "Hundreds to thousands of candidates through …"
+          "Large candidate volumes through a standardised funnel with consistent evaluation, for support, field and entry-level technical roles.",
         format: "Multi-centre",
       },
       {
@@ -297,6 +249,7 @@ export const services: Service[] = [
       {
         q: "What happens if the venue's internet fails?",
         a: "The assessment client buffers locally and syncs on reconnect, so in-progress attempts are not lost. For high-stakes drives we bring a redundant connection, and we run a full dress rehearsal on the actual venue hardware the day before.",
+        hold: true, // HIDDEN — no source (redundant connection, dress rehearsals)
       },
       {
         q: "Can you run drives outside Telangana?",
@@ -305,5 +258,15 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/**
+ * Held offerings and FAQs (claims with no source) are kept in the data above
+ * but removed here, so no page, overview, search entry or count can show them.
+ */
+export const services: Service[] = allServices.map((s) => ({
+  ...s,
+  offerings: s.offerings.filter((o) => !o.hold),
+  faqs: s.faqs.filter((f) => !f.hold),
+}));
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);

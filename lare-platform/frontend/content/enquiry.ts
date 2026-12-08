@@ -26,8 +26,16 @@ export type Enquiry = {
   company: CompanyKey;
   /** Preselected in the form; must be one of serviceOptions[company]. */
   service?: string;
+  /** Extra detail recorded with the enquiry, e.g. a course or workshop topic. */
+  detail?: string;
 };
 
-export function enquiryContext(company: CompanyKey, service: string, path: string) {
-  return `company=${companies[company].name}; service=${service}; page=${path}`.slice(0, 255);
+export function enquiryContext(company: CompanyKey, service: string, path: string, detail?: string) {
+  const parts = [
+    `company=${companies[company].name}`,
+    `service=${service}`,
+    ...(detail ? [`detail=${detail}`] : []),
+    `page=${path}`,
+  ];
+  return parts.join("; ").slice(0, 255);
 }

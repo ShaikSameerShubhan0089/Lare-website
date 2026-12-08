@@ -11,7 +11,7 @@ import { CTABand } from "@/components/ui/CTABand";
 export const metadata: Metadata = cloudMeta({
   title: "Services",
   description:
-    "Industry training, internships, recruitment and consulting — four capabilities that stand alone and reinforce one another.",
+    "Industry training, workshops, internships and recruitment from LARE Cloud Solutions — four services that stand alone and reinforce one another.",
   path: "/cloud-solutions/services",
 });
 
@@ -19,7 +19,8 @@ const audienceRoutes = [
   { audience: "You run a college or university", need: "Placement readiness across a batch", href: "/cloud-solutions/services/training", label: "Industry Training" },
   { audience: "You run a placement cell", need: "Drives that don't collapse on logistics", href: "/cloud-solutions/services/recruitment", label: "Recruitment" },
   { audience: "You're hiring at volume", need: "Assessment and interview infrastructure", href: "/cloud-solutions/services/recruitment", label: "Recruitment" },
-  { audience: "You're a student", need: "Real work, supervised, with a portfolio", href: "/cloud-solutions/services/internships", label: "Internships" },
+  { audience: "You want a hands-on session for a class or department", need: "A workshop on one topic", href: "/cloud-solutions/services/workshops", label: "Workshops" },
+  { audience: "You're a student", need: "Real work, supervised, with something to show", href: "/cloud-solutions/services/internships", label: "Internships" },
   { audience: "You run an MSME", need: "One bottleneck removed, affordably", href: "/technologies", label: "Software & engineering" },
   { audience: "You run a government programme", need: "Delivery at scale with audit-ready reporting", href: "/cloud-solutions/programs", label: "Programmes" },
 ];

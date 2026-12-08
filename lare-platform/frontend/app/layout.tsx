@@ -28,8 +28,6 @@ export const metadata: Metadata = {
     "LARE Drive",
     "campus hiring",
     "assessment platform",
-    "MSME RAMP",
-    "CITD Hyderabad",
     "skill development India",
   ],
   authors: [{ name: parent.name }],

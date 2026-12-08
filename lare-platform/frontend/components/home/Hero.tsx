@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import { headlineStats, site } from "@/content/site";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { shown } from "@/lib/verified";
@@ -81,25 +81,25 @@ export function Hero() {
             {...fade(0.75)}
             className="mt-8 max-w-xl text-lead text-pretty text-white/75"
           >
-            {site.shortName} builds the platforms, runs the programmes and operates
-            the hiring infrastructure that connect Indian classrooms to Indian
-            industry. Four business lines, one chain.
+            {site.name} runs training, workshops and internships that connect
+            Indian classrooms to Indian industry, and helps employers hire.
           </m.p>
 
           <m.div {...fade(0.88)} className="mt-10 flex flex-wrap items-center gap-4">
             <LeadDialogTrigger
-              intent="demo"
+              intent="callback"
+              enquiry={{ company: "cloud-solutions", service: "Industry Training" }}
               className="btn-primary"
               label={
                 <>
-                  Book a demo
+                  Book a training call
                   <ArrowRight className="h-4 w-4" strokeWidth={2} />
                 </>
               }
             />
-            <Link href="/products" className="btn-secondary">
-              <Play className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
-              Explore the platforms
+            <Link href="/cloud-solutions/services/training#courses" className="btn-secondary">
+              <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+              Explore courses
             </Link>
           </m.div>
         </div>

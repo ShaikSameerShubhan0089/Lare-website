@@ -71,7 +71,7 @@ export default function PartnersPage() {
           />
 
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {partnerCategories.map((cat) => (
+            {partnerCategories.filter((cat) => !cat.hold).map((cat) => (
               <article key={cat.name} className="flex h-full flex-col bg-surface p-7">
                 <h2 className="font-display text-lg">{cat.name}</h2>
                 <p className="mt-2.5 flex-1 text-caption text-fg-muted">{cat.body}</p>

@@ -3,8 +3,14 @@ import { cloudMeta } from "@/lib/metadata";
 import { Hero } from "@/components/home/Hero";
 import { AudienceMarquee } from "@/components/home/AudienceMarquee";
 import { TheChain } from "@/components/home/TheChain";
-import { ServicesOverview } from "@/components/home/ServicesOverview";
+
 import { PlatformsShowcase } from "@/components/home/PlatformsShowcase";
+import { LearningSection } from "@/components/cloud/LearningSection";
+import { CourseStrip } from "@/components/cloud/CourseStrip";
+import { RecruitmentSection } from "@/components/cloud/RecruitmentSection";
+import { postsLive } from "@/content/availability";
+import type { HomeSectionProps } from "@/components/group/types";
+import { Fragment, type ReactNode } from "react";
 import { ProgramsSection } from "@/components/home/ProgramsSection";
 import { OutcomesSection, cloudStories } from "@/components/home/OutcomesSection";
 import { PortalsSection } from "@/components/home/PortalsSection";
@@ -30,29 +36,48 @@ export const metadata: Metadata = {
   },
 };
 
+type Entry = { key: string; render: (p: HomeSectionProps) => ReactNode };
+
 /**
- * Section order alternates light and dark so the page has rhythm rather than one
- * flat tone. Dark bands carry the heaviest visuals — the argument, the platforms,
- * the outcomes, the closing CTA.
+ * LARE Cloud Solutions home. Training, workshops and internships lead; the
+ * argument and the course list follow; recruitment, programmes and products
+ * come after. Gated sections (outcomes, knowledge) join only when they have
+ * publishable content, and numbering and light/dark bands are computed from
+ * what is actually on the page — so nothing leaves a gap.
  */
+const entries: Entry[] = [
+  { key: "learning", render: (p) => <LearningSection {...p} /> },
+  { key: "chain", render: (p) => <TheChain {...p} /> },
+  { key: "courses", render: (p) => <CourseStrip {...p} /> },
+  { key: "recruitment", render: (p) => <RecruitmentSection {...p} /> },
+  { key: "programmes", render: (p) => <ProgramsSection {...p} /> },
+  { key: "platforms", render: (p) => <PlatformsShowcase {...p} /> },
+  { key: "portals", render: (p) => <PortalsSection {...p} /> },
+  ...(cloudStories.length ? [{ key: "outcomes", render: (p: HomeSectionProps) => <OutcomesSection {...p} /> }] : []),
+  ...(postsLive ? [{ key: "knowledge", render: (p: HomeSectionProps) => <KnowledgePreview {...p} /> }] : []),
+];
+
+/** Backwards from the dark closing CTA, so the section before it is light. */
+const toneFor = (i: number): "light" | "dark" =>
+  (entries.length - 1 - i) % 2 === 0 ? "light" : "dark";
+
 export default function CloudSolutionsPage() {
   return (
     <>
       <Hero />
       <AudienceMarquee />
-      <TheChain />
-      <ServicesOverview />
-      <PlatformsShowcase />
-      <ProgramsSection />
-      {/* With no publishable stories, Outcomes drops out: Portals moves up a
-          number and takes the dark band so three light bands never stack. */}
-      <OutcomesSection />
-      <PortalsSection
-        index={cloudStories.length ? 6 : 5}
-        tone={cloudStories.length ? "light" : "dark"}
+      {entries.map((e, i) => (
+        <Fragment key={e.key}>{e.render({ index: i + 1, tone: toneFor(i) })}</Fragment>
+      ))}
+      <CTABand
+        title="Plan training with us."
+        intro="Tell us the course, the audience and when you need it. We'll reply to plan it with you."
+        primaryLabel="Book a training call"
+        primaryIntent="callback"
+        enquiry={{ company: "cloud-solutions", service: "Industry Training" }}
+        secondaryHref="/cloud-solutions/services/workshops#request"
+        secondaryLabel="Request a workshop"
       />
-      <KnowledgePreview index={cloudStories.length ? 7 : 6} />
-      <CTABand />
     </>
   );
 }

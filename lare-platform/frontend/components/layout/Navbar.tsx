@@ -12,6 +12,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { CommandSearch } from "./CommandSearch";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { ScrollProgress } from "@/components/ui/Reveal";
+import { OPEN_ASSISTANT_EVENT } from "./AssistantPanel";
 
 export function Navbar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -394,6 +395,17 @@ export function Navbar() {
                 <Link href="/portals" className="btn-secondary w-full">
                   Portals
                 </Link>
+                {/* The floating assistant button is hidden on phones; open it from here */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    window.dispatchEvent(new Event(OPEN_ASSISTANT_EVENT));
+                  }}
+                  className="btn-secondary w-full sm:hidden"
+                >
+                  Ask the site assistant
+                </button>
                 <Link href="/contact" className="btn-secondary w-full">
                   Contact us
                 </Link>

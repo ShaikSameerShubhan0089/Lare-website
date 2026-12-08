@@ -3,9 +3,9 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
-import { programs } from "@/content/programs";
 
-import { visibleStories, visiblePosts as posts, visibleEvents as events, visibleJobs as jobs, isRouteLive } from "@/content/availability";
+
+import { visibleStories, visiblePosts as posts, visibleEvents as events, visibleJobs as jobs, visiblePrograms as programs, isRouteLive } from "@/content/availability";
 
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -50,18 +50,18 @@ const links = [
   },
 ];
 
-export function TheChain() {
+export function TheChain({ index = 1, tone = "dark" }: { index?: number; tone?: "light" | "dark" } = {}) {
   return (
-    <Section tone="dark" backdrop="aurora">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={1}
+        index={index}
         label="The argument"
         title={
           <>
             Three positions on <span className="text-gradient-gold">one chain.</span>
           </>
         }
-        intro="Training, platforms, hiring and consulting are not four business lines that happen to share a logo. They are four positions along the same chain — and the value is in holding all of them at once, because a break at any point wastes the work done at every other."
+        intro="Training, platforms and hiring are not separate business lines that happen to share a logo. They are positions along the same chain — and the value is in holding all of them at once, because a break at any point wastes the work done at every other."
       />
 
       <div className="grid gap-6 md:grid-cols-3">

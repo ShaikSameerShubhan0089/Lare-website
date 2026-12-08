@@ -146,12 +146,24 @@ export const milestones: Milestone[] = [
   { year: "2026", title: "Four products in the portfolio", body: "LARE LMS and LARE Drive in production; Vidya Verse in pilot with Andhra Pradesh government schools; Sarkari Quest in development." },
 ];
 
-/** @placeholder — no real third-party logos are used anywhere on this site. */
-export const partnerCategories = [
+/**
+ * @placeholder — no real third-party logos are used anywhere on this site.
+ * Named partners are HELD pending company approval: government bodies (would
+ * imply endorsement) and college names (same unverified source as the hidden
+ * milestones). `heldExamples` keeps them in the file without rendering them.
+ */
+export const partnerCategories: {
+  name: string;
+  body: string;
+  examples: string[];
+  heldExamples?: string[];
+  hold?: boolean;
+}[] = [
   {
     name: "Educational institutions",
     body: "Colleges running LARE programmes — web development, data analytics, AI/ML and AWS, plus faculty development.",
-    examples: [
+    examples: [],
+    heldExamples: [
       "Vagdevi College",
       "Eswar Engineering College",
       "Krishnaveni Degree College",
@@ -160,6 +172,7 @@ export const partnerCategories = [
     ],
   },
   {
+    hold: true, // HELD — naming government bodies as partners implies endorsement
     name: "Government bodies",
     body: "Central institutes and departmental programmes, plus a pilot in state school education.",
     examples: [

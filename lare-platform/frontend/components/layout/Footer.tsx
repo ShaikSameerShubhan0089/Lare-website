@@ -22,6 +22,7 @@ const allColumns = [
     links: [
       { label: "Overview", href: "/cloud-solutions" },
       { label: "Industry Training", href: "/cloud-solutions/services/training" },
+      { label: "Workshops", href: "/cloud-solutions/services/workshops" },
       { label: "Internships", href: "/cloud-solutions/services/internships" },
       { label: "Recruitment", href: "/cloud-solutions/services/recruitment" },
       { label: "Programmes", href: "/cloud-solutions/programs" },

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { galleryLive } from "@/content/availability";
 import { Camera } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -29,6 +31,7 @@ const shotList = [
 ];
 
 export default function GalleryPage() {
+  if (!galleryLive) notFound();
   return (
     <>
       <PageHero
