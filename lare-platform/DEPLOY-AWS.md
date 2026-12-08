@@ -104,8 +104,9 @@ web: uvicorn main:app --host 0.0.0.0 --port $PORT
 
 ```bash
 eb setenv \
+  APP_ENV=production \
   DEBUG=false \
-  DATABASE_URL='postgresql://postgres.drycenoprumxewjotbsd:Lareitcloud%402025@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres' \
+  DATABASE_URL='<your Supabase session-pooler connection string — keep it out of git>' \
   JWT_SECRET='<your secret>' \
   ADMIN_API_KEY='<your key>' \
   SMTP_HOST=smtp.zoho.in \
@@ -153,6 +154,7 @@ Six roles come back, read live from Supabase.
    |---|---|
    | `NEXT_PUBLIC_API_URL` | `https://<your-eb-url>` |
    | `BACKEND_URL` | `https://<your-eb-url>` |
+   | `NEXT_PUBLIC_SITE_ENV` | `production` on the live site only; leave it unset on previews and staging so they are not indexed |
 
    Both are needed and they are not interchangeable. `NEXT_PUBLIC_API_URL` is baked into the browser bundle and must be reachable *by the visitor*. `BACKEND_URL` is read server-side by the `/api` proxy.
 
@@ -216,7 +218,7 @@ Delete the test rows afterwards.
 The database is already at `0011`. When you add a migration, apply it from your machine — Supabase is reachable over the public internet, so nothing needs to run inside AWS:
 
 ```bash
-export DATABASE_URL='postgresql://postgres.drycenoprumxewjotbsd:...@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres'
+export DATABASE_URL='<your Supabase session-pooler connection string — keep it out of git>'
 python tools/migrate.py --status
 python tools/migrate.py
 ```
