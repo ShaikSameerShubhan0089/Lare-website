@@ -82,11 +82,12 @@ export const foundingCommittee: Person[] = [
     expertise: ["Strategy", "ProEdge", "Government programmes"],
   },
   {
-    name: "Sameer Shaik",
-    role: "Director of AI Strategy & Technology",
+    name: "Shaik Sameer",
+    role: "Director of AI & Strategy",
     sub: "Founding Committee",
     initials: "SS",
     photo: "/team/sameer-shaik.jpg",
+    company: "cloud-solutions",
     expertise: ["AI strategy", "Platform architecture", "Applied ML"],
   },
   {
