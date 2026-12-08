@@ -110,7 +110,7 @@ export function Logo({
         </span>
         <span
           className={cn(
-            "mt-1.5 font-mono text-[0.5625rem] uppercase leading-none tracking-[0.14em] text-fg-muted",
+            "mt-1.5 whitespace-nowrap font-mono text-[0.5rem] uppercase leading-none tracking-[0.1em] text-fg-muted sm:text-[0.5625rem] sm:tracking-[0.14em]",
           )}
         >
           {parent.descriptor}

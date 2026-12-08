@@ -121,7 +121,9 @@ export function Navbar() {
       <div className="container-grid">
         {/* Five top-level items plus the longer group lockup need ~1,100px, so the
             full menu starts at xl; below that the drawer carries navigation. */}
-        <div className="flex h-[72px] items-center justify-between gap-6">
+        {/* Spacing leaves real slack at 1280px (the row used to fit with 0px to
+            spare, so font rendering or zoom differences made items wrap). */}
+        <div className="flex h-[72px] items-center justify-between gap-3 sm:gap-4 xl:gap-5">
           <Link href="/" className="shrink-0" aria-label={`${parent.name} — home`}>
             <Logo priority onInk={overDarkHero} />
           </Link>
@@ -147,7 +149,7 @@ export function Navbar() {
                         aria-expanded={open}
                         aria-haspopup="true"
                         className={cn(
-                          "flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium",
+                          "flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium 2xl:px-4",
                           "transition-all duration-300 ease-premium",
                           isActive(item.href) || open
                             ? "bg-accent/[0.08] text-accent"
@@ -168,7 +170,7 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         className={cn(
-                          "whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ease-premium",
+                          "shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 ease-premium 2xl:px-4",
                           isActive(item.href)
                             ? "bg-accent/[0.08] text-accent"
                             : "text-fg-muted hover:bg-fg/5 hover:text-fg",
@@ -183,7 +185,7 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <CommandSearch />
             <ThemeToggle className="hidden sm:inline-flex" />
             <Link href="/portals" className="hidden text-sm text-fg-muted hover:text-fg xl:block">
@@ -194,7 +196,7 @@ export function Navbar() {
               intent={cta.intent}
               label={cta.label}
               enquiry={cta.enquiry}
-              className="btn-primary hidden whitespace-nowrap !py-2 text-sm md:inline-flex"
+              className="btn-primary hidden shrink-0 whitespace-nowrap !py-2 text-sm md:inline-flex"
             />
 
             <button

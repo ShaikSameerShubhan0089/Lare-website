@@ -36,7 +36,20 @@ export function Hero() {
     // -mt-[72px] pulls the hero up under the sticky header, which otherwise
     // occupies layout space and leaves a pale strip above the dark band.
     <section className="surface-dark relative isolate -mt-[72px] min-h-[92vh] overflow-hidden">
-      <HeroVisual />
+      {/*
+        The lattice places its horizon relative to the canvas height. On main the
+        stat strip made the hero taller (measured: 459 / 424 / 315px at
+        mobile / md / lg). With the strip withheld, the canvas keeps that height —
+        overflowing the section, which clips it — so the wave band sits exactly
+        where it did originally instead of riding up behind the headline.
+      */}
+      <HeroVisual
+        className={
+          stats.length > 0
+            ? undefined
+            : "bottom-auto h-[calc(100%+459px)] md:h-[calc(100%+424px)] lg:h-[calc(100%+315px)]"
+        }
+      />
 
       {/* Scrim: guarantees text contrast independently of the animation beneath. */}
       <div

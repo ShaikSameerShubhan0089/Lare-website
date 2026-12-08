@@ -2,11 +2,15 @@ import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { parent } from "@/content/site";
 import { GradientMesh } from "@/components/ui/Backdrops";
+import { HeroVisual } from "@/components/visual/HeroVisual";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
 /**
  * Parent homepage hero.
+ *
+ * Visual: the circuit lattice (components/visual/CircuitLattice.tsx) — the
+ * Cloud Solutions lattice re-themed for software engineering.
  *
  * Deliberately not the Cloud Solutions hero: that one is a full-bleed dark band
  * over the moving lattice, stacked promise lines and a stat strip. This is a light
@@ -28,9 +32,36 @@ export function GroupHero() {
   return (
     <section className="surface-light relative isolate overflow-hidden border-b border-hairline">
       <GradientMesh />
-      <div className="grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden />
+      {/* Circuit lattice — loads after the text (idle time, client only), pauses
+          off-screen, and falls back to a still grid for reduced motion or weak
+          devices. Same loader and camera as the Cloud Solutions lattice. */}
+      <HeroVisual variant="circuit" className="-z-10" />
+      {/* Readability scrim in the page's own canvas colour: solid behind the
+          headline, clearing toward the right where the lattice shows. */}
+      {/* Desktop: text column fully covered, lattice clears in from ~55%. */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 hidden lg:block"
+        style={{
+          background:
+            "linear-gradient(90deg, rgb(var(--canvas)) 0%, rgb(var(--canvas)) 46%, rgb(var(--canvas) / 0.55) 58%, rgb(var(--canvas) / 0) 72%)",
+        }}
+        aria-hidden
+      />
+      {/* Phones/tablets: text sits above the lattice, so fade top-to-bottom. */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 lg:hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, rgb(var(--canvas)) 0%, rgb(var(--canvas)) 48%, rgb(var(--canvas) / 0.6) 62%, rgb(var(--canvas) / 0.15) 100%)",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-1/4 bg-gradient-to-b from-canvas to-canvas/0"
+        aria-hidden
+      />
 
-      <div className="container-grid grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-12 lg:gap-12">
+      <div className="container-grid relative grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
           <Reveal>
             <p className="eyebrow">{parent.name}</p>
