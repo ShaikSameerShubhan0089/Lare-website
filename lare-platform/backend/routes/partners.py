@@ -9,6 +9,8 @@ from email_utils import send_onboarding_ack, send_partner_ack
 from models import OnboardingRequest, PartnerApplication
 from schemas import Ok, OnboardingIn, PartnerApplicationIn
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api", tags=["Partners & onboarding"])
 logger = logging.getLogger(__name__)
 
@@ -16,12 +18,14 @@ logger = logging.getLogger(__name__)
 # ── Partner applications ─────────────────────────────────────────────────────
 
 
-@router.post("/partners/apply", response_model=Ok)
+@router.post("/partners/apply", dependencies=[Depends(rate_limit("partners_apply", 5, 600))], response_model=Ok)
 def apply_partner(
     payload: PartnerApplicationIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
     application = PartnerApplication(
         **{**payload.model_dump(), "email": payload.email.lower()}
     )
@@ -64,12 +68,14 @@ def list_partner_applications(db: Session = Depends(get_db)):
 # ── Onboarding (college / company / student) ──────────────────────────────────
 
 
-@router.post("/onboarding", response_model=Ok)
+@router.post("/onboarding", dependencies=[Depends(rate_limit("onboarding", 5, 600))], response_model=Ok)
 def create_onboarding(
     payload: OnboardingIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
     request = OnboardingRequest(
         **{**payload.model_dump(), "email": payload.email.lower()}
     )

@@ -1,3 +1,4 @@
+from fastapi import Depends
 """
 Site assistant — keyword router, NOT a language model.
 
@@ -16,6 +17,8 @@ import re
 from fastapi import APIRouter
 
 from schemas import AssistantIn, AssistantLink, AssistantOut
+
+from security import rate_limit
 
 router = APIRouter(prefix="/api/assistant", tags=["Assistant"])
 logger = logging.getLogger(__name__)
@@ -114,6 +117,6 @@ def route(message: str) -> AssistantOut:
     )
 
 
-@router.post("", response_model=AssistantOut)
+@router.post("", dependencies=[Depends(rate_limit("assistant", 30, 60))], response_model=AssistantOut)
 def ask(payload: AssistantIn):
     return route(payload.message)

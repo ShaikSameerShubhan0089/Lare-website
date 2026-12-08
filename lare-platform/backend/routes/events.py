@@ -10,6 +10,8 @@ from email_utils import send_event_confirmation
 from models import EventRegistration
 from schemas import EventRegistrationIn, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/events", tags=["Events"])
 logger = logging.getLogger(__name__)
 
@@ -38,12 +40,14 @@ def _registration_closed_reason(slug: str) -> str | None:
     return None
 
 
-@router.post("/register", response_model=Ok)
+@router.post("/register", dependencies=[Depends(rate_limit("events_register", 5, 600))], response_model=Ok)
 def register(
     payload: EventRegistrationIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
     closed = _registration_closed_reason(payload.event_slug)
     if closed:
         raise HTTPException(status_code=410, detail=closed)

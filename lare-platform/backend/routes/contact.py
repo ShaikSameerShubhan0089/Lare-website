@@ -9,16 +9,20 @@ from email_utils import send_contact_emails
 from models import ContactSubmission
 from schemas import ContactIn, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/contact", tags=["Contact"])
 logger = logging.getLogger(__name__)
 
 
-@router.post("", response_model=Ok)
+@router.post("", dependencies=[Depends(rate_limit("contact", 5, 600))], response_model=Ok)
 def submit_contact(
     payload: ContactIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
     submission = ContactSubmission(**payload.model_dump())
     db.add(submission)
     db.commit()

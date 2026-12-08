@@ -9,6 +9,22 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 import config
 
 
+class FormIn(BaseModel):
+    """Base for public form payloads: adds the honeypot (see security.py)."""
+
+    fax_number: Optional[str] = Field(default=None, max_length=200)
+
+    @property
+    def is_spam(self) -> bool:
+        return bool(self.fax_number and self.fax_number.strip())
+
+    def model_dump(self, **kwargs):  # type: ignore[override]
+        # The honeypot never reaches a database row.
+        exclude = kwargs.get("exclude") or set()
+        kwargs["exclude"] = set(exclude) | {"fax_number"}
+        return super().model_dump(**kwargs)
+
+
 class Ok(BaseModel):
     success: bool = True
     message: str
@@ -19,7 +35,7 @@ class Ok(BaseModel):
 # ── Contact ──────────────────────────────────────────────────────────────────
 
 
-class ContactIn(BaseModel):
+class ContactIn(FormIn):
     first_name: str = Field(min_length=1, max_length=100)
     last_name: str = Field(min_length=1, max_length=100)
     email: EmailStr
@@ -32,7 +48,7 @@ class ContactIn(BaseModel):
 # ── Newsletter ───────────────────────────────────────────────────────────────
 
 
-class NewsletterIn(BaseModel):
+class NewsletterIn(FormIn):
     email: EmailStr
 
 
@@ -41,7 +57,7 @@ class NewsletterIn(BaseModel):
 LeadIntent = Literal["demo", "callback", "proposal", "meeting", "brochure"]
 
 
-class LeadIn(BaseModel):
+class LeadIn(FormIn):
     intent: LeadIntent
     context: Optional[str] = Field(default=None, max_length=255)
     name: str = Field(min_length=1, max_length=200)
@@ -55,7 +71,7 @@ class LeadIn(BaseModel):
 # ── Downloads ────────────────────────────────────────────────────────────────
 
 
-class DownloadIn(BaseModel):
+class DownloadIn(FormIn):
     document_id: str = Field(min_length=1, max_length=100)
     email: EmailStr
     name: Optional[str] = Field(default=None, max_length=200)
@@ -65,7 +81,7 @@ class DownloadIn(BaseModel):
 # ── Events ───────────────────────────────────────────────────────────────────
 
 
-class EventRegistrationIn(BaseModel):
+class EventRegistrationIn(FormIn):
     event_slug: str = Field(min_length=1, max_length=150)
     name: str = Field(min_length=1, max_length=200)
     email: EmailStr
@@ -78,7 +94,7 @@ class EventRegistrationIn(BaseModel):
 # ── Partners ─────────────────────────────────────────────────────────────────
 
 
-class PartnerApplicationIn(BaseModel):
+class PartnerApplicationIn(FormIn):
     partner_type: str = Field(min_length=1, max_length=80)
     organisation: str = Field(min_length=1, max_length=255)
     contact_name: str = Field(min_length=1, max_length=200)
@@ -91,7 +107,7 @@ class PartnerApplicationIn(BaseModel):
 # ── Onboarding ───────────────────────────────────────────────────────────────
 
 
-class OnboardingIn(BaseModel):
+class OnboardingIn(FormIn):
     kind: Literal["college", "company", "student"]
     organisation: Optional[str] = Field(default=None, max_length=255)
     contact_name: str = Field(min_length=1, max_length=200)

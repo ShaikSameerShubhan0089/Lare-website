@@ -10,11 +10,13 @@ from email_utils import send_welcome_email
 from models import AuthUser, User
 from schemas import LoginIn, RegisterIn, TokenOut, UserOut
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
 logger = logging.getLogger(__name__)
 
 
-@router.post("/register", response_model=TokenOut, status_code=status.HTTP_201_CREATED)
+@router.post("/register", dependencies=[Depends(rate_limit("auth_register", 5, 3600))], response_model=TokenOut, status_code=status.HTTP_201_CREATED)
 def register(
     payload: RegisterIn,
     background: BackgroundTasks,
@@ -61,7 +63,7 @@ def register(
     )
 
 
-@router.post("/login", response_model=TokenOut)
+@router.post("/login", dependencies=[Depends(rate_limit("auth_login", 10, 600))], response_model=TokenOut)
 def login(payload: LoginIn, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == payload.email.lower()).first()
 

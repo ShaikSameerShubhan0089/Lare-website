@@ -11,6 +11,8 @@ from email_utils import send_download_link
 from models import DownloadRequest
 from schemas import DownloadIn, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/downloads", tags=["Downloads"])
 logger = logging.getLogger(__name__)
 
@@ -26,12 +28,14 @@ DOCUMENTS = {
 }
 
 
-@router.post("/request", response_model=Ok)
+@router.post("/request", dependencies=[Depends(rate_limit("downloads_request", 8, 600))], response_model=Ok)
 def request_document(
     payload: DownloadIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
     if payload.document_id not in DOCUMENTS:
         raise HTTPException(status_code=404, detail="Unknown document.")
 

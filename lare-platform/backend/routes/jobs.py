@@ -21,6 +21,8 @@ from email_utils import send_application_emails
 from models import ApplicantProfile, JobApplication, JobPosting, User
 from schemas import ApplicationOut, JobPostingOut, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/jobs", tags=["Jobs"])
 logger = logging.getLogger(__name__)
 
@@ -57,7 +59,7 @@ def list_jobs(db: Session = Depends(get_db)):
 # ── Authenticated: submit an application ─────────────────────────────────────
 
 
-@router.post("/apply", response_model=Ok)
+@router.post("/apply", dependencies=[Depends(rate_limit("jobs_apply", 5, 600))], response_model=Ok)
 async def apply(
     background: BackgroundTasks,
     # Location
