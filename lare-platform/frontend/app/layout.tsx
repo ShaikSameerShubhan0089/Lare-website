@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { parent, site } from "@/content/site";
-import { GROUP_TITLE, GROUP_DESCRIPTION, orgSchema } from "@/lib/schema";
+import { GROUP_TITLE, GROUP_DESCRIPTION, siteGraph } from "@/lib/schema";
+import { OG } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { IS_PRODUCTION_SITE } from "@/lib/env";
 import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
@@ -14,7 +16,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: GROUP_TITLE,
-    template: `%s | ${site.shortName}`,
+    // Parent and group pages. /cloud-solutions has its own template, and the
+    // product pages set absolute titles (see lib/metadata.ts).
+    template: `%s | ${parent.name}`,
   },
   description: GROUP_DESCRIPTION,
   keywords: [
@@ -52,7 +56,7 @@ export const metadata: Metadata = {
         url: "/og-image-group.png",
         width: 1200,
         height: 630,
-        alt: parent.name,
+        alt: OG.parent.alt,
       },
     ],
   },
@@ -60,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: GROUP_TITLE,
     description: GROUP_DESCRIPTION,
-    images: ["/og-image-group.png"],
+    images: [{ url: OG.parent.url, alt: OG.parent.alt }],
   },
   // Indexable only in a production build (see lib/env.ts).
   robots: IS_PRODUCTION_SITE
@@ -86,12 +90,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={fontVariables} suppressHydrationWarning>
       <body>
-        <script
-          type="application/ld+json"
-          // Static, build-time constant — no user input reaches this. Parent
-          // Organization with LARE Cloud Solutions as its subOrganization.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
+        {/* Site-wide graph: both companies and the WebSite (lib/schema.ts). */}
+        <JsonLd data={siteGraph} />
         <Providers>
           <Navbar navigation={navigation} />
           <main id="main">{children}</main>

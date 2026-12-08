@@ -1,4 +1,4 @@
-import { JsonLd, breadcrumbData } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
@@ -36,7 +36,7 @@ export function PageHero({
 
   return (
     <>
-      {crumbs.length > 0 && <JsonLd data={breadcrumbData(crumbs)} />}
+      {crumbs.length > 0 && <BreadcrumbJsonLd crumbs={crumbs} />}
     <header
       className={cn(
         "relative isolate overflow-hidden border-b border-hairline",
