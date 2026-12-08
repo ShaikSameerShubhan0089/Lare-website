@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { parent } from "@/content/site";
 import { GROUP_TITLE, GROUP_DESCRIPTION } from "@/lib/schema";
 import { GroupHero } from "@/components/group/GroupHero";
+import { EngagementSection } from "@/components/group/EngagementSection";
 import { TechServicesSection } from "@/components/group/TechServicesSection";
 import { SelectedProjects, homeProjects } from "@/components/group/SelectedProjects";
 import { ProductsSection } from "@/components/group/ProductsSection";
@@ -45,6 +46,8 @@ type Entry = { key: string; render: (p: HomeSectionProps) => ReactNode };
  * rhythm is computed from what is actually on the page.
  */
 const entries: Entry[] = [
+  // Directly below the hero (moved out of it so the animation is uncovered).
+  { key: "engagement", render: (p) => <EngagementSection {...p} /> },
   { key: "services", render: (p) => <TechServicesSection {...p} /> },
   ...(homeProjects.length ? [{ key: "projects", render: (p: HomeSectionProps) => <SelectedProjects {...p} /> }] : []),
   { key: "products", render: (p) => <ProductsSection {...p} /> },
@@ -66,12 +69,13 @@ function toneFor(i: number): "light" | "dark" {
 
 export default function HomePage() {
   return (
-    <>
+    // theme-gold: gold accent for buttons, labels and highlights (see globals.css).
+    <div className="theme-gold">
       <GroupHero />
       {entries.map((e, i) => (
         <Fragment key={e.key}>{e.render({ index: i + 1, tone: toneFor(i) })}</Fragment>
       ))}
       <TwoPathCTA />
-    </>
+    </div>
   );
 }

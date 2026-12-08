@@ -11,10 +11,12 @@ import { useEffect, useRef } from "react";
  * the surface carries a circuit: nodes joined by orthogonal traces, with gold
  * pulses travelling toward the viewer like builds moving down a pipeline.
  *
- * Differences that matter for the page it sits on:
- *  - transparent background, so it works on the light band and in dark mode;
- *  - colours come from the theme tokens (--fg, --accent) and update on toggle;
- *  - lighter than the lattice: a coarse node grid, ~30 pulses, DPR capped.
+ * It sits on the same navy band as the original hero (always dark, both
+ * themes) and uses the lattice's palette: traces ramp from navy-700 at the
+ * horizon to periwinkle up close, with gold nodes, gold pulses, the same warm
+ * bloom and the same horizon haze. The canvas is transparent; the navy poster
+ * in HeroVisual sits beneath it. Lighter than the lattice: a coarse node grid,
+ * a few dozen pulses, DPR capped on phones.
  *
  * Pauses off-screen and when the tab is hidden. With reduced motion it draws a
  * single composed frame (a still image) and stops.
@@ -24,8 +26,8 @@ import { useEffect, useRef } from "react";
 const FOCAL = 430;
 const CAM_Y = 2.2;
 const NEAR = 3.4;
-const DEPTH = 26;
-const SPAN = 14;
+const DEPTH = 28;
+const SPAN = 16;
 const AMP = 0.2;
 
 type Edge = { a: number; b: number };
@@ -53,15 +55,12 @@ export default function CircuitLattice() {
     let W = 0;
     let H = 0;
     let t = 0;
-    let fg = "10 22 51";
-    let accent = "27 58 107";
-    let dark = false;
 
     const ptr = { u: 0.3, v: 0.4, tu: 0.3, tv: 0.4 };
 
     // Grid density follows the viewport so phones draw far less.
-    let COLS = 30;
-    let ROWS = 16;
+    let COLS = 34;
+    let ROWS = 20;
     let edges: Edge[] = [];
     let adj: number[][] = [];
     let degree: number[] = [];
@@ -129,11 +128,13 @@ export default function CircuitLattice() {
       p.t = 0;
     }
 
-    function readTheme() {
-      const cs = getComputedStyle(canvas);
-      fg = cs.getPropertyValue("--fg").trim() || fg;
-      accent = cs.getPropertyValue("--accent").trim() || accent;
-      dark = document.documentElement.classList.contains("dark");
+    /** Lattice palette: navy-700 (18,41,81) far → periwinkle (126,154,208) near. */
+    function traceColour(f: number) {
+      const m = Math.min(1, f * 1.15);
+      const r = 18 + (126 - 18) * m;
+      const g = 41 + (154 - 41) * m;
+      const b = 81 + (208 - 81) * m;
+      return `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${(0.25 + f * 0.75).toFixed(3)})`;
     }
 
     function setup() {
@@ -144,8 +145,8 @@ export default function CircuitLattice() {
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const cols = small ? 18 : 30;
-      const rows = small ? 12 : 16;
+      const cols = small ? 20 : 34;
+      const rows = small ? 14 : 20;
       if (cols !== COLS || rows !== ROWS || edges.length === 0) {
         COLS = cols;
         ROWS = rows;
@@ -155,7 +156,6 @@ export default function CircuitLattice() {
         ok = new Uint8Array(COLS * ROWS);
         buildCircuit();
       }
-      readTheme();
     }
 
     function height(u: number, v: number, time: number) {
@@ -170,8 +170,10 @@ export default function CircuitLattice() {
     }
 
     function project() {
-      const cx = W * 0.62;
-      const cy = H * 0.3;
+      // Centred right, so the circuit fills that side and the original scrim
+      // fades it out behind the headline.
+      const cx = W * (W < 768 ? 0.5 : 0.74);
+      const cy = H * 0.34;
       for (let j = 0; j < ROWS; j++) {
         const v = j / (ROWS - 1);
         const z = NEAR + v * DEPTH;
@@ -199,25 +201,40 @@ export default function CircuitLattice() {
       project();
       ctx.lineCap = "round";
 
-      // Traces.
-      const traceAlpha = dark ? 0.55 : 0.42;
+      // Traces, far to near. Near traces get a soft wide underlay for glow.
       for (const e of edges) {
         if (!ok[e.a] && !ok[e.b]) continue;
         const f = (fade[e.a] + fade[e.b]) * 0.5;
         if (f < 0.02) continue;
-        ctx.strokeStyle = `rgb(${fg} / ${(f * traceAlpha).toFixed(3)})`;
-        ctx.lineWidth = Math.max(0.5, f * 1.3);
+        if (f > 0.45) {
+          ctx.strokeStyle = `rgba(78, 113, 181, ${(f * 0.18).toFixed(3)})`;
+          ctx.lineWidth = 3 + f * 4;
+          ctx.beginPath();
+          ctx.moveTo(sx[e.a], sy[e.a]);
+          ctx.lineTo(sx[e.b], sy[e.b]);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = traceColour(f);
+        ctx.lineWidth = Math.max(0.6, f * 1.6);
         ctx.beginPath();
         ctx.moveTo(sx[e.a], sy[e.a]);
         ctx.lineTo(sx[e.b], sy[e.b]);
         ctx.stroke();
       }
 
-      // Nodes: junctions (3+ traces) drawn as small square pads, like vias.
+      // Gold nodes at junctions (3+ traces), with a glow on the nearer ones.
       for (let k = 0; k < degree.length; k++) {
         if (!ok[k] || degree[k] < 3) continue;
-        const s = 1 + fade[k] * 2.6;
-        ctx.fillStyle = `rgb(${accent} / ${(fade[k] * 0.75).toFixed(3)})`;
+        const f = fade[k];
+        if (f < 0.05) continue;
+        const s = 1.2 + f * 3;
+        if (f > 0.4) {
+          ctx.fillStyle = `rgba(245, 182, 13, ${(f * 0.16).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx[k], sy[k], s * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = `rgba(245, 182, 13, ${(0.25 + f * 0.7).toFixed(3)})`;
         ctx.fillRect(sx[k] - s / 2, sy[k] - s / 2, s, s);
       }
 
@@ -239,24 +256,46 @@ export default function CircuitLattice() {
         const f = fade[from] + (fade[to] - fade[from]) * tt;
         if (f < 0.04) continue;
 
-        const tail = Math.max(0, tt - 0.35);
+        const tail = Math.max(0, tt - 0.55);
         const tx = sx[from] + (sx[to] - sx[from]) * tail;
         const ty = sy[from] + (sy[to] - sy[from]) * tail;
         const grad = ctx.createLinearGradient(tx, ty, x, y);
         grad.addColorStop(0, "rgba(245, 182, 13, 0)");
         grad.addColorStop(1, `rgba(245, 182, 13, ${(f * 0.95).toFixed(3)})`);
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1 + f * 1.8;
+        ctx.lineWidth = 1.2 + f * 2.2;
         ctx.beginPath();
         ctx.moveTo(tx, ty);
         ctx.lineTo(x, y);
         ctx.stroke();
 
-        ctx.fillStyle = `rgba(255, 201, 74, ${Math.min(1, f * 1.1).toFixed(3)})`;
+        ctx.fillStyle = `rgba(245, 182, 13, ${(f * 0.22).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(x, y, 1.2 + f * 2.2, 0, Math.PI * 2);
+        ctx.arc(x, y, 4 + f * 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(255, 201, 74, ${Math.min(1, 0.4 + f).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 1.4 + f * 2.4, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // Horizon haze and warm key light — the same treatment as the wave lattice.
+      const cyH = H * 0.34;
+      const haze = ctx.createLinearGradient(0, cyH - H * 0.1, 0, cyH + H * 0.06);
+      haze.addColorStop(0, "rgba(6, 13, 31, 1)");
+      haze.addColorStop(0.55, "rgba(6, 13, 31, 0.55)");
+      haze.addColorStop(1, "rgba(6, 13, 31, 0)");
+      ctx.fillStyle = haze;
+      ctx.fillRect(0, 0, W, cyH + H * 0.06);
+
+      const gx = W * (W < 768 ? 0.5 : 0.74) + ptr.u * W * 0.25;
+      const gy = cyH - H * 0.06 - ptr.v * H * 0.1;
+      const bloom = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * 0.38);
+      bloom.addColorStop(0, "rgba(245, 182, 13, 0.10)");
+      bloom.addColorStop(0.4, "rgba(80, 120, 215, 0.05)");
+      bloom.addColorStop(1, "rgba(6, 13, 31, 0)");
+      ctx.fillStyle = bloom;
+      ctx.fillRect(0, 0, W, H);
 
       if (!reduced) raf = requestAnimationFrame(frame);
     }
@@ -283,13 +322,6 @@ export default function CircuitLattice() {
     });
     const onVisibility = () => (document.hidden ? stop() : start());
 
-    // Theme toggle: re-read the tokens (and redraw the still frame if reduced).
-    const mo = new MutationObserver(() => {
-      readTheme();
-      if (reduced) frame();
-    });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-
     setup();
     io.observe(canvas);
     document.addEventListener("visibilitychange", onVisibility);
@@ -312,7 +344,6 @@ export default function CircuitLattice() {
     return () => {
       stop();
       io.disconnect();
-      mo.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("resize", onResize);

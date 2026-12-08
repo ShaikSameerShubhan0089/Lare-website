@@ -273,6 +273,14 @@
     @apply bg-gold-500 text-navy-950 shadow-glow hover:bg-gold-400;
   }
 
+  /* Gold primary button on any band — identical to the dark-band treatment of
+     .btn-primary above (the original hero's button). Used by the header CTA so
+     it stays gold after scrolling onto a light band, and by .theme-gold. */
+  .btn-gold,
+  .theme-gold .btn-primary {
+    @apply bg-gold-500 text-navy-950 shadow-glow hover:bg-gold-400;
+  }
+
   /* Sheen sweep on hover — one pass, not a loop */
   .btn-primary::after {
     content: "";
@@ -427,4 +435,16 @@
     transform: none !important;
     filter: none !important;
   }
+}
+
+/* Group homepage: gold is the accent for labels, links and highlights, using the
+   existing gold scale only. On light bands that is gold-800 (#7A5600, 6.3:1 on
+   pearl — raw gold-500 is ~1.9:1 and fails AA for small text); on navy bands
+   and in dark mode it is gold-400 (#FFC94A), the same as .surface-dark. */
+.theme-gold .surface-light {
+  --accent: 122 86 0; /* gold-800 */
+}
+.dark .theme-gold .surface-light,
+.theme-gold .surface-dark {
+  --accent: 255 201 74; /* gold-400 */
 }

@@ -86,9 +86,10 @@ export function Navbar() {
    * whole header, so the nav, search and toggle flip to their light-on-dark
    * treatment without a single hardcoded colour.
    */
-  // Only Cloud Solutions opens on the full-bleed dark hero; the group homepage
-  // hero is a light band, so the header keeps its normal treatment there.
-  const overDarkHero = pathname === "/cloud-solutions" && !scrolled && !openMenu;
+  // Both the group homepage and Cloud Solutions open on a full-bleed dark navy
+  // hero: transparent header, white text, logo on its light plate.
+  const overDarkHero =
+    (pathname === "/" || pathname === "/cloud-solutions") && !scrolled && !openMenu;
 
   /** Primary call to action follows the section: software by default, training on Cloud Solutions pages. */
   const cta = isCloudSolutionsPath(pathname)
@@ -196,7 +197,7 @@ export function Navbar() {
               intent={cta.intent}
               label={cta.label}
               enquiry={cta.enquiry}
-              className="btn-primary hidden shrink-0 whitespace-nowrap !py-2 text-sm md:inline-flex"
+              className="btn-primary btn-gold hidden shrink-0 whitespace-nowrap !py-2 text-sm md:inline-flex"
             />
 
             <button
@@ -392,7 +393,7 @@ export function Navbar() {
                   intent={cta.intent}
                   label={cta.label}
                   enquiry={cta.enquiry}
-                  className="btn-primary w-full"
+                  className="btn-primary btn-gold w-full"
                 />
                 <Link href="/portals" className="btn-secondary w-full">
                   Portals

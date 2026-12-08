@@ -48,8 +48,8 @@ function deviceCanRender(): boolean {
 
 /**
  * `variant="lattice"` — the original Cloud Solutions visual, unchanged.
- * `variant="circuit"` — the parent homepage visual: transparent, theme-aware,
- *  with a static perspective-grid poster as its still image.
+ * `variant="circuit"` — the parent homepage visual: same navy poster, a
+ *  transparent circuit canvas, and a static perspective grid as its still image.
  */
 export function HeroVisual({
   className,
@@ -89,7 +89,16 @@ export function HeroVisual({
 
   return (
     <div className={cn("absolute inset-0 overflow-hidden", className)} aria-hidden>
-      {variant === "lattice" ? <Poster dimmed={ready} /> : <CircuitPoster dimmed={ready} />}
+      {variant === "lattice" ? (
+        <Poster dimmed={ready} />
+      ) : (
+        <>
+          {/* The circuit canvas is transparent: the original navy poster stays
+              beneath it, and the still grid fades out once the canvas is up. */}
+          <Poster dimmed={false} />
+          <CircuitPoster dimmed={ready} />
+        </>
+      )}
       {enabled && (
         <div
           className={cn(
@@ -159,7 +168,7 @@ function CircuitPoster({ dimmed }: { dimmed: boolean }) {
         className="absolute inset-x-[-40%] bottom-[-10%] top-0 origin-top [transform:rotateX(62deg)]"
         style={{
           backgroundImage:
-            "linear-gradient(rgb(var(--fg) / 0.16) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--fg) / 0.16) 1px, transparent 1px)",
+            "linear-gradient(rgba(126,154,208,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(126,154,208,0.22) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           maskImage: "linear-gradient(to bottom, transparent, #000 35%)",
           WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 35%)",
