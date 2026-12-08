@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd, serviceData } from "@/components/seo/JsonLd";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import type { SeoPath } from "@/content/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const o = getTechOffering(slug);
   if (!o) return {};
-  return pageMeta({ title: o.name, description: `${o.summary} ${o.detail}`, path: o.href });
+  return metaFor(o.href as SeoPath);
 }
 
 export default async function TechServicePage({ params }: Props) {

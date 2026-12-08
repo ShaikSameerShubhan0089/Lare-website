@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { parent, site } from "@/content/site";
@@ -13,12 +15,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = pageMeta({
-  title: "Careers",
-  description:
-    "Careers in the LARE group. Students looking for internships can start with LARE Cloud Solutions.",
-  path: "/careers",
-});
+export const metadata: Metadata = metaFor("/careers");
 
 export default function CareersPage() {
   const groups = [
@@ -168,6 +165,8 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+
+      <RelatedLinks links={related["/careers"]} />
 
       {jobsLive ? (
         <CTABand

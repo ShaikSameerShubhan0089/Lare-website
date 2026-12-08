@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cloudMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { visiblePrograms } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -10,12 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = cloudMeta({
-  title: "Government & Institutional Programmes",
-  description:
-    "LARE Cloud Solutions delivers training for colleges and public bodies under government and institutional programmes.",
-  path: "/cloud-solutions/programs",
-});
+export const metadata: Metadata = metaFor("/cloud-solutions/programs");
 
 /**
  * Programmes hub. Supported facts only, and no wording that implies government
@@ -97,6 +94,7 @@ export default function ProgramsPage() {
         </div>
       </Section>
 
+      <RelatedLinks links={related["/cloud-solutions/programs"]} />
       <CTABand
         title="Have a programme to place?"
         intro="Send us the programme details or tender document, and we will tell you whether we can deliver it."

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { technologies, techOfferings } from "@/content/technologies";
@@ -13,12 +15,7 @@ import { FaqAccordion } from "@/components/ui/Accordion";
 import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = pageMeta({
-  title: "Software & Engineering Services",
-  description:
-    technologies.intro,
-  path: "/technologies",
-});
+export const metadata: Metadata = metaFor("/technologies");
 
 /**
  * Hub for the parent's software and engineering services. Replaces the former
@@ -156,6 +153,7 @@ export default function TechnologiesPage() {
         </div>
       </Section>
 
+      <RelatedLinks links={related["/technologies"]} />
       <CTABand
         title="Have something to build?"
         intro="Tell us the outcome you need and the constraints you're under. The first call is diagnostic, not a pitch."

@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: {
     template: "%s | LARE Cloud Solutions",
-    default: "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
+    default: "LARE Cloud Solutions",
   },
 };
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { real } from "@/lib/placeholder";
 import { partnerCategories } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
@@ -7,12 +9,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = pageMeta({
-  title: "Partners",
-  description:
-    "Institutions, government bodies, industry associations and technology partners we work with — and how to become one.",
-  path: "/partners",
-});
+export const metadata: Metadata = metaFor("/partners");
 
 const partnerTypes = [
   {
@@ -159,6 +156,7 @@ export default function PartnersPage() {
           </div>
         </div>
       </section>
+      <RelatedLinks links={related["/partners"]} />
     </>
   );
 }

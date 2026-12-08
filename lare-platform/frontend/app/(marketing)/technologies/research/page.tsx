@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { researchAreas, type ResearchArea } from "@/content/company";
@@ -10,12 +12,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = pageMeta({
-  title: "Research & Innovation",
-  description:
-    "Applied work on assessment integrity, grounded educational AI, readiness modelling, low-bandwidth delivery and skills-demand signalling.",
-  path: "/technologies/research",
-});
+export const metadata: Metadata = metaFor("/technologies/research");
 
 export default function ResearchPage() {
   const done = researchAreas.filter((a) => a.status === "done");
@@ -116,6 +113,7 @@ export default function ResearchPage() {
         </div>
       </section>
 
+      <RelatedLinks links={related["/technologies/research"]} />
       <CTABand
         title="Working on the same problems?"
         intro="If you are researching assessment integrity, readiness prediction or educational AI, we have data and delivery access, and we are interested in collaborating."

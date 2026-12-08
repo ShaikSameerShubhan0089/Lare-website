@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { cloudMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/content/services";
@@ -8,12 +10,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = cloudMeta({
-  title: "Services",
-  description:
-    "Industry training, workshops, internships and recruitment from LARE Cloud Solutions — four services that stand alone and reinforce one another.",
-  path: "/cloud-solutions/services",
-});
+export const metadata: Metadata = metaFor("/cloud-solutions/services");
 
 const audienceRoutes = [
   { audience: "You run a college or university", need: "Placement readiness across a batch", href: "/cloud-solutions/services/training", label: "Industry Training" },
@@ -136,6 +133,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <RelatedLinks links={related["/cloud-solutions/services"]} />
       <CTABand
         title="Not sure which one fits?"
         intro="Describe the outcome you need in a sentence or two. We'll tell you which engagement maps to it — and if none does, we'll say that too."

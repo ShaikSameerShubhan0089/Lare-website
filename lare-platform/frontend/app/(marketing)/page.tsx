@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Fragment, type ReactNode } from "react";
-import { parent } from "@/content/site";
+import { pageMeta } from "@/lib/metadata";
 import { GROUP_TITLE, GROUP_DESCRIPTION } from "@/lib/schema";
 import { GroupHero } from "@/components/group/GroupHero";
 import { EngagementSection } from "@/components/group/EngagementSection";
@@ -15,28 +15,12 @@ import { postsLive } from "@/content/availability";
 import { TwoPathCTA } from "@/components/group/TwoPathCTA";
 import type { HomeSectionProps } from "@/components/group/types";
 
-const TITLE = GROUP_TITLE;
-const DESCRIPTION = GROUP_DESCRIPTION;
-
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: parent.name,
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [{ url: "/og-image-group.png", width: 1200, height: 630, alt: parent.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: ["/og-image-group.png"],
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: GROUP_TITLE,
+  absolute: true,
+  description: GROUP_DESCRIPTION,
+  path: "/",
+});
 
 type Entry = { key: string; render: (p: HomeSectionProps) => ReactNode };
 

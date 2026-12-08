@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { downloadAvailable } from "@/content/availability";
 import { real } from "@/lib/placeholder";
 import { shown } from "@/lib/verified";
@@ -400,6 +402,10 @@ export function ProductPageTemplate({ product }: { product: Product }) {
             </Link>
           </Reveal>
         </Section>
+      )}
+
+      {product.href in related && (
+        <RelatedLinks links={related[product.href as keyof typeof related]} />
       )}
 
       <CTABand

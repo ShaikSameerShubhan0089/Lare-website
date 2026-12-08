@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { real } from "@/lib/placeholder";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -9,12 +11,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = pageMeta({
-  title: "Product roadmap",
-  description:
-    "What LARE is building next — matching, credentialing, workforce analytics and remote lab infrastructure.",
-  path: "/products/roadmap",
-});
+export const metadata: Metadata = metaFor("/products/roadmap");
 
 export default function RoadmapPage() {
   return (
@@ -116,6 +113,7 @@ export default function RoadmapPage() {
         </div>
       </section>
 
+      <RelatedLinks links={related["/products/roadmap"]} />
       <CTABand
         title="Want to shape what we build?"
         intro="If one of these solves a problem you actually have, we want to hear about it in detail. Early conversations change what ships."

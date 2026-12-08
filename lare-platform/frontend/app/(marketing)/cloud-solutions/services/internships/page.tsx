@@ -1,7 +1,9 @@
 import { JsonLd, serviceData } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import { ArrowDown, Check } from "lucide-react";
-import { cloudMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { internships, courses, courseAreas } from "@/content/cloud-solutions";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -10,11 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { FaqAccordion } from "@/components/ui/Accordion";
 import { RequestForm } from "@/components/forms/RequestForm";
 
-export const metadata: Metadata = cloudMeta({
-  title: "Internships",
-  description: `${internships.tagline} ${internships.intro}`,
-  path: "/cloud-solutions/services/internships",
-});
+export const metadata: Metadata = metaFor("/cloud-solutions/services/internships");
 
 /**
  * Internships. No promise of jobs, placement or stipends anywhere on this page.
@@ -176,6 +174,7 @@ export default function InternshipsPage() {
           </div>
         </div>
       </Section>
+      <RelatedLinks links={related["/cloud-solutions/services/internships"]} />
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cloudMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
 import { Hero } from "@/components/home/Hero";
 import { AudienceMarquee } from "@/components/home/AudienceMarquee";
 import { TheChain } from "@/components/home/TheChain";
@@ -21,20 +21,7 @@ import { CTABand } from "@/components/ui/CTABand";
  * LARE Cloud Solutions — the subsidiary's home. Moved here verbatim from `/`
  * in the group-website restructure; the parent's homepage now owns `/`.
  */
-export const metadata: Metadata = {
-  // Absolute: the section page carries the full brand line, not "%s | …".
-  ...cloudMeta({
-    description:
-      "We prepare students, empower institutions and enable employers. Training, workshops, internships, recruitment and government programmes.",
-    path: "/cloud-solutions",
-    socialTitle:
-      "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
-  }),
-  title: {
-    absolute:
-      "LARE Cloud Solutions — Industry × Academia | A Lare Consulting and Technologies Company",
-  },
-};
+export const metadata: Metadata = metaFor("/cloud-solutions");
 
 type Entry = { key: string; render: (p: HomeSectionProps) => ReactNode };
 

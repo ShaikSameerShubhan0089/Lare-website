@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { real } from "@/lib/placeholder";
 import { shown } from "@/lib/verified";
 import Link from "next/link";
@@ -12,12 +14,7 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = pageMeta({
-  title: "Products",
-  description:
-    "LARE LMS and LARE Drive — learning infrastructure and hiring infrastructure, both in production.",
-  path: "/products",
-});
+export const metadata: Metadata = metaFor("/products");
 
 /** Comparison matrix. `true` = included, `false` = not applicable to that platform. */
 const comparison: { capability: string; lms: boolean; drive: boolean }[] = [
@@ -109,7 +106,7 @@ export default function ProductsPage() {
 
                       <div className="mt-8 flex flex-wrap gap-3">
                         <Link href={product.href} className="btn-primary">
-                          Explore
+                          Explore {product.name}
                           <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                         </Link>
                         <LeadDialogTrigger
@@ -324,6 +321,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      <RelatedLinks links={related["/products"]} />
       <CTABand />
     </>
   );

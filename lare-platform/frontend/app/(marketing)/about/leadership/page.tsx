@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { advisoryCommittee, foundingCommittee } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -7,17 +9,33 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { PersonCard } from "@/components/shared/PersonCard";
+import { JsonLd, personData } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = pageMeta({
-  title: "Leadership",
-  description:
-    "The founding committee and advisory committee of the LARE group.",
-  path: "/about/leadership",
-});
+/**
+ * Person structured data only for people whose company is confirmed (the
+ * `company` field in content/company.ts), using exactly the name and title
+ * shown on their card.
+ */
+const people = [...foundingCommittee, ...advisoryCommittee]
+  .filter((p) => p.company)
+  .map((p) =>
+    personData({
+      id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      name: p.name,
+      jobTitle: p.role,
+      company: p.company!,
+      image: p.photo,
+    }),
+  );
+
+export const metadata: Metadata = metaFor("/about/leadership");
 
 export default function LeadershipPage() {
   return (
     <>
+      {people.map((data) => (
+        <JsonLd key={data["@id"]} data={data} />
+      ))}
       <PageHero
         eyebrow="About — Leadership"
         title="The people behind LARE."
@@ -65,6 +83,7 @@ export default function LeadershipPage() {
         </div>
       </Section>
 
+      <RelatedLinks links={related["/about/leadership"]} />
       <CTABand
         title="Want to talk to one of them?"
         intro="Say which part of the company your question touches and we'll route it to the person accountable for it."

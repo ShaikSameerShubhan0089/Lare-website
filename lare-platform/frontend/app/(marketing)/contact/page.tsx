@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { real } from "@/lib/placeholder";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
@@ -9,12 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = pageMeta({
-  title: "Contact",
-  description:
-    "Contact the LARE group: software projects with Lare Consulting and Technologies, or training, workshops and internships with LARE Cloud Solutions.",
-  path: "/contact",
-});
+export const metadata: Metadata = metaFor("/contact");
 
 const departments = [
   {
@@ -210,6 +207,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+      <RelatedLinks links={related["/contact"]} />
     </>
   );
 }

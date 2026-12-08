@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { downloadAvailable } from "@/content/availability";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
@@ -9,12 +11,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = pageMeta({
-  title: "Media & Press",
-  description:
-    "Press enquiries, approved boilerplate, brand assets and the LARE media kit.",
-  path: "/about/media",
-});
+export const metadata: Metadata = metaFor("/about/media");
 
 /**
  * Boilerplate. Ownership of the products is unconfirmed, the location is the
@@ -145,6 +142,7 @@ export default function MediaPage() {
           </Reveal>
         </div>
       </section>
+      <RelatedLinks links={related["/about/media"]} />
     </>
   );
 }

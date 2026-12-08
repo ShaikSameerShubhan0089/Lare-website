@@ -2,7 +2,9 @@ import { JsonLd, serviceData } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import { cloudMeta } from "@/lib/metadata";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import { workshops, courseFormatLabel } from "@/content/cloud-solutions";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -11,11 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { FaqAccordion } from "@/components/ui/Accordion";
 import { RequestForm } from "@/components/forms/RequestForm";
 
-export const metadata: Metadata = cloudMeta({
-  title: "Workshops",
-  description: `${workshops.tagline} ${workshops.intro}`,
-  path: "/cloud-solutions/services/workshops",
-});
+export const metadata: Metadata = metaFor("/cloud-solutions/services/workshops");
 
 /**
  * Bands: hero (light) → who (dark) → topics (light) → how to request (dark)
@@ -157,6 +155,7 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </Section>
+      <RelatedLinks links={related["/cloud-solutions/services/workshops"]} />
     </>
   );
 }
