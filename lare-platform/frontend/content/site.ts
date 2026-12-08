@@ -252,7 +252,7 @@ export const portals = [
     label: "Student Portal",
     href: "https://lms.lareitcloudsolutions.com", // @placeholder
     product: "LARE LMS",
-    desc: "Learning tracks, live projects, certificates and your AI mentor.",
+    desc: "Learning tracks, live projects and your AI mentor.", // "certificates" hidden until confirmed
     audience: "Students & interns",
   },
   {

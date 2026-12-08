@@ -26,7 +26,7 @@ export const vision = {
 export const values = [
   {
     name: "Evidence over assertion",
-    body: "A claim about a student, a programme or a product should be backed by something inspectable. This is why our certificates link to artefacts and our proctoring flags are reviewed by people.",
+    body: "A claim about a student, a programme or a product should be backed by something inspectable.", // HIDDEN until confirmed: "This is why our certificates link to artefacts and our proctoring flags are reviewed by people."
   },
   {
     name: "Say what we won't do",

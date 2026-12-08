@@ -95,7 +95,8 @@ export const products: Product[] = [
       { name: "AI mentor", icon: "MessageSquare", body: "A grounded assistant that answers from the student's own track content and submission history. It explains and points to the material — it does not write the submission." },
       { name: "Continuous assessment", icon: "ClipboardCheck", body: "Quizzes, coding tasks, vivas and project reviews rolled into one moving score, visible to student, faculty and department." },
       { name: "Placement readiness scoring", icon: "Gauge", body: "A per-student composite across technical work, assessment history, communication and consistency — the number the placement cell actually needs." },
-      { name: "Verifiable certificates", icon: "Award", body: "Credentials tied to demonstrated work, with a public verification page listing the artefacts behind them. Not a PDF anyone can forge." },
+      // HIDDEN until confirmed (certificate claim)
+      { hold: true, name: "Verifiable certificates", icon: "Award", body: "Credentials tied to demonstrated work, with a public verification page listing the artefacts behind them. Not a PDF anyone can forge." },
       { name: "Gamification that isn't noise", icon: "Trophy", body: "Streaks, cohort leaderboards and milestone badges, scoped so they encourage consistency rather than grinding." },
       { name: "Analytics & reporting", icon: "BarChart3", body: "Department, batch and student-level reporting, exportable for NAAC, NBA and internal academic audit." },
       { name: "Integrations", icon: "Plug", body: "SSO via Google Workspace and Microsoft Entra, ERP sync for student records, and a REST API with webhooks." },
@@ -163,7 +164,7 @@ export const products: Product[] = [
         price: "₹—", // @placeholder
         unit: "per student / year",
         summary: "A single department or branch running one or two tracks.",
-        includes: [/* HIDDEN — no source: "Up to 300 students", */ "Student, faculty & HoD dashboards", "Project-based tracks", "Continuous assessment", "Verifiable certificates", "Email support"],
+        includes: [/* HIDDEN — no source: "Up to 300 students", */ "Student, faculty & HoD dashboards", "Project-based tracks", "Continuous assessment", /* HIDDEN until confirmed: "Verifiable certificates", */ "Email support"],
         cta: "Request pricing",
       },
       {
@@ -188,7 +189,7 @@ export const products: Product[] = [
     faqs: [
       { q: "Can we migrate content from our existing LMS?", a: "Yes. We import SCORM packages, Moodle course exports and plain file structures. Content usually transfers in a week; the longer part is restructuring linear courses into project-based tracks, which we do with your faculty during onboarding." },
       { q: "Does the AI mentor let students cheat?", a: "It is deliberately constrained not to. It answers from the student's own track material, explains concepts and points at the relevant module, and refuses to produce submittable code or prose. Every mentor interaction is logged and visible to faculty. A mentor that completes assignments would destroy the readiness signal the platform exists to produce." },
-      { q: "What happens to student data if we leave?", a: "You export everything — student records, submissions, artefacts, scores and certificates — in open formats, and we delete our copy on written confirmation. This is in the contract, not just the sales conversation." },
+      { q: "What happens to student data if we leave?", a: "You export everything — student records, submissions, artefacts and scores — in open formats, and we delete our copy on written confirmation. This is in the contract, not just the sales conversation." },
       { q: "Do students need reliable internet?", a: "No. Track content caches on the device and submissions queue until the connection returns. We built it this way because we deliver on campuses where the network drops several times a day." },
       { q: "How long does deployment take?", a: "Two to four weeks for a department, four to eight for a campus-wide rollout including SSO, ERP sync and faculty training. The constraint is almost always your IT team's availability for the integration work, so we plan around it up front." },
       { q: "Is it accessible?", a: "The student and faculty interfaces target WCAG 2.1 AA — keyboard operable throughout, screen-reader labelled, and tested at 200% zoom. We will share the current conformance report on request, including the gaps we are still working on.", hold: true },
@@ -361,7 +362,7 @@ products.push(
     category: "Virtual practical labs",
     tagline: "The experiment, when there is no laboratory.",
     intro:
-      "A virtual environment where school students actually perform practical experiments — set up apparatus, take readings, make mistakes and repeat — rather than reading about them. Recognised as a Future Start-up at the RTIH Leaders Lens programme, and in pilot exploration with Andhra Pradesh government schools.",
+      "A virtual environment where school students actually perform practical experiments — set up apparatus, take readings, make mistakes and repeat — rather than reading about them.", // HIDDEN until proof / confirmation: "Recognised as a Future Start-up at the RTIH Leaders Lens programme, and in pilot exploration with Andhra Pradesh government schools."
 
     problem: {
       title: "Practicals are the first thing a school drops",
@@ -399,18 +400,19 @@ products.push(
     callout: {
       label: "Status",
       title: "In pilot",
-      body: "Vidya Verse is in pilot exploration with Andhra Pradesh government schools and was recognised as a Future Start-up at the RTIH Leaders Lens programme. If you run a school or a district and want to be part of the next cohort, tell us the syllabus you follow and the hardware in your lab.",
+      // HIDDEN until proof / confirmation: "…in pilot exploration with Andhra Pradesh government schools and was recognised as a Future Start-up at the RTIH Leaders Lens programme."
+      body: "Vidya Verse is in pilot. If you run a school or a district and want to be part of the next cohort, tell us the syllabus you follow and the hardware in your lab.",
     },
 
     faqs: [
       { q: "Does this replace a physical laboratory?", a: "No, and we would not claim it does. Handling real apparatus matters. It replaces the far more common situation of no practical at all, and it lets students arrive at the real bench having already made their mistakes." },
       { q: "Which syllabus do the experiments follow?", a: "State board and NCERT practical syllabi. Tell us which board you follow and we will confirm coverage before you commit to anything." },
       { q: "What hardware does a school need?", a: "It is built for low-end lab desktops and shared tablets. If your lab machines run a current browser, they will run this. Sessions tolerate the connection dropping." },
-      { q: "Can we join the pilot?", a: "The pilot is currently focused on Andhra Pradesh government schools. Get in touch with your board, student numbers and lab setup and we will tell you honestly whether the next cohort fits." },
+      { q: "Can we join the pilot?", a: "The pilot is currently focused on Andhra Pradesh government schools. Get in touch with your board, student numbers and lab setup and we will tell you honestly whether the next cohort fits.", hold: true }, // HIDDEN — names a government body (unconfirmed)
     ],
 
     stats: [
-      { value: 1, label: "Pilot region", note: "Andhra Pradesh government schools" },
+      { value: 1, label: "Pilot region", note: "Andhra Pradesh government schools", hold: true }, // HIDDEN — names a government body (unconfirmed)
       { value: 1, label: "Recognition", note: "Future Start-up, RTIH Leaders Lens" },
     ],
   },
@@ -495,7 +497,7 @@ export const roadmap = [
     status: "Pilot",
     eta: "In pilot",
     category: "Virtual practical labs",
-    body: "Virtual hands-on experiments for school students. In pilot exploration with Andhra Pradesh government schools, and recognised as a Future Start-up at the RTIH Leaders Lens programme.",
+    body: "Virtual hands-on experiments for school students.", // HIDDEN until proof / confirmation: AP government schools pilot; RTIH Future Start-up
   },
   {
     name: "Sarkari Quest",

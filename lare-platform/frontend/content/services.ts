@@ -45,7 +45,7 @@ const allServices: Service[] = [
     approach: [
       "Start from live job descriptions in the target sector, not from a textbook index.",
       "Every module ends in an artefact — a repository, a deployment, a report — that a hiring manager can inspect.",
-      "Trainers are practitioners with delivery experience, not career instructors.",
+      // HIDDEN until confirmed: "Trainers are practitioners with delivery experience, not career instructors.",
       "Assessment is continuous and visible to the institution through LARE LMS.",
       "Each cohort's outcome data feeds back into the next cohort's curriculum.",
     ],
@@ -62,7 +62,8 @@ const allServices: Service[] = [
         name: "Campus Training",
         summary: "Placement-readiness programmes embedded into the academic calendar.",
         detail:
-          "Multi-semester tracks covering fundamentals, applied projects, aptitude and interview practice, with per-student readiness scoring visible to the placement cell.",
+          // Replaced (stage 5): "Multi-semester tracks covering … with per-student readiness scoring visible to the placement cell."
+          "Placement-readiness courses in the standard format — 20 days, 2 hours a day — covering fundamentals, applied projects, aptitude and interview practice.",
         // HIDDEN — no source: duration: "1–4 semesters",
         format: "On campus + LMS",
       },
