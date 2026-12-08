@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, Fragment } from "react";
 import {
   m,
   useReducedMotion,
@@ -122,26 +122,26 @@ export function RevealWords({
   delay?: number;
   wordClassName?: string;
 }) {
-  const reduced = useReducedMotion();
+  // CSS-driven (see .word-in in globals.css): the words paint with the first
+  // frame instead of after hydration. Same markup on server and client, and
+  // reduced motion simply disables the animation.
+  // The space sits between the word boxes, not inside them: a trailing space
+  // inside an inline-block is trimmed, which ran the words together.
   const words = text.split(" ");
-  // No early return for `reduced` (it caused React hydration error #418);
-  // see Reveal above and [data-reveal] in globals.css.
-
   return (
     <span className={className}>
       {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
-          <m.span
-            data-reveal=""
-            className={`inline-block ${wordClassName ?? ""}`}
-            initial={{ y: "112%" }}
-            animate={{ y: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.9, delay: delay + i * 0.05, ease: EASE }}
-          >
-            {word}
-            {i < words.length - 1 ? " " : ""}
-          </m.span>
-        </span>
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden align-bottom">
+            <span
+              className={`word-in ${wordClassName ?? ""}`}
+              style={{ animationDelay: `${delay + i * 0.05}s` }}
+            >
+              {word}
+            </span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </span>
   );

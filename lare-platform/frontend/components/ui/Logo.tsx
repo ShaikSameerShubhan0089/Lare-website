@@ -74,6 +74,7 @@ export function Logo({
             width={352}
             height={522}
             priority={priority}
+            sizes="28px"
             className="h-9 w-auto object-contain"
           />
         </span>
@@ -95,6 +96,7 @@ export function Logo({
           width={352}
           height={522}
           priority={priority}
+          sizes="28px"
           className="h-9 w-auto object-contain"
         />
       </span>

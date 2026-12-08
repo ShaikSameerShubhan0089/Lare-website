@@ -72,13 +72,24 @@ export function HeroVisual({
         }
     ).requestIdleCallback;
 
-    let handle: number;
-    if (ric) {
-      handle = ric(() => setEnabled(true), { timeout: 1800 });
-      return () => window.cancelIdleCallback?.(handle);
-    }
-    handle = window.setTimeout(() => setEnabled(true), 700);
-    return () => window.clearTimeout(handle);
+    // Start only after the page has finished loading and the main thread is
+    // idle, so the WebGL chunk never competes with the text's first paint or
+    // with hydration. The still poster covers the gap.
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const start = () => {
+      timer = window.setTimeout(() => {
+        if (ric) idle = ric(() => setEnabled(true), { timeout: 2500 });
+        else setEnabled(true);
+      }, 600);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (timer !== undefined) window.clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
+    };
   }, []);
 
   useEffect(() => {

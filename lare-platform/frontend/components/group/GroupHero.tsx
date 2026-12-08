@@ -1,14 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Code2, GraduationCap } from "lucide-react";
 import { parent } from "@/content/site";
 import { RevealWords } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { HeroVisual } from "@/components/visual/HeroVisual";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Parent homepage hero — built on the original "We prepare students" hero
@@ -23,16 +19,6 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * (EngagementSection) so nothing covers the animation.
  */
 export function GroupHero() {
-  const reduced = useReducedMotion();
-
-  const fade = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.9, delay, ease: EASE },
-        };
 
   return (
     // -mt-[72px] pulls the hero under the sticky header (as on the original).
@@ -51,26 +37,26 @@ export function GroupHero() {
 
       <div className="container-grid relative flex min-h-[92vh] flex-col justify-center pb-20 pt-28 md:pb-28">
         <div className="max-w-3xl">
-          <m.div {...fade(0)}>
+          <div className="hero-in" style={{ animationDelay: "0s" }}>
             <span className="badge-accent">
               <Code2 className="h-3 w-3" strokeWidth={2} aria-hidden />
               {parent.name}
             </span>
-          </m.div>
+          </div>
 
           <h1 className="mt-8 text-display-1">
             <RevealWords text="Software," delay={0.1} className="block text-white/60" />
             <RevealWords text="engineered to be" delay={0.25} className="block text-balance text-white/80" />
-            <RevealWords text="run by your team." delay={0.4} className="block text-gradient-gold" />
+            <RevealWords text="run by your team." delay={0.4} className="block" wordClassName="text-gradient-gold" />
           </h1>
 
-          <m.p {...fade(0.75)} className="mt-8 max-w-xl text-lead text-pretty text-white/75">
+          <p className="hero-in mt-8 max-w-xl text-lead text-pretty text-white/75" style={{ animationDelay: "0.75s" }}>
             Software development, applied AI, cloud, automation and data work for MSMEs,
             enterprises and public-sector programmes — scoped honestly and delivered by the
             team that scoped it.
-          </m.p>
+          </p>
 
-          <m.div {...fade(0.88)} className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="hero-in mt-10 flex flex-wrap items-center gap-4" style={{ animationDelay: "0.88s" }}>
             <LeadDialogTrigger
               intent="proposal"
               enquiry={{ company: "parent" }}
@@ -86,7 +72,7 @@ export function GroupHero() {
               <GraduationCap className="h-4 w-4" strokeWidth={1.5} aria-hidden />
               Explore training &amp; internships
             </Link>
-          </m.div>
+          </div>
         </div>
       </div>
     </section>
