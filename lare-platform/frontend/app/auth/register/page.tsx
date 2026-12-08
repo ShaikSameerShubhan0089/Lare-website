@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Suspense } from "react";
 import { AuthShell } from "@/components/forms/AuthShell";
 import { RegisterForm } from "@/components/forms/RegisterForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Create an account",
   description: "Create a LARE careers account to apply for roles and track applications.",
-  robots: { index: false, follow: false },
-};
+  path: "/auth/register",
+  noindex: true,
+});
 
 export default function RegisterPage() {
   return (

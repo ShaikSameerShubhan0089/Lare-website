@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -11,12 +12,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Knowledge Center",
   description:
     "Blog, case studies, downloads, events and research — everything LARE has written down.",
-  alternates: { canonical: "/knowledge" },
-};
+  path: "/knowledge",
+});
 
 export default function KnowledgePage() {
   if (!knowledgeLive) notFound();

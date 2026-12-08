@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -11,12 +12,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Success stories",
   description:
     "What the work produced — for students, institutions, employers and government programmes.",
-  alternates: { canonical: "/success-stories" },
-};
+  path: "/success-stories",
+});
 
 /**
  * Shared page: stories from both companies, each labelled. Only stories that pass

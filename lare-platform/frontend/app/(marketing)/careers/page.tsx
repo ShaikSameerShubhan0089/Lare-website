@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { parent, site } from "@/content/site";
@@ -12,12 +13,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Careers",
   description:
     "Careers in the LARE group. Students looking for internships can start with LARE Cloud Solutions.",
-  alternates: { canonical: "/careers" },
-};
+  path: "/careers",
+});
 
 export default function CareersPage() {
   const groups = [

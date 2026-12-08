@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { visiblePrograms } from "@/content/availability";
 import { cloudMeta } from "@/lib/metadata";
 import { notFound } from "next/navigation";

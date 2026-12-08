@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd, courseListData } from "@/components/seo/JsonLd";
 import { notFound } from "next/navigation";
 import { cloudMeta } from "@/lib/metadata";
 import { getService } from "@/content/services";
@@ -17,6 +18,8 @@ export const metadata: Metadata = cloudMeta({
 export default function Page() {
   if (!service) notFound();
   return (
+    <>
+    <JsonLd data={courseListData(courses, courseFormatLabel, "/cloud-solutions/services/training")} />
     <ServicePageTemplate
       service={service}
       lead={{
@@ -27,5 +30,6 @@ export default function Page() {
         content: <CourseCatalogue />,
       }}
     />
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { downloadAvailable } from "@/content/availability";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
@@ -8,12 +9,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Media & Press",
   description:
     "Press enquiries, approved boilerplate, brand assets and the LARE media kit.",
-  alternates: { canonical: "/about/media" },
-};
+  path: "/about/media",
+});
 
 /**
  * Boilerplate. Ownership of the products is unconfirmed, the location is the

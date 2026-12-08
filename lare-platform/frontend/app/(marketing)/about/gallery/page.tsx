@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { galleryLive } from "@/content/availability";
 import { Camera } from "lucide-react";
@@ -7,11 +8,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Gallery",
-  description: "Programmes, campuses and delivery in progress.",
-  alternates: { canonical: "/about/gallery" },
-};
+  description:
+    "Programmes, campuses and delivery in progress.",
+  path: "/about/gallery",
+});
 
 /**
  * TODO-CONTENT: this page needs real photographs. Rather than ship grey boxes

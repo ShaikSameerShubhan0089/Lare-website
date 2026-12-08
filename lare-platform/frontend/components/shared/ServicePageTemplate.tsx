@@ -1,3 +1,4 @@
+import { JsonLd, serviceData } from "@/components/seo/JsonLd";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { shown } from "@/lib/verified";
@@ -33,6 +34,9 @@ export function ServicePageTemplate({
 
   return (
     <>
+      <JsonLd
+        data={serviceData({ name: service.name, description: service.intro, path: service.href, provider: "cloud-solutions" })}
+      />
       <PageHero
         eyebrow={`Services · LARE Cloud Solutions`}
         title={service.tagline}

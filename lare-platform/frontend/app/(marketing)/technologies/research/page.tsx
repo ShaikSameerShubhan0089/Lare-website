@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { researchAreas, type ResearchArea } from "@/content/company";
@@ -9,12 +10,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Research & Innovation",
   description:
     "Applied work on assessment integrity, grounded educational AI, readiness modelling, low-bandwidth delivery and skills-demand signalling.",
-  alternates: { canonical: "/technologies/research" },
-};
+  path: "/technologies/research",
+});
 
 export default function ResearchPage() {
   const done = researchAreas.filter((a) => a.status === "done");

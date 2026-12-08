@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { cloudMeta } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { getService } from "@/content/services";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { real } from "@/lib/placeholder";
 import { partnerCategories } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
@@ -6,12 +7,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Partners",
   description:
     "Institutions, government bodies, industry associations and technology partners we work with — and how to become one.",
-  alternates: { canonical: "/partners" },
-};
+  path: "/partners",
+});
 
 const partnerTypes = [
   {

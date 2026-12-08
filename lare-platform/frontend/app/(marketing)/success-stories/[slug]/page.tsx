@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -26,11 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getVisibleStory(slug);
   if (!study) return { title: "Case study not found" };
 
-  return {
-    title: study.title,
-    description: study.challenge,
-    alternates: { canonical: `/success-stories/${study.slug}` },
-  };
+  return pageMeta({ title: study.title, description: study.challenge, path: `/success-stories/${study.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: Params) {

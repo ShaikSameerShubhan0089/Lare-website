@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { shown } from "@/lib/verified";
@@ -13,11 +14,12 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
 import { GroupStructure } from "@/components/group/GroupStructure";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About LARE",
-  description: `The LARE group: ${parent.name}, delivering software development and engineering services, and its subsidiary ${site.name}.`,
-  alternates: { canonical: "/about" },
-};
+  description:
+    `The LARE group: ${parent.name}, delivering software development and engineering services, and its subsidiary ${site.name}.`,
+  path: "/about",
+});
 
 /**
  * Group-level About page.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { technologies, techOfferings } from "@/content/technologies";
@@ -12,11 +13,12 @@ import { FaqAccordion } from "@/components/ui/Accordion";
 import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Software & Engineering Services",
-  description: technologies.intro,
-  alternates: { canonical: "/technologies" },
-};
+  description:
+    technologies.intro,
+  path: "/technologies",
+});
 
 /**
  * Hub for the parent's software and engineering services. Replaces the former

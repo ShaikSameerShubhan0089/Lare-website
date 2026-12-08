@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { companies, isConfirmedCompany } from "@/content/group";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,11 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const job = getJob(slug);
   if (!job) return { title: "Role not found" };
 
-  return {
-    title: job.title,
-    description: job.summary,
-    alternates: { canonical: `/careers/${job.slug}` },
-  };
+  return pageMeta({ title: job.title, description: job.summary, path: `/careers/${job.slug}` });
 }
 
 export default async function JobPage({ params }: Params) {

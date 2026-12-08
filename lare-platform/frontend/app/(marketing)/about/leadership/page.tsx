@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { advisoryCommittee, foundingCommittee } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -7,12 +8,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { PersonCard } from "@/components/shared/PersonCard";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Leadership",
   description:
     "The founding committee and advisory committee of the LARE group.",
-  alternates: { canonical: "/about/leadership" },
-};
+  path: "/about/leadership",
+});
 
 export default function LeadershipPage() {
   return (

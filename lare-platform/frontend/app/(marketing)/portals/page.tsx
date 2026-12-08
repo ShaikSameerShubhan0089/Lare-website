@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { portals } from "@/content/site";
@@ -7,12 +8,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Portals",
   description:
     "Sign in to LARE LMS or LARE Drive — student, college, company, trainer and admin portals.",
-  alternates: { canonical: "/portals" },
-};
+  path: "/portals",
+});
 
 export default function PortalsPage() {
   return (

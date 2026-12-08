@@ -1,3 +1,4 @@
+import { JsonLd, serviceData } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
@@ -23,6 +24,7 @@ export const metadata: Metadata = cloudMeta({
 export default function WorkshopsPage() {
   return (
     <>
+      <JsonLd data={serviceData({ name: "Workshops", description: `${workshops.tagline} ${workshops.intro}`, path: "/cloud-solutions/services/workshops", provider: "cloud-solutions" })} />
       <PageHero
         eyebrow="Services · LARE Cloud Solutions"
         title="Workshops"

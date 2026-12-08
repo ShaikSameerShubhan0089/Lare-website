@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -11,12 +12,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Case studies",
   description:
     "Detailed accounts of what LARE did on specific engagements and what it produced.",
-  alternates: { canonical: "/knowledge/case-studies" },
-};
+  path: "/knowledge/case-studies",
+});
 
 /** Same stories as /success-stories, same gate: no publishable stories, no page. */
 export default function CaseStudiesPage() {

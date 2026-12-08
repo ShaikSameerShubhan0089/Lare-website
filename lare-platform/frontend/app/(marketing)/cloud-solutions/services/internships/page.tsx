@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import { JsonLd, serviceData } from "@/components/seo/JsonLd";
+import type { Metadata } from "next";
 import { ArrowDown, Check } from "lucide-react";
 import { cloudMeta } from "@/lib/metadata";
 import { internships, courses, courseAreas } from "@/content/cloud-solutions";
@@ -30,6 +31,7 @@ export default function InternshipsPage() {
 
   return (
     <>
+      <JsonLd data={serviceData({ name: "Internships", description: `${internships.tagline} ${internships.intro}`, path: "/cloud-solutions/services/internships", provider: "cloud-solutions" })} />
       <PageHero
         eyebrow="Services · LARE Cloud Solutions"
         title="Internships"

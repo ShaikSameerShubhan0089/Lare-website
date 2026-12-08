@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { real } from "@/lib/placeholder";
 import { FileText, Lock } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -9,12 +10,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Downloads",
   description:
     "Company profile, product brochures, campus programme catalogue, government capability statement and media kit.",
-  alternates: { canonical: "/knowledge/downloads" },
-};
+  path: "/knowledge/downloads",
+});
 
 export default function DownloadsPage() {
   if (!downloadsLive) notFound();

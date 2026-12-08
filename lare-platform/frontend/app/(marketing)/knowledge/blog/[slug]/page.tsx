@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { real } from "@/lib/placeholder";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,17 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return { title: "Article not found" };
 
-  return {
-    title: post.title,
-    description: post.standfirst,
-    alternates: { canonical: `/knowledge/blog/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.standfirst,
-      publishedTime: post.date,
-    },
-  };
+  const meta = pageMeta({ title: post.title, description: post.standfirst, path: `/knowledge/blog/${post.slug}` });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date } };
 }
 
 export default async function PostPage({ params }: Params) {

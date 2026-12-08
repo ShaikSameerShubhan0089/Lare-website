@@ -85,6 +85,10 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Non-production builds (local, preview, staging) are never indexed.
+          ...(process.env.NEXT_PUBLIC_SITE_ENV === "production"
+            ? []
+            : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
     ];

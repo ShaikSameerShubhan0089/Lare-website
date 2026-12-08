@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd, serviceData } from "@/components/seo/JsonLd";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
@@ -33,11 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const o = getTechOffering(slug);
   if (!o) return {};
-  return {
-    title: o.name,
-    description: `${o.summary} ${o.detail}`,
-    alternates: { canonical: o.href },
-  };
+  return pageMeta({ title: o.name, description: `${o.summary} ${o.detail}`, path: o.href });
 }
 
 export default async function TechServicePage({ params }: Props) {
@@ -53,6 +51,14 @@ export default async function TechServicePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={serviceData({
+          name: offering.name,
+          description: `${offering.summary} ${offering.detail}`,
+          path: offering.href,
+          provider: "parent",
+        })}
+      />
       <PageHero
         eyebrow={`Technologies · ${parent.name}`}
         title={offering.name}

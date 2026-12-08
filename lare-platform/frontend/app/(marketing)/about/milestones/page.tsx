@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { visibleMilestones as milestones, milestonesLive } from "@/content/availability";
 import { site } from "@/content/site";
@@ -6,11 +7,12 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Milestones",
-  description: "LARE's timeline from a three-college training practice to a platform company.",
-  alternates: { canonical: "/about/milestones" },
-};
+  description:
+    "LARE's timeline from a three-college training practice to a platform company.",
+  path: "/about/milestones",
+});
 
 export default function MilestonesPage() {
   if (!milestonesLive) notFound();
