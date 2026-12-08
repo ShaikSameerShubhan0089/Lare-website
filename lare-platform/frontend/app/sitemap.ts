@@ -3,14 +3,38 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
+import {
+  visibleStories,
+  visiblePosts as posts,
+  visibleEvents as events,
+  visibleJobs as jobs,
+  visiblePrograms as programs,
+  isRouteLive,
+} from "@/content/availability";
 
+type Entry = MetadataRoute.Sitemap[number];
 
-import { visibleStories, visiblePosts as posts, visibleEvents as events, visibleJobs as jobs, visiblePrograms as programs, isRouteLive } from "@/content/availability";
-
-
+/**
+ * Only canonical, indexable pages that return 200. Every path goes through
+ * `isRouteLive`, so a withdrawn route (which redirects) never appears, and
+ * account, search and form-step pages (noindex) are never listed.
+ *
+ * `lastModified` is set only where the content carries a real date (articles,
+ * job postings). A build timestamp on every URL would tell crawlers that every
+ * page changed on every deploy, which is not true.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const url = (path: string) => `${site.url}${path}`;
+  const entry = (
+    path: string,
+    priority: number,
+    changeFrequency: Entry["changeFrequency"],
+    lastModified?: string,
+  ): Entry => ({
+    url: path === "/" ? site.url : `${site.url}${path}`,
+    ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
+    changeFrequency,
+    priority,
+  });
 
   const staticRoutes: [string, number][] = [
     ["/", 1],
@@ -41,60 +65,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/legal/terms", 0.3],
   ];
 
-  return [
-    ...staticRoutes.filter(([path]) => isRouteLive(path)).map(([path, priority]) => ({
-      url: url(path),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority,
-    })),
-    ...services.map((s) => ({
-      url: url(s.href),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    ...techOfferings.map((o) => ({
-      url: url(o.href),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    ...products.map((p) => ({
-      url: url(p.href),
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    })),
-    ...programs.map((p) => ({
-      url: url(p.href),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...posts.map((p) => ({
-      url: url(`/knowledge/blog/${p.slug}`),
-      lastModified: new Date(p.date),
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    })),
-    ...visibleStories.map((c) => ({
-      url: url(`/success-stories/${c.slug}`),
-      lastModified: now,
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    })),
-    ...events.map((e) => ({
-      url: url(`/cloud-solutions/events/${e.slug}`),
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.5,
-    })),
-    ...jobs.map((j) => ({
-      url: url(`/careers/${j.slug}`),
-      lastModified: new Date(j.posted),
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
-    })),
+  const all: Entry[] = [
+    ...staticRoutes.map(([path, priority]) => entry(path, priority, "monthly")),
+    ...services.map((s) => entry(s.href, 0.8, "monthly")),
+    ...techOfferings.map((o) => entry(o.href, 0.8, "monthly")),
+    ...products.map((p) => entry(p.href, 0.9, "monthly")),
+    ...programs.map((p) => entry(p.href, 0.7, "monthly")),
+    ...posts.map((p) => entry(`/knowledge/blog/${p.slug}`, 0.6, "yearly", p.date)),
+    ...visibleStories.map((c) => entry(`/success-stories/${c.slug}`, 0.6, "yearly")),
+    ...events.map((e) => entry(`/cloud-solutions/events/${e.slug}`, 0.5, "weekly")),
+    ...jobs.map((j) => entry(`/careers/${j.slug}`, 0.6, "weekly", j.posted)),
   ];
+
+  return all.filter((e) => isRouteLive(e.url.slice(site.url.length) || "/"));
 }

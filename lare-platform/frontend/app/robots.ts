@@ -12,8 +12,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Account areas, search results and the API hold nothing to index.
-        disallow: ["/auth/", "/search", "/api/"],
+        // Only the API is blocked. Account and search pages are NOT blocked:
+        // they carry a noindex meta tag, which crawlers can only see if they
+        // are allowed to fetch the page.
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,
