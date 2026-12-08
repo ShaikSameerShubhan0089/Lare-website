@@ -12,6 +12,23 @@ Use this for the release that puts the `group-website` branch live, and for any 
    - Optionally, make the repository private and remove the string from history. Rotation is what actually protects the database. A history rewrite needs a force-push, so only do it deliberately.
 2. Have counsel review the Terms and Privacy Policy. Open points are in [LEGAL-REVIEW.md](LEGAL-REVIEW.md).
 3. Name the grievance officer and the address for data requests (see LEGAL-REVIEW H1).
+4. **Launch blocker: the site address.** Every canonical URL, the sitemap, `robots.txt` and the structured data use `https://lareitcloudsolutions.com` (`site.url` in `frontend/content/site.ts`). Search engines will index whatever those URLs return, so before go-live confirm all of the following. Do not launch until each one passes.
+   - `https://lareitcloudsolutions.com/` serves the **new** group site over HTTPS, with a valid certificate (no browser warning).
+   - `http://lareitcloudsolutions.com/` redirects to `https://lareitcloudsolutions.com/` with a 301.
+   - `https://web.lareitcloudsolutions.com/<any path>` and `https://www.lareitcloudsolutions.com/<any path>` each redirect to `https://lareitcloudsolutions.com/<same path>` in **one** 301 (not a chain, not a 302). Check with:
+     ```bash
+     for h in web www; do
+       for p in / /technologies /cloud-solutions/services/training "/contact?x=1"; do
+         curl -sI "https://$h.lareitcloudsolutions.com$p" | grep -iE "^(HTTP|location)"
+       done
+     done
+     ```
+     Each pair must read `301` and `location: https://lareitcloudsolutions.com<same path>`.
+   - The backend allows the new origin: `CORS_ORIGINS` includes `https://lareitcloudsolutions.com`. Then, on the live site:
+     - **Login:** sign in to a careers test account at `/auth/login`, and confirm `/auth/dashboard` loads its applications.
+     - **Forms:** submit one test enquiry (for example the contact form) and confirm it arrives. Delete the test record afterwards.
+     - **CORS:** the browser console shows no CORS errors on the pages above.
+   - `https://lareitcloudsolutions.com/robots.txt` lists `Sitemap: https://lareitcloudsolutions.com/sitemap.xml`, and `/sitemap.xml` contains only `https://lareitcloudsolutions.com/...` URLs.
 
 ---
 
