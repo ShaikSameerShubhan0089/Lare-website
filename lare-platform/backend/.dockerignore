@@ -1,0 +1,13 @@
+# Never ship secrets, local data or local environments in the image.
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+lare.db
+*.db
+uploads/
+Dockerfile
+.dockerignore
