@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MessageSquare, Send, X } from "lucide-react";
 import { API_BASE, cn } from "@/lib/utils";
-import { searchContent } from "@/content/search-index";
+import type { SearchDoc } from "@/content/search-index";
+import { rankDocs, useSearchIndex } from "@/lib/search";
 
 /**
  * Site assistant.
@@ -30,12 +31,12 @@ const GREETING: Msg = {
   text: "Ask me what you're looking for — a service, a platform, a programme, an open role — and I'll point you to the right page. For anything specific to your situation, talk to the team.",
   links: [
     { label: "Book a demo", href: "/contact" },
-    { label: "All services", href: "/services" },
+    { label: "All services", href: "/cloud-solutions/services" },
   ],
 };
 
-function localAnswer(query: string): Msg {
-  const hits = searchContent(query, 4);
+function localAnswer(index: SearchDoc[], query: string): Msg {
+  const hits = rankDocs(index, query, 4);
 
   if (hits.length === 0) {
     return {
@@ -55,9 +56,12 @@ function localAnswer(query: string): Msg {
   };
 }
 
+export const OPEN_ASSISTANT_EVENT = "lare:open-assistant";
+
 export function AssistantPanel() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
+  const index = useSearchIndex(open);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
@@ -65,6 +69,14 @@ export function AssistantPanel() {
   useEffect(() => {
     if (open) endRef.current?.scrollIntoView({ block: "end" });
   }, [messages, open]);
+
+  // Phones have no floating button (it covered headings at 360px); the mobile
+  // menu opens the assistant by dispatching this event instead.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_ASSISTANT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_ASSISTANT_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -95,7 +107,7 @@ export function AssistantPanel() {
       ]);
     } catch {
       // Backend down or not yet implemented — route locally instead of erroring.
-      setMessages((m) => [...m, localAnswer(q)]);
+      setMessages((m) => [...m, localAnswer(index, q)]);
     } finally {
       setBusy(false);
     }
@@ -108,9 +120,9 @@ export function AssistantPanel() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close assistant" : "Open assistant"}
-        className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center
+        className="fixed bottom-5 right-5 z-40 hidden h-12 w-12 items-center
                    justify-center rounded border border-fg bg-surface text-fg
-                   transition-colors hover:bg-accent hover:border-accent"
+                   transition-colors hover:bg-accent hover:border-accent sm:inline-flex"
       >
         {open ? (
           <X className="h-5 w-5" strokeWidth={1.5} />
@@ -123,7 +135,7 @@ export function AssistantPanel() {
         <div
           role="dialog"
           aria-label="Site assistant"
-          className="fixed bottom-20 right-5 z-40 flex h-[min(560px,70vh)]
+          className="fixed bottom-5 right-5 z-40 flex h-[min(560px,70vh)] sm:bottom-20
                      w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden
                      rounded-2xl border border-hairline bg-surface shadow-float"
         >
@@ -134,7 +146,17 @@ export function AssistantPanel() {
                 Navigation help
               </p>
             </div>
-            <span className="badge">Beta</span>
+            <div className="flex items-center gap-2">
+              <span className="badge">Beta</span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close assistant"
+                className="rounded p-1.5 text-fg-muted transition-colors hover:text-fg"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 space-y-4 overflow-y-auto p-4">

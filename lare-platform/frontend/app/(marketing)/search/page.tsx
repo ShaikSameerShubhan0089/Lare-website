@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Suspense } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { SearchResults } from "@/components/shared/SearchResults";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Search",
   description: "Search across LARE services, products, programmes, articles and roles.",
-  robots: { index: false, follow: true },
-};
+  path: "/search",
+  noindex: true,
+});
 
 export default function SearchPage() {
   return (

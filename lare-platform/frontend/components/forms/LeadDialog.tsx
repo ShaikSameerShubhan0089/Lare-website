@@ -1,10 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Honeypot } from "./FormExtras";
+import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Loader2, X } from "lucide-react";
 import { cn, postJSON } from "@/lib/utils";
 import { InlineError, SuccessState } from "@/components/ui/States";
+import { companies } from "@/content/group";
+import { NOT_SURE, enquiryContext, serviceOptions, type Enquiry } from "@/content/enquiry";
 
 export type LeadIntent = "demo" | "callback" | "proposal" | "meeting" | "brochure";
 
@@ -60,12 +64,19 @@ export function LeadDialogTrigger({
   label,
   className,
   context,
+  enquiry,
 }: {
   intent: LeadIntent;
   label: ReactNode;
   className?: string;
   /** e.g. "LARE Drive" or a download id — recorded with the lead. */
   context?: string;
+  /**
+   * Company (and optionally a preselected service) this enquiry is for. Adds a
+   * service picker to the form and records "company=…; service=…; page=…" as
+   * the lead's context. Takes precedence over `context`.
+   */
+  enquiry?: Enquiry;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -74,7 +85,12 @@ export function LeadDialogTrigger({
       <Dialog.Trigger className={cn(className ?? "btn-primary")}>
         {label}
       </Dialog.Trigger>
-      <LeadDialogContent intent={intent} context={context} onDone={() => setOpen(false)} />
+      <LeadDialogContent
+        intent={intent}
+        context={context}
+        enquiry={enquiry}
+        onDone={() => setOpen(false)}
+      />
     </Dialog.Root>
   );
 }
@@ -82,13 +98,19 @@ export function LeadDialogTrigger({
 function LeadDialogContent({
   intent,
   context,
+  enquiry,
   onDone,
 }: {
   intent: LeadIntent;
   context?: string;
+  enquiry?: Enquiry;
   onDone: () => void;
 }) {
   const copy = INTENT[intent];
+  const pathname = usePathname();
+  const options = enquiry ? serviceOptions[enquiry.company] : [];
+  const preselected =
+    enquiry?.service && options.includes(enquiry.service) ? enquiry.service : NOT_SURE;
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -108,17 +130,21 @@ function LeadDialogContent({
           email: fd.get("email"),
           name: fd.get("name"),
           organisation: fd.get("organisation"),
+          fax_number: fd.get("fax_number"),
         });
       } else {
         await postJSON("/api/leads", {
           intent,
-          context: context ?? null,
+          context: enquiry
+            ? enquiryContext(enquiry.company, String(fd.get("service") ?? NOT_SURE), pathname, enquiry.detail)
+            : (context ?? null),
           name: fd.get("name"),
           email: fd.get("email"),
           phone: fd.get("phone"),
           organisation: fd.get("organisation"),
           audience: fd.get("audience"),
           message: fd.get("message"),
+          fax_number: fd.get("fax_number"),
         });
       }
       setState("sent");
@@ -162,9 +188,33 @@ function LeadDialogContent({
             }
           />
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="relative space-y-4">
+            <Honeypot />
             <Field label="Full name" name="name" required autoComplete="name" />
             <Field label="Work email" name="email" type="email" required autoComplete="email" />
+
+            {enquiry && (
+              <div>
+                <label htmlFor="lead-service" className="mb-1.5 block text-caption font-medium">
+                  Service
+                </label>
+                <select
+                  id="lead-service"
+                  name="service"
+                  defaultValue={preselected}
+                  className="w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-sm transition-all duration-200 focus:border-accent/50 focus:ring-4 focus:ring-accent/10"
+                >
+                  {options.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1.5 text-caption text-fg-muted">
+                  Enquiry for {companies[enquiry.company].name}
+                </p>
+              </div>
+            )}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
@@ -173,7 +223,7 @@ function LeadDialogContent({
 
             <div>
               <label htmlFor="lead-audience" className="mb-1.5 block text-caption font-medium">
-                I'm enquiring as
+                I&apos;m enquiring as
               </label>
               <select
                 id="lead-audience"

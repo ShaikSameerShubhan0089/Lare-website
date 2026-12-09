@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
+import { companies, isConfirmedCompany } from "@/content/group";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
-import { jobs, getJob } from "@/content/careers";
+import { visibleJobs as jobs, getVisibleJob as getJob } from "@/content/availability";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -10,6 +12,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Only publishable jobs get a page; middleware sends the rest to /careers. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return jobs.map((j) => ({ slug: j.slug }));
@@ -20,11 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const job = getJob(slug);
   if (!job) return { title: "Role not found" };
 
-  return {
-    title: job.title,
-    description: job.summary,
-    alternates: { canonical: `/careers/${job.slug}` },
-  };
+  return pageMeta({ title: job.title, description: job.summary, path: `/careers/${job.slug}` });
 }
 
 export default async function JobPage({ params }: Params) {
@@ -43,7 +44,7 @@ export default async function JobPage({ params }: Params) {
     employmentType: job.type.toUpperCase().replace("-", "_"),
     hiringOrganization: {
       "@type": "Organization",
-      name: site.name,
+      name: isConfirmedCompany(job.company) ? companies[job.company].name : site.name,
       sameAs: site.url,
     },
     jobLocation: {
@@ -59,13 +60,21 @@ export default async function JobPage({ params }: Params) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
-      />
+      {/* JobPosting data is published only once the hiring company is confirmed,
+          so job search engines never index a role under the wrong company. */}
+      {isConfirmedCompany(job.company) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jobSchema) }}
+        />
+      )}
 
       <PageHero
-        eyebrow={`Careers — ${job.department}`}
+        eyebrow={
+          isConfirmedCompany(job.company)
+            ? `Careers — ${job.department} · ${companies[job.company].name}`
+            : `Careers — ${job.department}`
+        }
         title={job.title}
         intro={job.summary}
         crumbs={[{ label: "Careers", href: "/careers" }, { label: job.title }]}

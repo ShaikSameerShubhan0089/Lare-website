@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, Fragment } from "react";
 import {
   m,
   useReducedMotion,
@@ -59,19 +59,27 @@ export function Reveal({
   const reduced = useReducedMotion();
   const MotionTag = m[as];
 
-  if (reduced) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
+  // Same markup on server and client whatever the motion preference: swapping
+  // to a plain tag when `reduced` resolved caused hydration mismatches, and on
+  // pages that hydrated cleanly it left content stuck at opacity 0 for people
+  // who prefer reduced motion. Visibility under that preference is now
+  // guaranteed by CSS ([data-reveal] in globals.css); `reduced` only zeroes
+  // the duration.
   return (
     <MotionTag
+      data-reveal=""
       className={className}
       variants={VARIANTS[variant]}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "-90px" }}
-      transition={spring ? { ...SPRING_SOFT, delay } : { duration, delay, ease: EASE }}
+      transition={
+        reduced
+          ? { duration: 0 }
+          : spring
+            ? { ...SPRING_SOFT, delay }
+            : { duration, delay, ease: EASE }
+      }
     >
       {children}
     </MotionTag>
@@ -114,25 +122,26 @@ export function RevealWords({
   delay?: number;
   wordClassName?: string;
 }) {
-  const reduced = useReducedMotion();
+  // CSS-driven (see .word-in in globals.css): the words paint with the first
+  // frame instead of after hydration. Same markup on server and client, and
+  // reduced motion simply disables the animation.
+  // The space sits between the word boxes, not inside them: a trailing space
+  // inside an inline-block is trimmed, which ran the words together.
   const words = text.split(" ");
-
-  if (reduced) return <span className={className}>{text}</span>;
-
   return (
     <span className={className}>
       {words.map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom">
-          <m.span
-            className={`inline-block ${wordClassName ?? ""}`}
-            initial={{ y: "112%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.9, delay: delay + i * 0.05, ease: EASE }}
-          >
-            {word}
-            {i < words.length - 1 ? " " : ""}
-          </m.span>
-        </span>
+        <Fragment key={i}>
+          <span className="inline-block overflow-hidden align-bottom">
+            <span
+              className={`word-in ${wordClassName ?? ""}`}
+              style={{ animationDelay: `${delay + i * 0.05}s` }}
+            >
+              {word}
+            </span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </span>
   );
@@ -168,17 +177,11 @@ export function Parallax({
   });
   const y = useTransform(smooth, [0, 1], [distance, -distance]);
 
-  if (reduced) {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
-  }
-
+  // Same markup either way (a different tree caused hydration error #418);
+  // reduced motion just drops the scroll-linked offset.
   return (
     <div ref={ref} className={className}>
-      <m.div style={{ y }}>{children}</m.div>
+      <m.div style={reduced ? undefined : { y }}>{children}</m.div>
     </div>
   );
 }

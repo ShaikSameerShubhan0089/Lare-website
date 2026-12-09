@@ -56,8 +56,12 @@
 }
 
 /* next-themes dark mode: the light bands become dark too, so the page reads as
-   one continuous dark experience rather than a strobe. */
-.dark {
+   one continuous dark experience rather than a strobe.
+   `.dark .surface-light` must be listed here: `.surface-light` re-declares the
+   full light token set, so without it a light band in dark mode kept navy text
+   and white glass on a dark canvas (unreadable headings, pale cards). */
+.dark,
+.dark .surface-light {
   --canvas: 6 13 31;
   --surface: 15 33 73;
   --surface-raised: 18 41 81;
@@ -196,6 +200,12 @@
     background-image: linear-gradient(100deg, #0a1633 0%, #2b4c93 55%, #4e71b5 100%);
   }
 
+  /* Navy text vanishes on a dark band; there it becomes the gold gradient. */
+  .surface-dark .text-gradient-navy,
+  .dark .text-gradient-navy {
+    background-image: linear-gradient(100deg, #ffde8a 0%, #f5b60d 45%, #ffc94a 100%);
+  }
+
   /* ── Glass ──────────────────────────────────────────────────────────────── */
 
   .glass {
@@ -216,7 +226,9 @@
     @apply -translate-y-1 shadow-lift;
   }
 
-  .surface-dark .glass-hover:hover {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .glass-hover:hover,
+  .dark .glass-hover:hover {
     background-color: rgb(var(--glass-bg) / 0.18);
     @apply -translate-y-1;
   }
@@ -255,7 +267,17 @@
     @apply btn bg-navy-900 text-white shadow-lift hover:-translate-y-0.5 hover:shadow-float;
   }
 
-  .surface-dark .btn-primary {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .btn-primary,
+  .dark .btn-primary {
+    @apply bg-gold-500 text-navy-950 shadow-glow hover:bg-gold-400;
+  }
+
+  /* Gold primary button on any band — identical to the dark-band treatment of
+     .btn-primary above (the original hero's button). Used by the header CTA so
+     it stays gold after scrolling onto a light band, and by .theme-gold. */
+  .btn-gold,
+  .theme-gold .btn-primary {
     @apply bg-gold-500 text-navy-950 shadow-glow hover:bg-gold-400;
   }
 
@@ -276,7 +298,9 @@
            hover:-translate-y-0.5 hover:border-fg-subtle hover:shadow-soft;
   }
 
-  .surface-dark .btn-secondary {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .btn-secondary,
+  .dark .btn-secondary {
     background-color: rgb(var(--glass-bg) / 0.12);
     @apply border-white/20 text-white hover:border-white/40;
   }
@@ -315,7 +339,9 @@
            bg-gold-500/[0.12] px-3 py-1 font-mono text-eyebrow uppercase text-gold-800;
   }
 
-  .surface-dark .badge-accent {
+  /* In dark mode every band is dark, so dark-band treatments apply everywhere. */
+  .surface-dark .badge-accent,
+  .dark .badge-accent {
     @apply border-gold-400/40 bg-gold-400/[0.12] text-gold-300;
   }
 
@@ -398,5 +424,57 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Content wrapped in <Reveal>/<RevealWords> must never stay hidden for people
+   who prefer reduced motion — whatever state the animation library is in. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* Group homepage: gold is the accent for labels, links and highlights, using the
+   existing gold scale only. On light bands that is gold-800 (#7A5600, 6.3:1 on
+   pearl — raw gold-500 is ~1.9:1 and fails AA for small text); on navy bands
+   and in dark mode it is gold-400 (#FFC94A), the same as .surface-dark. */
+.theme-gold .surface-light {
+  --accent: 122 86 0; /* gold-800 */
+}
+.dark .theme-gold .surface-light,
+.theme-gold .surface-dark {
+  --accent: 255 201 74; /* gold-400 */
+}
+
+/* Above-the-fold entrances run in CSS, not JavaScript, so hero text paints with
+   the first frame instead of waiting for hydration (this was the mobile LCP
+   bottleneck: 3–4 s). Starting at 0.01 opacity keeps the text "painted" from
+   the first frame while the motion is unchanged. Same curve as Reveal. */
+@keyframes hero-in {
+  from { opacity: 0.01; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes word-in {
+  from { opacity: 0.01; transform: translateY(60%); }
+  to { opacity: 1; transform: none; }
+}
+/* "backwards", not "both": the start frame covers the delay, and once the
+   animation ends the element drops back to its own styles. A held end frame
+   keeps each word on its own layer, which stops background-clip:text
+   gradients from painting. */
+.hero-in {
+  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .word-in {
+    animation: none;
   }
 }

@@ -1,18 +1,30 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { caseStudies } from "@/content/knowledge";
+import { visibleStories } from "@/content/availability";
+import { CompanyLabel } from "@/components/shared/CompanyLabel";
+import { StoryResults } from "@/components/shared/StoryResults";
+import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { TiltCard } from "@/components/ui/TiltCard";
 
-export function OutcomesSection() {
-  const featured = caseStudies.slice(0, 3);
+/**
+ * Cloud Solutions page: only this company's publishable stories. Renders nothing
+ * when there are none.
+ */
+export const cloudStories = visibleStories
+  .filter((s) => s.company === "cloud-solutions")
+  .slice(0, 3);
+
+export function OutcomesSection({ index = 5, tone = "dark" }: { index?: number; tone?: "light" | "dark" } = {}) {
+  const featured = cloudStories;
+  if (featured.length === 0) return null;
 
   return (
-    <Section tone="dark" backdrop="aurora">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={5}
+        index={index}
         label="Outcomes"
         title={
           <>
@@ -36,6 +48,8 @@ export function OutcomesSection() {
                 href={`/success-stories/${study.slug}`}
                 className="glass border-gradient flex h-full flex-col rounded-3xl p-8"
               >
+                <CompanyLabel company={study.company} className="mb-4" />
+                <UnverifiedBadge item={study} className="mb-4" />
                 <div className="mb-6 flex items-center justify-between gap-3">
                   <span className="badge">{study.service}</span>
                   <span className="font-mono text-eyebrow uppercase text-fg-subtle">
@@ -49,22 +63,12 @@ export function OutcomesSection() {
                 <p className="mt-2 text-caption text-fg-subtle">{study.client}</p>
                 <p className="mt-5 flex-1 text-caption text-fg-muted">{study.challenge}</p>
 
-                <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6">
-                  {study.results.slice(0, 4).map((r) => (
-                    <div key={r.label}>
-                      <dt className="sr-only">{r.label}</dt>
-                      <dd>
-                        <span className="nums-tabular block font-display text-2xl font-bold leading-none">
-                          {r.value.toLocaleString("en-IN")}
-                          <span className="text-gold-400">{r.suffix ?? ""}</span>
-                        </span>
-                        <span className="mt-2 block font-mono text-eyebrow uppercase text-fg-subtle">
-                          {r.label}
-                        </span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                <StoryResults
+                  results={study.results}
+                  limit={4}
+                  className="mt-8 border-white/10"
+                  suffixClassName="text-gold-400"
+                />
               </Link>
             </TiltCard>
           </Reveal>

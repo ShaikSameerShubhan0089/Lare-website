@@ -4,15 +4,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { CornerDownLeft, Search, X } from "lucide-react";
-import { searchContent, type SearchDoc } from "@/content/search-index";
+import type { SearchDoc } from "@/content/search-index";
+import { rankDocs, useSearchIndex } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
 /** Shown when the field is empty — the most common destinations. */
 const SUGGESTIONS: SearchDoc[] = [
   { title: "LARE LMS", href: "/products/lare-lms", section: "Products", body: "" },
   { title: "LARE Drive", href: "/products/lare-drive", section: "Products", body: "" },
-  { title: "Industry Training", href: "/services/training", section: "Services", body: "" },
-  { title: "Government & Institutional Programmes", href: "/programs", section: "Programmes", body: "" },
+  { title: "Industry Training", href: "/cloud-solutions/services/training", section: "Services", body: "" },
+  { title: "Government & Institutional Programmes", href: "/cloud-solutions/programs", section: "Programmes", body: "" },
   { title: "Careers", href: "/careers", section: "Careers", body: "" },
   { title: "Contact", href: "/contact", section: "Pages", body: "" },
 ];
@@ -24,9 +25,10 @@ export function CommandSearch() {
   const router = useRouter();
   const listRef = useRef<HTMLUListElement>(null);
 
+  const index = useSearchIndex(open);
   const results = useMemo(
-    () => (query.trim() ? searchContent(query) : SUGGESTIONS),
-    [query],
+    () => (query.trim() ? rankDocs(index, query) : SUGGESTIONS),
+    [index, query],
   );
 
   // ⌘K / Ctrl+K anywhere on the site

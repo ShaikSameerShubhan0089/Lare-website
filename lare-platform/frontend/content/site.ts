@@ -1,3 +1,5 @@
+import type { VerifiableStat } from "@/lib/verified";
+
 /**
  * Company-level facts and the navigation tree.
  *
@@ -19,7 +21,7 @@ export const site = {
     "LARE Cloud Solutions is an industry-academia technology company. We build the platforms, run the training, and operate the hiring infrastructure that connects Indian classrooms to Indian industry.",
   url: "https://lareitcloudsolutions.com",
   email: "info.market@lareitcloudsolutions.com",
-  phone: "+91 00000 00000", // @placeholder — not listed publicly
+  phone: "[PHONE]", // not listed publicly — hidden until supplied
   // Registered address, per the company LinkedIn profile.
   address: {
     line1: "19-11-530/2, opp. Hosanna Ministries",
@@ -27,16 +29,67 @@ export const site = {
     country: "IN",
   },
   founded: 2024,
+  /**
+   * Real profile URLs only. A [BRACKETED] value is hidden everywhere (footer,
+   * structured data) by `confirmed()` until the company supplies the link.
+   */
   social: {
-    linkedin: "https://linkedin.com/company/lare-it-cloud-solutions", // @placeholder
-    x: "https://x.com/lare_it", // @placeholder
-    youtube: "https://youtube.com/@lare-it", // @placeholder
-    instagram: "https://instagram.com/lare.it", // @placeholder
+    linkedin: "[LINKEDIN_URL]",
+    x: "[X_URL]",
+    youtube: "[YOUTUBE_URL]",
+    instagram: "[INSTAGRAM_URL]",
   },
 } as const;
 
-/** Headline numbers — company-supplied. */
-export const headlineStats = [
+/**
+ * The parent company. `site` above is the subsidiary, LARE Cloud Solutions.
+ *
+ * Values still in [BRACKETS] are unconfirmed. They live here so there is one
+ * place to fill them in, and `confirmed()` keeps them off the rendered site until
+ * then. Never fall back to the subsidiary's details for the parent.
+ */
+export const parent = {
+  legalName: "Lare Consulting and Technologies Pvt Ltd",
+  name: "Lare Consulting and Technologies",
+  shortName: "LARE",
+  /** Shown beside "LARE" in the header lockup. */
+  descriptor: "Consulting and Technologies",
+  founded: "[YEAR]",
+  address: "[ADDRESS]",
+  phone: "[PHONE]",
+} as const;
+
+/** Returns the value, or undefined while it is still a [PLACEHOLDER]. */
+export function confirmed(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  return /^\[.*\]$/.test(value.trim()) ? undefined : value;
+}
+
+/** Group structure, for the "Our group" section and the header. */
+export const group = {
+  parent,
+  subsidiaries: [
+    {
+      name: site.name,
+      tagline: site.tagline,
+      href: "/cloud-solutions",
+    },
+  ],
+} as const;
+
+/**
+ * Pages that belong to LARE Cloud Solutions. The header swaps its primary call
+ * to action on these, and they are the only pages allowed to show the
+ * subsidiary's headline stats.
+ */
+export const isCloudSolutionsPath = (pathname: string) =>
+  pathname === "/cloud-solutions" || pathname.startsWith("/cloud-solutions/");
+
+/**
+ * Headline numbers — LARE Cloud Solutions only. Never present these as the
+ * parent's figures.
+ */
+export const headlineStats: VerifiableStat[] = [
   { value: 13786, suffix: "+", label: "Students trained", note: "Across campus and industry programmes" },
   { value: 6, label: "Partner institutions", note: "Engineering, degree and women's colleges" },
   { value: 10, label: "Hiring drives run", note: "Campus and walk-in" },
@@ -66,147 +119,13 @@ export type NavItem = {
   feature?: { label: string; title: string; body: string; href: string };
 };
 
-export const navigation: NavItem[] = [
-  {
-    label: "Services",
-    href: "/services",
-    columns: [
-      {
-        heading: "Capabilities",
-        links: [
-          { label: "Industry Training", href: "/services/training", desc: "Corporate, campus, faculty and government programmes" },
-          { label: "Internships", href: "/services/internships", desc: "Short, long, virtual, hybrid and live-project tracks" },
-          { label: "Recruitment", href: "/services/recruitment", desc: "Campus, walk-in, mass and lateral hiring" },
-          { label: "Consulting", href: "/services/consulting", desc: "Digital transformation, AI, cloud and data" },
-        ],
-      },
-      {
-        heading: "Who we work with",
-        links: [
-          { label: "Colleges & universities", href: "/services/training#institutions" },
-          { label: "Government departments", href: "/programs" },
-          { label: "MSMEs & startups", href: "/services/consulting#msme" },
-          { label: "Enterprises", href: "/services/recruitment#enterprise" },
-        ],
-      },
-    ],
-    feature: {
-      label: "Start here",
-      title: "Not sure which engagement fits?",
-      body: "Tell us the outcome you need. We'll map it to a programme in one call.",
-      href: "/contact",
-    },
-  },
-  {
-    label: "Products",
-    href: "/products",
-    columns: [
-      {
-        heading: "Platforms",
-        links: [
-          { label: "LARE LMS", href: "/products/lare-lms", desc: "Learning infrastructure for institutions", badge: "Live" },
-          { label: "LARE Drive", href: "/products/lare-drive", desc: "Assessment and hiring-drive engine", badge: "Live" },
-          { label: "Vidya Verse", href: "/products/vidya-verse", desc: "Virtual practical labs for schools", badge: "Pilot" },
-          { label: "Sarkari Quest", href: "/products/sarkari-quest", desc: "Gamified government-exam preparation", badge: "Building" },
-          { label: "Product roadmap", href: "/products/roadmap", desc: "What we're building next" },
-        ],
-      },
-      {
-        heading: "Explore",
-        links: [
-          { label: "Compare platforms", href: "/products#compare" },
-          { label: "Pricing", href: "/products/lare-lms#pricing" },
-          { label: "Integrations", href: "/products#integrations" },
-          { label: "Security & compliance", href: "/products#security" },
-        ],
-      },
-    ],
-    feature: {
-      label: "See it working",
-      title: "Book a 30-minute walkthrough",
-      body: "A working environment with your own cohort data, not a slide deck.",
-      href: "/contact",
-    },
-  },
-  {
-    label: "Programmes",
-    href: "/programs",
-    columns: [
-      {
-        heading: "Government & institutional",
-        links: [
-          { label: "CITD Hyderabad", href: "/programs/citd-hyderabad", desc: "Central Institute of Tool Design collaboration" },
-          { label: "MSME RAMP", href: "/programs/msme-ramp", desc: "World Bank-backed MSME capability building" },
-          { label: "Skill development", href: "/programs/skill-development", desc: "State skill missions and sector councils" },
-        ],
-      },
-      {
-        heading: "Outcomes",
-        links: [
-          { label: "Success stories", href: "/success-stories" },
-          { label: "Case studies", href: "/knowledge/case-studies" },
-          { label: "Project portfolio", href: "/portfolio" },
-          { label: "Partners", href: "/partners" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Knowledge",
-    href: "/knowledge",
-    columns: [
-      {
-        heading: "Library",
-        links: [
-          { label: "Blog", href: "/knowledge/blog", desc: "Practitioner notes on skilling and hiring" },
-          { label: "Case studies", href: "/knowledge/case-studies", desc: "What we did, and what it produced" },
-          { label: "Downloads", href: "/knowledge/downloads", desc: "Brochures, company profile, media kit" },
-          { label: "Research & innovation", href: "/research", desc: "Applied AI and ML work" },
-        ],
-      },
-      {
-        heading: "Happening now",
-        links: [
-          { label: "Events & bootcamps", href: "/events" },
-          { label: "Hackathons", href: "/events?type=hackathon" },
-          { label: "Faculty development", href: "/events?type=fdp" },
-        ],
-      },
-    ],
-  },
-  {
-    label: "Company",
-    href: "/about",
-    columns: [
-      {
-        heading: "About LARE",
-        links: [
-          { label: "Our story", href: "/about", desc: "Why we exist and how we work" },
-          { label: "Leadership", href: "/about/leadership" },
-          { label: "Milestones", href: "/about/milestones" },
-          { label: "Gallery", href: "/about/gallery" },
-          { label: "Media & press", href: "/about/media" },
-        ],
-      },
-      {
-        heading: "Join us",
-        links: [
-          { label: "Careers", href: "/careers", desc: "Open roles across engineering and delivery" },
-          { label: "Partner with us", href: "/partners#apply" },
-          { label: "Contact", href: "/contact" },
-        ],
-      },
-    ],
-  },
-];
-
 /** Portal entry points — the bridge from marketing site to product. */
 export const portals = [
   {
     label: "Student Portal",
     href: "https://lms.lareitcloudsolutions.com", // @placeholder
     product: "LARE LMS",
-    desc: "Learning tracks, live projects, certificates and your AI mentor.",
+    desc: "Learning tracks, live projects and your AI mentor.", // "certificates" hidden until confirmed
     audience: "Students & interns",
   },
   {

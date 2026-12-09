@@ -1,3 +1,5 @@
+import type { CompanyAssignment } from "./group";
+import type { Verifiable } from "@/lib/verified";
 /**
  * Careers. Job list here is the fallback/seed — the live site reads /api/jobs and
  * falls back to this when the backend is unreachable, so the page never renders empty.
@@ -16,11 +18,14 @@ export type Job = {
   responsibilities: string[];
   requirements: string[];
   niceToHave?: string[];
-};
+  /** Hiring company. "unconfirmed" until the company confirms it. */
+  company: CompanyAssignment;
+} & Verifiable;
 
 export const jobs: Job[] = [
   {
     slug: "senior-full-stack-engineer",
+    company: "unconfirmed",
     title: "Senior Full-Stack Engineer",
     department: "Engineering",
     location: "Hyderabad · Hybrid",
@@ -51,6 +56,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "technical-trainer-cloud-devops",
+    company: "unconfirmed",
     title: "Technical Trainer — Cloud & DevOps",
     department: "Delivery",
     location: "Hyderabad · Travel required",
@@ -75,6 +81,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "programme-manager-government",
+    company: "unconfirmed",
     title: "Programme Manager — Government Programmes",
     department: "Programmes",
     location: "Hyderabad",
@@ -99,6 +106,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "placement-partnerships-lead",
+    company: "unconfirmed",
     title: "Placement Partnerships Lead",
     department: "Talent Solutions",
     location: "Hyderabad · Travel required",
@@ -122,6 +130,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "ux-engineer",
+    company: "unconfirmed",
     title: "UX Engineer",
     department: "Engineering",
     location: "Hyderabad · Hybrid",
@@ -144,6 +153,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "internship-engineering",
+    company: "unconfirmed",
     title: "Engineering Internship",
     department: "Engineering",
     location: "Hyderabad · Hybrid",
@@ -168,8 +178,8 @@ export const jobs: Job[] = [
 
 export const getJob = (slug: string) => jobs.find((j) => j.slug === slug);
 
-export const benefits = [
-  { name: "Genuine hybrid", body: "Two days in office, three wherever you work best. Delivery and trainer roles travel, and we are upfront about how much." },
+export const benefits: { name: string; body: string; hold?: boolean }[] = [
+  { name: "Genuine hybrid", body: "Two days in office, three wherever you work best. Delivery and trainer roles travel, and we are upfront about how much.", hold: true }, // HIDDEN — no source
   { name: "Learning budget", body: "An annual budget for courses, certification and conferences. We would look ridiculous not offering this." },
   { name: "Health cover", body: "Medical insurance covering you, your partner, children and parents." },
   { name: "Real ownership", body: "Small teams, wide surface area. You will own something meaningful within your first quarter." },

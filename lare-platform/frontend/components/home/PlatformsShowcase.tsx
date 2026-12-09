@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shown } from "@/lib/verified";
 import { ArrowRight, Check } from "lucide-react";
 import { products } from "@/content/products";
 import { Section } from "@/components/ui/Section";
@@ -8,11 +9,11 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { StatCounter } from "@/components/ui/StatCounter";
 
 /** The biggest visual moment on the page — dark, glowing, glass. */
-export function PlatformsShowcase() {
+export function PlatformsShowcase({ index = 3, tone = "dark" }: { index?: number; tone?: "light" | "dark" } = {}) {
   return (
-    <Section tone="dark" backdrop="aurora">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={3}
+        index={index}
         label="Platforms"
         title={
           <>
@@ -20,7 +21,7 @@ export function PlatformsShowcase() {
             <span className="text-gradient-gold">both in production.</span>
           </>
         }
-        intro="We built these because the alternatives could not model an Indian academic calendar or survive a campus network. They run our own delivery before they run anyone else's."
+        intro="Platforms used alongside our training and hiring work."
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -53,7 +54,7 @@ export function PlatformsShowcase() {
                 <p className="relative mt-6 text-body text-fg-muted">{product.intro}</p>
 
                 <ul className="relative mt-8 grid gap-2.5 border-t border-white/10 pt-7 sm:grid-cols-2">
-                  {product.features.slice(0, 6).map((f) => (
+                  {product.features.filter((f) => !f.hold).slice(0, 6).map((f) => (
                     <li key={f.name} className="flex items-start gap-2.5">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"
@@ -65,11 +66,13 @@ export function PlatformsShowcase() {
                   ))}
                 </ul>
 
-                <div className="relative mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-7">
-                  {product.stats.slice(0, 2).map((s) => (
-                    <StatCounter key={s.label} {...s} note={undefined} size="sm" />
-                  ))}
-                </div>
+                {shown(product.stats).length > 0 && (
+                  <div className="relative mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-7">
+                    {shown(product.stats).slice(0, 2).map((s) => (
+                      <StatCounter key={s.label} {...s} note={undefined} size="sm" />
+                    ))}
+                  </div>
+                )}
 
                 <div className="relative mt-8">
                   <Link href={product.href} className="btn-primary w-full sm:w-auto">

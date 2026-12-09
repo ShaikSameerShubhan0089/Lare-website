@@ -1,19 +1,32 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { site } from "@/content/site";
+import { confirmed, parent, site } from "@/content/site";
+import { techOfferings } from "@/content/technologies";
+import { isRouteLive } from "@/content/availability";
 import { Logo } from "@/components/ui/Logo";
 import { Aurora } from "@/components/ui/Backdrops";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
-const columns = [
+const allColumns = [
   {
-    heading: "Services",
+    heading: "Technologies",
     links: [
-      { label: "Industry Training", href: "/services/training" },
-      { label: "Internships", href: "/services/internships" },
-      { label: "Recruitment", href: "/services/recruitment" },
-      { label: "Consulting", href: "/services/consulting" },
-      { label: "All services", href: "/services" },
+      ...techOfferings.slice(0, 4).map((o) => ({ label: o.name, href: o.href })),
+      { label: "All services", href: "/technologies" },
+      { label: "Portfolio", href: "/technologies/portfolio" },
+    ],
+  },
+  {
+    heading: "Cloud Solutions",
+    note: `${site.name}: A ${parent.name} company`,
+    links: [
+      { label: "Overview", href: "/cloud-solutions" },
+      { label: "Industry Training", href: "/cloud-solutions/services/training" },
+      { label: "Workshops", href: "/cloud-solutions/services/workshops" },
+      { label: "Internships", href: "/cloud-solutions/services/internships" },
+      { label: "Recruitment", href: "/cloud-solutions/services/recruitment" },
+      { label: "Programmes", href: "/cloud-solutions/programs" },
+      { label: "Events", href: "/cloud-solutions/events" },
     ],
   },
   {
@@ -21,28 +34,20 @@ const columns = [
     links: [
       { label: "LARE LMS", href: "/products/lare-lms" },
       { label: "LARE Drive", href: "/products/lare-drive" },
+      { label: "Vidya Verse", href: "/products/vidya-verse" },
+      { label: "Sarkari Quest", href: "/products/sarkari-quest" },
       { label: "Roadmap", href: "/products/roadmap" },
       { label: "Portals", href: "/portals" },
     ],
   },
   {
-    heading: "Programmes",
-    links: [
-      { label: "CITD Hyderabad", href: "/programs/citd-hyderabad" },
-      { label: "MSME RAMP", href: "/programs/msme-ramp" },
-      { label: "Skill development", href: "/programs/skill-development" },
-      { label: "Success stories", href: "/success-stories" },
-      { label: "Portfolio", href: "/portfolio" },
-    ],
-  },
-  {
-    heading: "Knowledge",
+    heading: "Insights",
     links: [
       { label: "Blog", href: "/knowledge/blog" },
       { label: "Case studies", href: "/knowledge/case-studies" },
+      { label: "Success stories", href: "/success-stories" },
       { label: "Downloads", href: "/knowledge/downloads" },
-      { label: "Events", href: "/events" },
-      { label: "Research", href: "/research" },
+      { label: "Research", href: "/technologies/research" },
     ],
   },
   {
@@ -58,12 +63,21 @@ const columns = [
   },
 ];
 
+const columns = allColumns
+  .map((col) => ({ ...col, links: col.links.filter((l) => isRouteLive(l.href)) }))
+  .filter((col) => col.links.length > 0);
+
+/** Each profile appears only once a real URL is in content/site.ts. */
 const social = [
-  { label: "LinkedIn", href: site.social.linkedin },
-  { label: "X", href: site.social.x },
-  { label: "YouTube", href: site.social.youtube },
-  { label: "Instagram", href: site.social.instagram },
-];
+  { label: "LinkedIn", href: confirmed(site.social.linkedin) },
+  { label: "X", href: confirmed(site.social.x) },
+  { label: "YouTube", href: confirmed(site.social.youtube) },
+  { label: "Instagram", href: confirmed(site.social.instagram) },
+].filter((s): s is { label: string; href: string } => !!s.href);
+
+// The subsidiary phone in content/site.ts is a placeholder, so it is not shown.
+const parentPhone = confirmed(parent.phone);
+const parentAddress = confirmed(parent.address);
 
 export function Footer() {
   return (
@@ -71,22 +85,22 @@ export function Footer() {
       <Aurora />
 
       <div className="container-grid relative">
-        {/* Promise line — the narrative spine, restated at the bottom of every page */}
+        {/* Closing line — the parent's work, restated at the bottom of every page */}
         <div className="border-b border-white/10 py-16 md:py-20">
           <p className="font-display text-[clamp(1.75rem,4.5vw,3.25rem)] font-bold leading-[1.15] tracking-tight">
-            <span className="text-fg-subtle">We prepare students. </span>
-            <span className="text-fg-muted">We empower institutions. </span>
-            <span className="text-gradient-gold">We enable employers.</span>
+            <span className="text-fg-muted">Software and engineering, </span>
+            <span className="text-gradient-gold">built to be run by your team.</span>
           </p>
         </div>
 
         {/* Link grid */}
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-3 lg:grid-cols-6">
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Logo variant="full" onInk width={120} />
-            <p className="mt-6 max-w-xs text-caption leading-relaxed text-fg-muted">
-              An industry-academia technology company. Platforms, programmes and
-              hiring infrastructure connecting Indian classrooms to Indian industry.
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-3 lg:grid-cols-5">
+          {/* Same text lockup as the header — the image logo carries the subsidiary's name */}
+          <div className="col-span-2 flex flex-col gap-5 md:col-span-3 md:flex-row md:items-center md:justify-between lg:col-span-5">
+            <Logo onInk />
+            <p className="max-w-md text-caption leading-relaxed text-fg-muted">
+              Software development and engineering services. Parent company of{" "}
+              {site.name}.
             </p>
           </div>
 
@@ -95,6 +109,9 @@ export function Footer() {
               <h2 className="mb-5 font-mono text-eyebrow uppercase text-gold-400/80">
                 {col.heading}
               </h2>
+              {"note" in col && col.note && (
+                <p className="-mt-2 mb-5 text-caption leading-snug text-fg-subtle">{col.note}</p>
+              )}
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
@@ -118,6 +135,38 @@ export function Footer() {
             <h2 className="mb-6 font-mono text-eyebrow uppercase text-gold-400/80">
               Get in touch
             </h2>
+
+            {/* Parent contact details render only once supplied (see content/site.ts) */}
+            {(parentPhone || parentAddress) && (
+              <div className="mb-8">
+                <p className="mb-3 text-sm font-medium text-fg">{parent.name}</p>
+                <ul className="space-y-4 text-sm">
+                  {parentPhone && (
+                    <li className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5">
+                        <Phone className="h-3.5 w-3.5 text-gold-400" strokeWidth={2} />
+                      </span>
+                      <a
+                        href={`tel:${parentPhone.replace(/\s/g, "")}`}
+                        className="pt-1.5 text-fg-muted transition-colors hover:text-white"
+                      >
+                        {parentPhone}
+                      </a>
+                    </li>
+                  )}
+                  {parentAddress && (
+                    <li className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5">
+                        <MapPin className="h-3.5 w-3.5 text-gold-400" strokeWidth={2} />
+                      </span>
+                      <span className="pt-1.5 text-fg-muted">{parentAddress}</span>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            )}
+
+            <p className="mb-3 text-sm font-medium text-fg">{site.name}</p>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5">
@@ -128,17 +177,6 @@ export function Footer() {
                   className="pt-1.5 text-fg-muted transition-colors hover:text-white"
                 >
                   {site.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5">
-                  <Phone className="h-3.5 w-3.5 text-gold-400" strokeWidth={2} />
-                </span>
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="pt-1.5 text-fg-muted transition-colors hover:text-white"
-                >
-                  {site.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -167,7 +205,7 @@ export function Footer() {
         {/* Legal bar */}
         <div className="flex flex-col gap-5 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-eyebrow uppercase text-fg-subtle">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {parent.legalName}
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <Link

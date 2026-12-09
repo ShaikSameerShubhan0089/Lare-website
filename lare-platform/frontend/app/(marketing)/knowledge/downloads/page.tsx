@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
+import { real } from "@/lib/placeholder";
 import { FileText, Lock } from "lucide-react";
-import { downloads } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visibleDownloads as downloads, downloadsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Downloads",
   description:
     "Company profile, product brochures, campus programme catalogue, government capability statement and media kit.",
-  alternates: { canonical: "/knowledge/downloads" },
-};
+  path: "/knowledge/downloads",
+});
 
 export default function DownloadsPage() {
+  if (!downloadsLive) notFound();
   return (
     <>
       <PageHero
@@ -48,7 +52,7 @@ export default function DownloadsPage() {
 
                   <h2 className="mt-5 font-display text-lg leading-snug">{doc.title}</h2>
                   <p className="mt-1 font-mono text-eyebrow uppercase text-fg-muted">
-                    {doc.kind} · {doc.format} · {doc.size}
+                    {[doc.kind, doc.format, real(doc.size)].filter(Boolean).join(" · ")}
                   </p>
                   <p className="prose-editorial mt-3 flex-1 text-caption">{doc.body}</p>
 

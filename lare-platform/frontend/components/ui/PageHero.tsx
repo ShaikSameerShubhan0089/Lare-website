@@ -1,8 +1,9 @@
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Parallax, Reveal, RevealWords } from "./Reveal";
+import { Parallax, RevealWords } from "./Reveal";
 import { Aurora, GradientMesh } from "./Backdrops";
 
 export type Crumb = { label: string; href?: string };
@@ -34,6 +35,8 @@ export function PageHero({
   const dark = tone === "dark";
 
   return (
+    <>
+      {crumbs.length > 0 && <BreadcrumbJsonLd crumbs={crumbs} />}
     <header
       className={cn(
         "relative isolate overflow-hidden border-b border-hairline",
@@ -79,9 +82,9 @@ export function PageHero({
           </nav>
         )}
 
-        <Reveal variant="blur">
+        <div className="hero-in">
           <p className="section-index mb-7">{eyebrow}</p>
-        </Reveal>
+        </div>
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-7">
@@ -94,14 +97,14 @@ export function PageHero({
             </h1>
 
             {actions && (
-              <Reveal delay={0.35} className="mt-10 flex flex-wrap gap-4">
+              <div className="hero-in mt-10 flex flex-wrap gap-4" style={{ animationDelay: "0.35s" }}>
                 {actions}
-              </Reveal>
+              </div>
             )}
           </div>
 
           {(intro || aside) && (
-            <Reveal delay={0.2} variant="right" className="md:col-span-5 md:pt-3">
+            <div className="hero-in md:col-span-5 md:pt-3" style={{ animationDelay: "0.2s" }}>
               {intro && <p className="text-lead text-pretty text-fg-muted">{intro}</p>}
               {/* Small parallax offset only on the aside — moving body copy would
                   hurt readability, moving a stat panel reads as depth. */}
@@ -110,10 +113,11 @@ export function PageHero({
                   {aside}
                 </Parallax>
               )}
-            </Reveal>
+            </div>
           )}
         </div>
       </div>
     </header>
+    </>
   );
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
+import { real } from "@/lib/placeholder";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { posts, getPost } from "@/content/knowledge";
+import { visiblePosts as posts, getVisiblePost as getPost } from "@/content/availability";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,6 +12,9 @@ import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Only publishable posts get a page. */
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -20,17 +25,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return { title: "Article not found" };
 
-  return {
-    title: post.title,
-    description: post.standfirst,
-    alternates: { canonical: `/knowledge/blog/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.standfirst,
-      publishedTime: post.date,
-    },
-  };
+  const meta = pageMeta({ title: post.title, description: post.standfirst, path: `/knowledge/blog/${post.slug}` });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date } };
 }
 
 export default async function PostPage({ params }: Params) {
@@ -73,10 +69,12 @@ export default async function PostPage({ params }: Params) {
               <dt className="font-mono text-eyebrow uppercase text-fg-muted">Published</dt>
               <dd className="text-caption">{formatDate(post.date)}</dd>
             </div>
-            <div className="flex justify-between gap-4 py-3">
-              <dt className="font-mono text-eyebrow uppercase text-fg-muted">Author</dt>
-              <dd className="text-caption">{post.author}</dd>
-            </div>
+            {real(post.author) && (
+              <div className="flex justify-between gap-4 py-3">
+                <dt className="font-mono text-eyebrow uppercase text-fg-muted">Author</dt>
+                <dd className="text-caption">{post.author}</dd>
+              </div>
+            )}
             <div className="flex justify-between gap-4 py-3">
               <dt className="font-mono text-eyebrow uppercase text-fg-muted">Reading time</dt>
               <dd className="text-caption">{post.readingTime}</dd>
@@ -104,7 +102,7 @@ export default async function PostPage({ params }: Params) {
               ))}
 
               <p className="mt-12 border-t border-hairline pt-6 font-mono text-eyebrow uppercase text-fg-muted">
-                {post.author} · {formatDate(post.date)}
+                {[real(post.author), formatDate(post.date)].filter(Boolean).join(" · ")}
               </p>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import logging
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -9,27 +10,48 @@ from email_utils import send_event_confirmation
 from models import EventRegistration
 from schemas import EventRegistrationIn, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/events", tags=["Events"])
 logger = logging.getLogger(__name__)
 
-# Seat caps live with the event content in the frontend registry. Mirrored here so
-# the backend can refuse an over-subscription rather than trusting the client.
+# Events open for registration: slug -> (seat cap, last day of the event).
+# Mirrors the events the website publishes (verified in frontend/content/
+# knowledge.ts). Every listed event is sample content today, so this is empty
+# and every registration is refused. Add an entry (and deploy the backend) when
+# a real event is published. Registration closes automatically after the last
+# day, India time.
 # TODO: move to a database table once events are managed through an admin UI.
-EVENT_CAPACITY = {
-    "applied-ai-bootcamp-aug-2026": 40,
-    "lare-campus-hackathon-2026": 240,
-    "fdp-cloud-devops-oct-2026": 30,
-    "placement-readiness-seminar-2026": 500,
-    "interview-skills-workshop-2026": 80,
-}
+OPEN_EVENTS: dict[str, tuple[int, date]] = {}
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+# Kept for the seats endpoint.
+EVENT_CAPACITY = {slug: cap for slug, (cap, _) in OPEN_EVENTS.items()}
 
 
-@router.post("/register", response_model=Ok)
+def _registration_closed_reason(slug: str) -> str | None:
+    event = OPEN_EVENTS.get(slug)
+    if event is None:
+        return "Registration is not open for this event."
+    _, last_day = event
+    if datetime.now(IST).date() > last_day:
+        return "This event has finished, so registration is closed."
+    return None
+
+
+@router.post("/register", dependencies=[Depends(rate_limit("events_register", 5, 600))], response_model=Ok)
 def register(
     payload: EventRegistrationIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
+    closed = _registration_closed_reason(payload.event_slug)
+    if closed:
+        raise HTTPException(status_code=410, detail=closed)
+
     email = payload.email.lower()
 
     duplicate = (

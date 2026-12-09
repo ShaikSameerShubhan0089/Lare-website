@@ -1,29 +1,35 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { posts, caseStudies, downloads, events } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visiblePosts as posts, visibleDownloads as downloads, visibleEvents as events, knowledgeLive } from "@/content/availability";
+import { visibleStories, isRouteLive } from "@/content/availability";
+import { postsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Knowledge Center",
   description:
     "Blog, case studies, downloads, events and research — everything LARE has written down.",
-  alternates: { canonical: "/knowledge" },
-};
+  path: "/knowledge",
+});
 
 export default function KnowledgePage() {
-  const sections = [
+  if (!knowledgeLive) notFound();
+  const allSections = [
     { href: "/knowledge/blog", title: "Blog", count: `${posts.length} articles`, body: "Practitioner notes on skilling, hiring and building software for hard conditions." },
-    { href: "/knowledge/case-studies", title: "Case studies", count: `${caseStudies.length} studies`, body: "What we did on specific engagements, and what it produced." },
+    { href: "/knowledge/case-studies", title: "Case studies", count: `${visibleStories.length} studies`, body: "What we did on specific engagements, and what it produced." },
     { href: "/knowledge/downloads", title: "Downloads", count: `${downloads.length} files`, body: "Company profile, product brochures, capability statement and media kit." },
-    { href: "/events", title: "Events", count: `${events.length} upcoming`, body: "Bootcamps, hackathons, workshops, seminars and faculty development." },
-    { href: "/research", title: "Research", count: "5 areas", body: "Applied work on assessment integrity, grounded AI and readiness modelling." },
+    { href: "/cloud-solutions/events", title: "Events", count: `${events.length} upcoming`, body: "Bootcamps, hackathons, workshops, seminars and faculty development." },
+    { href: "/technologies/research", title: "Research", count: "5 areas", body: "Applied work on assessment integrity, grounded AI and readiness modelling." },
     { href: "/success-stories", title: "Success stories", count: "Outcomes", body: "Results across students, institutions, employers and government programmes." },
   ];
+  const sections = allSections.filter((s) => isRouteLive(s.href));
 
   return (
     <>

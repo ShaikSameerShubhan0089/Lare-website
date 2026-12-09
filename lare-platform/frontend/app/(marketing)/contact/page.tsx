@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
+import { real } from "@/lib/placeholder";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
 import { PageHero } from "@/components/ui/PageHero";
@@ -7,54 +11,43 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Talk to LARE about training, platforms, recruitment, consulting or a government programme. Enquiries route to the person who handles them.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = metaFor("/contact");
 
 const departments = [
   {
     name: "Sales & partnerships",
     body: "Platforms, training programmes, recruitment engagements and consulting.",
     email: site.email,
-    sla: "One working day",
   },
   {
     name: "Institutions",
     body: "Colleges, universities and polytechnics — deployments, campus programmes and placement support.",
     email: site.email,
-    sla: "One working day",
   },
   {
     name: "Government & tenders",
     body: "Departmental programmes, GeM listings, tender documents and eligibility questions.",
     email: site.email,
-    sla: "Within a week for eligibility",
   },
   {
     name: "Support",
     body: "Existing LARE LMS and LARE Drive customers. Drive-day issues escalate immediately.",
     email: site.email,
-    sla: "Same day",
   },
   {
     name: "Careers",
     body: "Applications, internship enquiries and questions about open roles.",
     email: site.email,
-    sla: "Two weeks for applications",
   },
   {
     name: "Media",
     body: "Press enquiries, interview requests and the media kit.",
     email: site.email,
-    sla: "Two working days",
   },
 ];
 
 const quickActions = [
-  { intent: "demo" as const, title: "Book a demo", body: "Thirty minutes in a working environment with your own scenario." },
+  { intent: "demo" as const, title: "Book a demo", body: "A walkthrough of the platform you're interested in." },
   { intent: "callback" as const, title: "Request a callback", body: "Tell us when suits and roughly what it's about." },
   { intent: "proposal" as const, title: "Request a proposal", body: "Scope, timeline and indicative cost — including what we'd advise against." },
   { intent: "meeting" as const, title: "Schedule a meeting", body: "Pick a rough window and we'll confirm a slot." },
@@ -79,15 +72,17 @@ export default function ContactPage() {
                 {site.email}
               </a>
             </li>
-            <li className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
-              <a
-                href={`tel:${site.phone.replace(/\s/g, "")}`}
-                className="text-sm transition-colors hover:text-accent"
-              >
-                {site.phone}
-              </a>
-            </li>
+            {real(site.phone) && (
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
+                <a
+                  href={`tel:${site.phone.replace(/\s/g, "")}`}
+                  className="text-sm transition-colors hover:text-accent"
+                >
+                  {site.phone}
+                </a>
+              </li>
+            )}
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
               <span className="text-sm text-fg-muted">
@@ -115,12 +110,8 @@ export default function ContactPage() {
               <div className="divide-y divide-hairline border-y border-hairline">
                 {departments.map((dept) => (
                   <div key={dept.name} className="py-5">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="text-base font-medium">{dept.name}</h3>
-                      <span className="shrink-0 font-mono text-eyebrow uppercase text-fg-muted">
-                        {dept.sla}
-                      </span>
-                    </div>
+                    {/* Response times removed — no source for them */}
+                    <h3 className="text-base font-medium">{dept.name}</h3>
                     <p className="mt-1.5 text-caption text-fg-muted">{dept.body}</p>
                   </div>
                 ))}
@@ -173,18 +164,16 @@ export default function ContactPage() {
             <p className="section-index mb-6">04 — Where we are</p>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <h2 className="text-display-3">Hyderabad.</h2>
+                <h2 className="text-display-3">Guntur.</h2>
                 <p className="mt-5 text-lead text-fg-muted">
-                  Our delivery teams travel to campuses and client sites across
-                  South India, so if meeting in person is easier, ask — we may
-                  already be near you.
+                  The registered address of {site.name}. Parent-company contact
+                  details will be added here once confirmed.
                 </p>
 
                 <address className="mt-8 space-y-1 border-t border-hairline pt-6 not-italic text-sm text-fg-muted">
                   <p className="font-medium text-fg">{site.name}</p>
                   <p>{site.address.line1}</p>
                   <p>{site.address.line2}</p>
-                  {/* TODO-CONTENT: replace with the full registered address */}
                 </address>
               </div>
 
@@ -192,10 +181,9 @@ export default function ContactPage() {
                 {/*
                   Map is a link rather than an embedded iframe: an embed loads
                   third-party trackers on every page view and costs ~300kb.
-                  TODO-CONTENT: swap the query for the real address.
                 */}
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Hyderabad+Telangana"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address.line1}, ${site.address.line2}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block border border-hairline p-8 transition-colors hover:border-accent"
@@ -219,6 +207,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+      <RelatedLinks links={related["/contact"]} />
     </>
   );
 }

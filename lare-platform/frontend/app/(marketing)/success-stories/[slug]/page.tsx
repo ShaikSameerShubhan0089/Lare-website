@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { caseStudies, getCaseStudy } from "@/content/knowledge";
+import { visibleStories, getVisibleStory } from "@/content/availability";
+import { companyName } from "@/content/group";
+import { needsLabel, shown } from "@/lib/verified";
+import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,28 +15,30 @@ import { CTABand } from "@/components/ui/CTABand";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/** Only publishable stories get a page; any other slug 404s. */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  return visibleStories.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
+  const study = getVisibleStory(slug);
   if (!study) return { title: "Case study not found" };
 
-  return {
-    title: study.title,
-    description: study.challenge,
-    alternates: { canonical: `/success-stories/${study.slug}` },
-  };
+  return pageMeta({ title: study.title, description: study.challenge, path: `/success-stories/${study.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: Params) {
   const { slug } = await params;
-  const study = getCaseStudy(slug);
+  const study = getVisibleStory(slug);
   if (!study) notFound();
 
-  const others = caseStudies.filter((c) => c.slug !== study.slug).slice(0, 3);
+  const others = visibleStories.filter((c) => c.slug !== study.slug).slice(0, 3);
+  const results = shown(study.results);
+  const quote = study.quote && !study.quote.hold ? study.quote : undefined;
+  const hasResults = results.length > 0 || !!quote;
 
   return (
     <>
@@ -47,6 +53,7 @@ export default async function CaseStudyPage({ params }: Params) {
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
             {[
+              ["Company", companyName(study.company)],
               ["Client", study.client],
               ["Sector", study.sector],
               ["Service", study.service],
@@ -60,6 +67,13 @@ export default async function CaseStudyPage({ params }: Params) {
           </dl>
         }
       />
+
+      {/* Development builds only — production never reaches an unverified story. */}
+      {needsLabel(study) && (
+        <div className="container-grid pt-6">
+          <UnverifiedBadge item={study} />
+        </div>
+      )}
 
       <section className="section">
         <div className="container-grid">
@@ -79,6 +93,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
       </section>
 
+      {hasResults && (
       <section className="surface-dark noise">
         <div className="container-grid py-20 md:py-section">
           <Reveal className="mb-12">
@@ -87,31 +102,33 @@ export default async function CaseStudyPage({ params }: Params) {
           </Reveal>
 
           <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {study.results.map((r) => (
+            {results.map((r) => (
               <StatCounter key={r.label} {...r} />
             ))}
           </div>
 
-          {study.quote && (
+          {quote && (
             <Reveal className="mt-16">
               <figure className="border-t border-hairline pt-10">
                 <blockquote>
                   <p className="max-w-3xl font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-snug text-balance">
-                    &ldquo;{study.quote.text}&rdquo;
+                    &ldquo;{quote.text}&rdquo;
                   </p>
                 </blockquote>
                 <figcaption className="mt-6 font-mono text-eyebrow uppercase text-fg-muted">
-                  {study.quote.attribution}
+                  {quote.attribution}
                 </figcaption>
               </figure>
             </Reveal>
           )}
         </div>
       </section>
+      )}
 
+      {others.length > 0 && (
       <section className="section">
         <div className="container-grid">
-          <p className="section-index mb-8">03 — More case studies</p>
+          <p className="section-index mb-8">{hasResults ? "03" : "02"} — More case studies</p>
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-3">
             {others.map((other) => (
               <Link
@@ -120,6 +137,9 @@ export default async function CaseStudyPage({ params }: Params) {
                 className="group bg-surface p-7 transition-colors hover:bg-canvas"
               >
                 <span className="badge">{other.service}</span>
+                <span className="mt-3 block font-mono text-eyebrow uppercase text-fg-muted">
+                  {companyName(other.company)}
+                </span>
                 <h3 className="mt-4 font-display text-lg leading-snug transition-colors group-hover:text-accent">
                   {other.title}
                 </h3>
@@ -133,6 +153,7 @@ export default async function CaseStudyPage({ params }: Params) {
           </div>
         </div>
       </section>
+      )}
 
       <CTABand
         title="Facing something similar?"

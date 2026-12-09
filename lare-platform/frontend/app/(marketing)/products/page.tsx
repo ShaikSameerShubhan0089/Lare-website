@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
+import { real } from "@/lib/placeholder";
+import { shown } from "@/lib/verified";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { products, roadmap } from "@/content/products";
@@ -9,12 +14,7 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "LARE LMS and LARE Drive — learning infrastructure and hiring infrastructure, both in production across 68 institutions.",
-  alternates: { canonical: "/products" },
-};
+export const metadata: Metadata = metaFor("/products");
 
 /** Comparison matrix. `true` = included, `false` = not applicable to that platform. */
 const comparison: { capability: string; lms: boolean; drive: boolean }[] = [
@@ -23,7 +23,7 @@ const comparison: { capability: string; lms: boolean; drive: boolean }[] = [
   { capability: "Continuous assessment", lms: true, drive: false },
   { capability: "Placement readiness scoring", lms: true, drive: false },
   { capability: "AI mentor (grounded)", lms: true, drive: false },
-  { capability: "Verifiable certificates", lms: true, drive: false },
+  // HIDDEN until confirmed (certificate claim): { capability: "Verifiable certificates", lms: true, drive: false },
   { capability: "Drive orchestration", lms: false, drive: true },
   { capability: "AI question generation", lms: false, drive: true },
   { capability: "Real code execution", lms: true, drive: true },
@@ -60,7 +60,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products"
         title="Software we run before we sell."
-        intro="Two platforms, both in production. They exist because the alternatives could not model an Indian academic calendar or survive a campus network — and we needed them for our own delivery first."
+        intro="Two platforms, both in production. They exist because the alternatives could not model an Indian academic calendar or survive a campus network."
         crumbs={[{ label: "Products" }]}
         actions={
           <>
@@ -106,7 +106,7 @@ export default function ProductsPage() {
 
                       <div className="mt-8 flex flex-wrap gap-3">
                         <Link href={product.href} className="btn-primary">
-                          Explore
+                          Explore {product.name}
                           <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                         </Link>
                         <LeadDialogTrigger
@@ -122,7 +122,7 @@ export default function ProductsPage() {
                       <p className="prose-editorial">{product.intro}</p>
 
                       <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
-                        {product.features.slice(0, 6).map((f) => (
+                        {product.features.filter((f) => !f.hold).slice(0, 6).map((f) => (
                           <li key={f.name} className="flex items-start gap-3">
                             <Check
                               className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"
@@ -134,11 +134,13 @@ export default function ProductsPage() {
                         ))}
                       </ul>
 
-                      <div className="mt-9 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
-                        {product.stats.map((s) => (
-                          <StatCounter key={s.label} {...s} note={undefined} />
-                        ))}
-                      </div>
+                      {shown(product.stats).length > 0 && (
+                        <div className="mt-9 grid grid-cols-2 gap-8 border-t border-hairline pt-7 sm:grid-cols-4">
+                          {shown(product.stats).map((s) => (
+                            <StatCounter key={s.label} {...s} note={undefined} />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -305,7 +307,7 @@ export default function ProductsPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="badge">{item.status}</span>
                   <span className="font-mono text-eyebrow uppercase text-fg-muted">
-                    {item.eta}
+                    {real(item.eta)}
                   </span>
                 </div>
                 <h3 className="mt-4 font-display text-lg">{item.name}</h3>
@@ -319,6 +321,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      <RelatedLinks links={related["/products"]} />
       <CTABand />
     </>
   );

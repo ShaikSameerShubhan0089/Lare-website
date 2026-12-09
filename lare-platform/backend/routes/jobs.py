@@ -21,10 +21,20 @@ from email_utils import send_application_emails
 from models import ApplicantProfile, JobApplication, JobPosting, User
 from schemas import ApplicationOut, JobPostingOut, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/jobs", tags=["Jobs"])
 logger = logging.getLogger(__name__)
 
 VALID_STATUSES = {"submitted", "reviewing", "shortlisted", "rejected", "hired"}
+
+# Roles open for applications. Mirrors the jobs the website publishes — those
+# marked verified with a confirmed company in frontend/content/careers.ts. Every
+# listed role is sample content today, so the set is empty: the API lists no
+# roles and refuses applications to any specific role. Add a slug here (and
+# deploy the backend) when a real role is published.
+# TODO: replace with a column on job_postings once roles are managed in an admin UI.
+OPEN_JOB_SLUGS: set[str] = set()
 
 
 # ── Public ───────────────────────────────────────────────────────────────────
@@ -34,7 +44,7 @@ VALID_STATUSES = {"submitted", "reviewing", "shortlisted", "rejected", "hired"}
 def list_jobs(db: Session = Depends(get_db)):
     return (
         db.query(JobPosting)
-        .filter(JobPosting.is_active.is_(True))
+        .filter(JobPosting.is_active.is_(True), JobPosting.slug.in_(OPEN_JOB_SLUGS))
         .order_by(JobPosting.created_at.desc())
         .all()
     )
@@ -49,7 +59,7 @@ def list_jobs(db: Session = Depends(get_db)):
 # ── Authenticated: submit an application ─────────────────────────────────────
 
 
-@router.post("/apply", response_model=Ok)
+@router.post("/apply", dependencies=[Depends(rate_limit("jobs_apply", 5, 600))], response_model=Ok)
 async def apply(
     background: BackgroundTasks,
     # Location
@@ -81,6 +91,7 @@ async def apply(
     # Application
     cover_letter: Optional[str] = Form(None),
     job_id: Optional[UUID] = Form(None),
+    job_slug: Optional[str] = Form(None),
     # File
     resume: UploadFile = File(...),
     # Auth
@@ -97,6 +108,20 @@ async def apply(
     if not content.startswith(b"%PDF"):
         # A .pdf extension proves nothing; check the magic bytes.
         raise HTTPException(status_code=400, detail="That file isn't a valid PDF.")
+
+    # ── Only roles that are actually open ────────────────────────────────────
+    # Applying to a specific role requires it to be active AND published
+    # (OPEN_JOB_SLUGS). General applications (no role) are unaffected.
+    if job_id is not None or job_slug:
+        q = db.query(JobPosting)
+        target = (
+            q.filter(JobPosting.id == job_id).first()
+            if job_id is not None
+            else q.filter(JobPosting.slug == job_slug).first()
+        )
+        if not target or not target.is_active or target.slug not in OPEN_JOB_SLUGS:
+            raise HTTPException(status_code=410, detail="This role is not open for applications.")
+        job_id = target.id
 
     # ── Reject duplicates before writing the file ────────────────────────────
     duplicate = (
@@ -295,7 +320,11 @@ def update_application(
 def get_job(slug: str, db: Session = Depends(get_db)):
     job = (
         db.query(JobPosting)
-        .filter(JobPosting.slug == slug, JobPosting.is_active.is_(True))
+        .filter(
+            JobPosting.slug == slug,
+            JobPosting.is_active.is_(True),
+            JobPosting.slug.in_(OPEN_JOB_SLUGS),
+        )
         .first()
     )
     if not job:

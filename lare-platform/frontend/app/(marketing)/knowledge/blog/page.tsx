@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { posts } from "@/content/knowledge";
+import { notFound } from "next/navigation";
+import { visiblePosts as posts, postsLive } from "@/content/availability";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 import { formatDate } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Blog",
   description:
     "Practitioner notes on skilling, campus hiring, educational AI and building software for unreliable networks.",
-  alternates: { canonical: "/knowledge/blog" },
-};
+  path: "/knowledge/blog",
+});
 
 export default function BlogPage() {
+  if (!postsLive) notFound();
   const [lead, ...rest] = posts;
 
   return (

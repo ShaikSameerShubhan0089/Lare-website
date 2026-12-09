@@ -1,18 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import { PrivacyNote } from "./FormExtras";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Loader2, Upload } from "lucide-react";
 import { InlineError, LoadingState, SuccessState } from "@/components/ui/States";
 import { useAuth } from "@/context/AuthContext";
-import { jobs } from "@/content/careers";
-import { API_BASE, cn } from "@/lib/utils";
+import type { Job } from "@/content/careers";
+
+/** Only what the form shows; the page passes open roles, already gated on the server. */
+export type ApplyJob = Pick<Job, "slug" | "title" | "department" | "location">;
+import { API_BASE, apiErrorMessage, cn } from "@/lib/utils";
 
 const STEPS = ["Personal", "Education", "Experience", "Application"] as const;
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 
-export function ApplyForm() {
+export function ApplyForm({ jobs }: { jobs: ApplyJob[] }) {
   const { user, token, isLoading } = useAuth();
   const searchParams = useSearchParams();
   const jobSlug = searchParams.get("job");
@@ -117,7 +121,9 @@ export function ApplyForm() {
     const fd = new FormData(e.currentTarget);
     fd.set("is_fresher", String(isFresher));
     fd.set("resume", resume);
-    if (targetJob) fd.set("job_id", String(jobs.indexOf(targetJob) + 1));
+    // The API looks the role up by slug. (Previously this sent the list position
+    // as job_id, which the API rejected because it expects a UUID.)
+    if (targetJob) fd.set("job_slug", targetJob.slug);
 
     // Strip empty optional fields so FastAPI doesn't coerce "" into a number.
     for (const [key, value] of Array.from(fd.entries())) {
@@ -131,7 +137,7 @@ export function ApplyForm() {
         body: fd,
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.detail ?? "Submission failed.");
+      if (!res.ok) throw new Error(apiErrorMessage(data, "Submission failed."));
       setState("sent");
     } catch (err) {
       setState("idle");
@@ -380,6 +386,10 @@ export function ApplyForm() {
             </button>
           )}
         </div>
+        <PrivacyNote
+          purpose="assess your application. Your résumé is stored privately and is never publicly accessible"
+          className="mt-6"
+        />
       </form>
     </div>
   );

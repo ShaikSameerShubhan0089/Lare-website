@@ -1,9 +1,21 @@
+import { courses, courseFormatLabel } from "./cloud-solutions";
+import { techOfferings } from "./technologies";
 import { services } from "./services";
 import { products, roadmap } from "./products";
 import { programs } from "./programs";
-import { posts, caseStudies, events, downloads } from "./knowledge";
-import { jobs } from "./careers";
-import { portfolio, leadership, milestones } from "./company";
+
+import {
+  visibleStories,
+  visibleProjects,
+  visiblePosts as posts,
+  visibleEvents as events,
+  visibleDownloads as downloads,
+  visibleJobs as jobs,
+  visibleMilestones as milestones,
+  isRouteLive,
+} from "./availability";
+
+import { leadership } from "./company";
 import { portals } from "./site";
 
 export type SearchDoc = {
@@ -18,24 +30,26 @@ export type SearchDoc = {
  * computed once at build time and shipped as a constant — no runtime cost, and
  * no separate index file to keep in sync.
  */
-export const searchIndex: SearchDoc[] = [
+const allDocs: SearchDoc[] = [
   // Static pages
-  { title: "Home", href: "/", section: "Pages", body: "LARE Cloud Solutions industry academia technology company students institutions employers" },
+  { title: "Home", href: "/", section: "Pages", body: "Lare Consulting and Technologies software development engineering applied AI cloud automation data group LARE Cloud Solutions" },
   { title: "About LARE", href: "/about", section: "Company", body: "Company story vision mission values why we exist how we work" },
   { title: "Leadership", href: "/about/leadership", section: "Company", body: "Leadership team executives founders management" },
   { title: "Milestones", href: "/about/milestones", section: "Company", body: "Company journey timeline history growth" },
   { title: "Gallery", href: "/about/gallery", section: "Company", body: "Photographs programmes campuses events delivery" },
   { title: "Media & Press", href: "/about/media", section: "Company", body: "Press coverage media kit boilerplate press enquiries" },
-  { title: "Services", href: "/services", section: "Services", body: "Training internships recruitment consulting capabilities" },
+  { title: "Technologies", href: "/technologies", section: "Technologies", body: "Lare Consulting and Technologies software development engineering applied AI cloud automation data analytics digital transformation government projects consulting process" },
+  { title: "LARE Cloud Solutions", href: "/cloud-solutions", section: "Cloud Solutions", body: "Industry academia training internships recruitment colleges students institutions employers" },
+  { title: "Cloud Solutions services", href: "/cloud-solutions/services", section: "Cloud Solutions", body: "Training internships recruitment capabilities" },
   { title: "Products", href: "/products", section: "Products", body: "LARE LMS LARE Drive platforms compare pricing integrations security" },
   { title: "Product roadmap", href: "/products/roadmap", section: "Products", body: "Future products coming soon in development" },
-  { title: "Government & Institutional Programmes", href: "/programs", section: "Programmes", body: "Government institutional programmes collaborations public sector" },
+  { title: "Government & Institutional Programmes", href: "/cloud-solutions/programs", section: "Programmes", body: "Government institutional programmes collaborations public sector" },
   { title: "Success stories", href: "/success-stories", section: "Outcomes", body: "Students colleges companies government outcomes results metrics" },
-  { title: "Portfolio", href: "/portfolio", section: "Outcomes", body: "Projects AI government ERP LMS healthcare recruitment automation web mobile cloud" },
+  { title: "Portfolio", href: "/technologies/portfolio", section: "Outcomes", body: "Projects AI government ERP LMS healthcare recruitment automation web mobile cloud" },
   { title: "Partners", href: "/partners", section: "Company", body: "Educational institutions government bodies industry associations technology partners" },
   { title: "Careers", href: "/careers", section: "Careers", body: "Open positions culture benefits life at LARE internships apply" },
-  { title: "Events", href: "/events", section: "Events", body: "Training programmes hackathons seminars workshops bootcamps FDP" },
-  { title: "Research & Innovation", href: "/research", section: "Knowledge", body: "AI machine learning publications white papers innovation lab" },
+  { title: "Events", href: "/cloud-solutions/events", section: "Events", body: "Training programmes hackathons seminars workshops bootcamps FDP" },
+  { title: "Research & Innovation", href: "/technologies/research", section: "Knowledge", body: "AI machine learning publications white papers innovation lab" },
   { title: "Knowledge Center", href: "/knowledge", section: "Knowledge", body: "Blogs case studies research news documentation downloads media kit" },
   { title: "Blog", href: "/knowledge/blog", section: "Knowledge", body: "Articles practitioner notes skilling hiring engineering" },
   { title: "Case studies", href: "/knowledge/case-studies", section: "Knowledge", body: "Client work outcomes evidence results" },
@@ -48,6 +62,18 @@ export const searchIndex: SearchDoc[] = [
   { title: "Terms of Service", href: "/legal/terms", section: "Legal", body: "Terms conditions service agreement" },
 
   // Generated from the registry
+  ...courses.map((c) => ({
+    title: c.name,
+    href: "/cloud-solutions/services/training#courses",
+    section: "Courses",
+    body: `${c.area} course LARE Cloud Solutions training ${courseFormatLabel}`,
+  })),
+  ...techOfferings.map((o) => ({
+    title: o.name,
+    href: o.href,
+    section: "Technologies",
+    body: `${o.summary} ${o.detail}`,
+  })),
   ...services.map((s) => ({
     title: s.name,
     href: s.href,
@@ -66,10 +92,10 @@ export const searchIndex: SearchDoc[] = [
     title: p.name,
     href: p.href,
     section: "Products",
-    body: `${p.tagline} ${p.intro} ${p.features.map((f) => `${f.name} ${f.body}`).join(" ")}`,
+    body: `${p.tagline} ${p.intro} ${p.features.filter((f) => !f.hold).map((f) => `${f.name} ${f.body}`).join(" ")}`,
   })),
   ...products.flatMap((p) =>
-    p.features.map((f) => ({
+    p.features.filter((f) => !f.hold).map((f) => ({
       title: f.name,
       href: p.href,
       section: `Products · ${p.name}`,
@@ -94,7 +120,7 @@ export const searchIndex: SearchDoc[] = [
     section: "Blog",
     body: `${p.standfirst} ${p.category}`,
   })),
-  ...caseStudies.map((c) => ({
+  ...visibleStories.map((c) => ({
     title: c.title,
     href: `/success-stories/${c.slug}`,
     section: "Case studies",
@@ -102,7 +128,7 @@ export const searchIndex: SearchDoc[] = [
   })),
   ...events.map((e) => ({
     title: e.title,
-    href: `/events/${e.slug}`,
+    href: `/cloud-solutions/events/${e.slug}`,
     section: "Events",
     body: `${e.type} ${e.location} ${e.audience} ${e.summary}`,
   })),
@@ -118,9 +144,9 @@ export const searchIndex: SearchDoc[] = [
     section: "Downloads",
     body: `${d.kind} ${d.format} ${d.body}`,
   })),
-  ...portfolio.map((p) => ({
+  ...visibleProjects.map((p) => ({
     title: p.title,
-    href: "/portfolio",
+    href: "/technologies/portfolio",
     section: "Portfolio",
     body: `${p.category} ${p.sector} ${p.body} ${p.stack.join(" ")}`,
   })),
@@ -144,33 +170,8 @@ export const searchIndex: SearchDoc[] = [
   })),
 ];
 
-/**
- * Token-AND scoring: a document must contain every token, ranked by where the
- * match lands. Good enough for ~150 docs and avoids shipping a fuzzy-search
- * library for a site this size.
- */
-export function searchContent(query: string, limit = 12): SearchDoc[] {
-  const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
+/** Search never surfaces a withdrawn page or an unverified item. */
+export const searchIndex: SearchDoc[] = allDocs.filter((d) => isRouteLive(d.href));
 
-  const scored = searchIndex
-    .map((doc) => {
-      const title = doc.title.toLowerCase();
-      const section = doc.section.toLowerCase();
-      const body = doc.body.toLowerCase();
-
-      let score = 0;
-      for (const t of tokens) {
-        if (title.startsWith(t)) score += 12;
-        else if (title.includes(t)) score += 8;
-        else if (section.includes(t)) score += 3;
-        else if (body.includes(t)) score += 1;
-        else return null; // every token must appear somewhere
-      }
-      return { doc, score };
-    })
-    .filter((r): r is { doc: SearchDoc; score: number } => r !== null)
-    .sort((a, b) => b.score - a.score);
-
-  return scored.slice(0, limit).map((r) => r.doc);
-}
+// Ranking lives in lib/search.ts; clients fetch this index as /search-index.json
+// (app/search-index.json/route.ts) rather than importing this module.

@@ -1,4 +1,9 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
+import { downloadAvailable } from "@/content/availability";
+import { real } from "@/lib/placeholder";
+import { shown } from "@/lib/verified";
 import { ArrowRight, Check } from "lucide-react";
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -34,6 +39,7 @@ export function ProductPageTemplate({ product }: { product: Product }) {
    */
   let sectionNo = 0;
   const next = () => ++sectionNo;
+  const stats = shown(product.stats);
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -57,20 +63,25 @@ export function ProductPageTemplate({ product }: { product: Product }) {
                 </>
               }
             />
-            <LeadDialogTrigger
-              intent="brochure"
-              className="btn-secondary"
-              context={`${product.slug}-brochure`}
-              label="Download brochure"
-            />
+            {/* Only when the brochure itself is publishable (none are yet) */}
+            {downloadAvailable(`${product.slug}-brochure`) && (
+              <LeadDialogTrigger
+                intent="brochure"
+                className="btn-secondary"
+                context={`${product.slug}-brochure`}
+                label="Download brochure"
+              />
+            )}
           </>
         }
         aside={
-          <div className="glass grid grid-cols-2 gap-6 rounded-2xl p-6">
-            {product.stats.slice(0, 2).map((s) => (
-              <StatCounter key={s.label} {...s} size="sm" />
-            ))}
-          </div>
+          stats.length > 0 ? (
+            <div className="glass grid grid-cols-2 gap-6 rounded-2xl p-6">
+              {stats.slice(0, 2).map((s) => (
+                <StatCounter key={s.label} {...s} size="sm" />
+              ))}
+            </div>
+          ) : undefined
         }
       />
 
@@ -122,11 +133,11 @@ export function ProductPageTemplate({ product }: { product: Product }) {
           index={next()}
           label="Capabilities"
           title="What's in it."
-          intro={`${product.features.length} capabilities, each of which exists because something specific went wrong without it.`}
+          intro={`${product.features.filter((f) => !f.hold).length} capabilities, each of which exists because something specific went wrong without it.`}
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {product.features.map((feature, i) => (
+          {product.features.filter((f) => !f.hold).map((feature, i) => (
             <Reveal key={feature.name} delay={Math.min(i, 8) * 0.05} variant="scale">
               <article className="glass glass-hover h-full rounded-2xl p-7">
                 <span
@@ -201,7 +212,7 @@ export function ProductPageTemplate({ product }: { product: Product }) {
         />
 
         <ol className="grid gap-4">
-          {product.journey.map((step, i) => (
+          {product.journey.filter((s) => !s.hold).map((step, i) => (
             <Reveal key={step.step} as="li" delay={Math.min(i, 7) * 0.05} variant="left">
               <div className="glass glass-hover grid items-start gap-5 rounded-2xl p-6 md:grid-cols-12 md:p-7">
                 <div className="flex items-center gap-4 md:col-span-3">
@@ -244,15 +255,17 @@ export function ProductPageTemplate({ product }: { product: Product }) {
         </div>
       </Section>
 
-      {/* Stats */}
-      <Section tone="light" backdrop="mesh">
-        <SectionHeader index={next()} label="In production" title="Where it stands." />
-        <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
-          {product.stats.map((s) => (
-            <StatCounter key={s.label} {...s} />
-          ))}
-        </div>
-      </Section>
+      {/* Stats — only verified figures; the section disappears when none are */}
+      {stats.length > 0 && (
+        <Section tone="light" backdrop="mesh">
+          <SectionHeader index={next()} label="In production" title="Where it stands." />
+          <div className="glass border-gradient grid grid-cols-2 gap-8 rounded-3xl p-8 md:p-10 lg:grid-cols-4">
+            {stats.map((s) => (
+              <StatCounter key={s.label} {...s} />
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* Status callout — shown instead of pricing on pre-launch products */}
       {product.callout && (
@@ -308,14 +321,17 @@ export function ProductPageTemplate({ product }: { product: Product }) {
 
                 <p className="mt-2 text-caption text-fg-muted">{tier.summary}</p>
 
-                <p className="mt-8">
-                  <span className="font-display text-5xl font-bold leading-none">
-                    {tier.price}
-                  </span>
-                  <span className="ml-2 font-mono text-eyebrow uppercase text-fg-subtle">
-                    {tier.unit}
-                  </span>
-                </p>
+                {/* Unpriced tiers ("₹—") show no figure until a real price exists */}
+                {real(tier.price) && (
+                  <p className="mt-8">
+                    <span className="font-display text-5xl font-bold leading-none">
+                      {tier.price}
+                    </span>
+                    <span className="ml-2 font-mono text-eyebrow uppercase text-fg-subtle">
+                      {tier.unit}
+                    </span>
+                  </p>
+                )}
 
                 <ul className="mt-8 flex-1 space-y-3 border-t border-hairline pt-7">
                   {tier.includes.map((inc) => (
@@ -355,7 +371,7 @@ export function ProductPageTemplate({ product }: { product: Product }) {
             </p>
           </div>
           <div className="md:col-span-8">
-            <FaqAccordion items={product.faqs} />
+            <FaqAccordion items={product.faqs.filter((f) => !f.hold)} />
           </div>
         </div>
       </Section>
@@ -386,6 +402,10 @@ export function ProductPageTemplate({ product }: { product: Product }) {
             </Link>
           </Reveal>
         </Section>
+      )}
+
+      {product.href in related && (
+        <RelatedLinks links={related[product.href as keyof typeof related]} />
       )}
 
       <CTABand

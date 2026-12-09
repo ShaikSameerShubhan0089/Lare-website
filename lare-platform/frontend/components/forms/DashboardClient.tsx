@@ -61,7 +61,8 @@ export function DashboardClient() {
   if (isLoading || !user) {
     return (
       <div className="container-grid py-24">
-        <p className="font-mono text-eyebrow uppercase text-fg-muted">Loading…</p>
+        {/* The only thing in the server HTML: no account data before sign-in. */}
+        <h1 className="font-mono text-eyebrow uppercase text-fg-muted">Loading your applications…</h1>
       </div>
     );
   }

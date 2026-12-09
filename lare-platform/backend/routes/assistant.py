@@ -1,3 +1,4 @@
+from fastapi import Depends
 """
 Site assistant — keyword router, NOT a language model.
 
@@ -17,68 +18,67 @@ from fastapi import APIRouter
 
 from schemas import AssistantIn, AssistantLink, AssistantOut
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/assistant", tags=["Assistant"])
 logger = logging.getLogger(__name__)
 
 # Ordered — first match wins, so put specific intents above general ones.
+#
+# Answers make no unverified claims (no turnaround times, figures, certifications,
+# government relationships or product ownership) and link only to pages that are
+# always live — never to pages that exist only once verified content is published
+# (portfolio, success stories, blog, events, downloads, job detail, apply).
 INTENTS: list[tuple[list[str], str, list[tuple[str, str]]]] = [
     (
         ["price", "pricing", "cost", "quote", "how much", "fees", "fee"],
-        "Published pricing is indicative. For a real number against your actual cohort or hiring volume, request a proposal — you'll get scope, timeline and cost, including what we'd advise against.",
-        [
-            ("LARE LMS pricing", "/products/lare-lms#pricing"),
-            ("LARE Drive pricing", "/products/lare-drive#pricing"),
-            ("Request a proposal", "/contact"),
-        ],
+        "Pricing depends on your situation. Request a proposal and you'll get scope, timeline and cost, including what we'd advise against.",
+        [("Request a proposal", "/contact")],
     ),
     (
         ["demo", "trial", "walkthrough", "see it"],
-        "A demo is thirty minutes in a working environment with your own scenario loaded — not a slide deck. If it's a bad fit we'll say so in the call.",
-        [("Book a demo", "/contact"), ("Compare the platforms", "/products#compare")],
+        "Ask for a demo through the contact form and we'll arrange a walkthrough of the platform you're interested in.",
+        [("Book a demo", "/contact"), ("Products", "/products")],
     ),
     (
         ["lms", "learning", "cohort", "readiness", "course", "student portal"],
-        "LARE LMS is our learning infrastructure for institutions — cohort management, project-based tracks and placement-readiness scoring rather than course completion.",
+        "LARE LMS is learning infrastructure for institutions — cohort management, project-based tracks and placement-readiness scoring rather than course completion.",
         [("LARE LMS", "/products/lare-lms"), ("Student portal", "/portals")],
     ),
     (
         ["drive", "assessment", "proctor", "hiring", "recruit", "interview", "coding test"],
-        "LARE Drive is the assessment and hiring-drive engine — question generation, real code execution, defensible proctoring, interview workflow and a report inside forty-eight hours.",
-        [("LARE Drive", "/products/lare-drive"), ("Recruitment services", "/services/recruitment")],
+        "LARE Drive is an assessment and hiring-drive engine — question generation, code execution, proctoring and interview workflow.",
+        [("LARE Drive", "/products/lare-drive"), ("Recruitment services", "/cloud-solutions/services/recruitment")],
     ),
     (
         ["training", "upskill", "bootcamp", "workshop", "fdp", "faculty"],
-        "We deliver corporate, campus, faculty-development, AI and government training. Programmes are built backwards from live job descriptions rather than from a syllabus.",
-        [("Industry Training", "/services/training"), ("Events & bootcamps", "/events")],
+        "LARE Cloud Solutions runs campus, corporate and faculty training. Tell us what you need and we'll suggest a programme.",
+        [("Industry Training", "/cloud-solutions/services/training"), ("LARE Cloud Solutions", "/cloud-solutions")],
     ),
     (
         ["internship", "intern", "live project"],
-        "Our internship tracks put students on real problems under practitioner supervision, and the output is a reviewed artefact the student owns — not a completion certificate.",
-        [("Internships", "/services/internships")],
+        "Internships are run by LARE Cloud Solutions: structured tracks where students work on real problems under practitioner supervision.",
+        [("Internships", "/cloud-solutions/services/internships")],
     ),
     (
         ["government", "tender", "gem", "msme", "ramp", "citd", "skill mission", "public"],
-        "We deliver under central and state mandate — CITD Hyderabad under the Ministry of MSME, and MSME RAMP with World Bank support. Send us a tender document and we'll give you a straight answer on eligibility within a week.",
-        [
-            ("Government programmes", "/programs"),
-            ("CITD Hyderabad", "/programs/citd-hyderabad"),
-            ("MSME RAMP", "/programs/msme-ramp"),
-        ],
+        "For government and institutional programmes, send us the tender or programme details through the contact form and the right person will reply.",
+        [("Programmes", "/cloud-solutions/programs"), ("Contact us", "/contact")],
     ),
     (
         ["consult", "transformation", "cloud", "automation", "analytics", "software development"],
-        "Consulting engagements start with a two-week fixed-price diagnostic you can stop after. The people who assess the problem are the people who implement the fix.",
-        [("Consulting", "/services/consulting"), ("Portfolio", "/portfolio")],
+        "Software and engineering work is delivered by Lare Consulting and Technologies. Engagements start with a short diagnostic, priced separately, which you can stop after.",
+        [("Software & engineering services", "/technologies"), ("How we work", "/technologies#approach")],
     ),
     (
         ["job", "career", "hiring you", "vacancy", "apply", "role", "work at"],
-        "We're hiring across engineering, delivery, programmes and talent solutions. Every listing states the experience band and whether it involves travel.",
-        [("Open roles", "/careers"), ("Apply", "/careers/apply")],
+        "There are no open roles right now. Students looking for experience can start with an internship.",
+        [("Careers", "/careers"), ("Internships", "/cloud-solutions/services/internships")],
     ),
     (
         ["security", "data", "privacy", "gdpr", "dpdp", "soc 2", "iso"],
-        "Data is stored in India, encrypted in transit and at rest, with role-based access and audit logging. We are not currently SOC 2 or ISO 27001 certified and don't claim to be — if your procurement requires it, tell us early.",
-        [("Security & compliance", "/products#security"), ("Privacy policy", "/legal/privacy")],
+        "For questions about data handling, security or compliance, ask through the contact form and the right person will answer. Our privacy policy explains how website data is used.",
+        [("Privacy policy", "/legal/privacy"), ("Contact us", "/contact")],
     ),
     (
         ["login", "sign in", "portal", "password", "access"],
@@ -87,7 +87,7 @@ INTENTS: list[tuple[list[str], str, list[tuple[str, str]]]] = [
     ),
     (
         ["contact", "talk", "call", "email", "reach", "who do i"],
-        "Enquiries route to whoever handles that subject rather than a shared inbox. Sales, institutions, government, support, careers and media each have a named route.",
+        "Use the contact form and say what it's about — software, training, or something else — and it will reach the right team.",
         [("Contact us", "/contact")],
     ),
 ]
@@ -117,6 +117,6 @@ def route(message: str) -> AssistantOut:
     )
 
 
-@router.post("", response_model=AssistantOut)
+@router.post("", dependencies=[Depends(rate_limit("assistant", 30, 60))], response_model=AssistantOut)
 def ask(payload: AssistantIn):
     return route(payload.message)

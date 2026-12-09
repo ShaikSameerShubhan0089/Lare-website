@@ -1,59 +1,42 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
-import { programs } from "@/content/programs";
+import { ArrowRight } from "lucide-react";
+import { visiblePrograms } from "@/content/availability";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { StatCounter } from "@/components/ui/StatCounter";
+import type { HomeSectionProps } from "@/components/group/types";
 
-export function ProgramsSection() {
+/**
+ * Programmes teaser. Names only verified programmes (none yet) and never implies
+ * government endorsement; otherwise describes the work and links to the hub.
+ */
+export function ProgramsSection({ index, tone }: HomeSectionProps) {
   return (
-    <Section tone="light" backdrop="mesh">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={4}
+        index={index}
         label="Government & institutional"
-        title="Public programmes, delivered to public standards."
-        intro="Working under central and state mandate means the reporting standard is as demanding as the delivery. Milestone contracts, biometric attendance, audit-ready documentation — and outcome numbers we can substantiate."
+        title="Training inside public and institutional programmes."
+        intro="For colleges and public bodies running skilling programmes with their own reporting and documentation rules."
         aside={
-          <Link href="/programs" className="link-arrow mt-6">
-            All programmes
+          <Link href="/cloud-solutions/programs" className="link-arrow mt-6">
+            About programmes
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Link>
         }
       />
-
-      <div className="grid gap-6 lg:grid-cols-3">
-        {programs.map((program, i) => (
-          <Reveal key={program.slug} delay={i * 0.1} variant="scale">
-            <article className="glass glass-hover flex h-full flex-col rounded-3xl p-8">
-              <div className="mb-6 flex items-center justify-between gap-3">
-                <span className="badge-accent">
-                  <ShieldCheck className="h-3 w-3" strokeWidth={2} aria-hidden />
-                  {program.status}
-                </span>
-                <span className="font-mono text-eyebrow uppercase text-fg-subtle">
-                  {program.period}
-                </span>
-              </div>
-
-              <h3 className="text-display-4 font-semibold">{program.name}</h3>
-              <p className="mt-2 text-caption font-medium text-accent">{program.partner}</p>
-              <p className="mt-5 flex-1 text-body text-fg-muted">{program.summary}</p>
-
-              <div className="mt-8 grid grid-cols-2 gap-6 border-t border-hairline pt-6">
-                {program.outcomes.slice(0, 2).map((o) => (
-                  <StatCounter key={o.label} {...o} note={undefined} size="sm" />
-                ))}
-              </div>
-
-              <Link href={program.href} className="link-arrow mt-6">
-                Read more
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+      {visiblePrograms.length > 0 && (
+        <div className="grid gap-6 lg:grid-cols-3">
+          {visiblePrograms.map((p, i) => (
+            <Reveal key={p.slug} delay={i * 0.1} variant="scale">
+              <Link href={p.href} className="group glass glass-hover flex h-full flex-col rounded-3xl p-8">
+                <h3 className="text-display-4 font-semibold transition-colors group-hover:text-accent">{p.name}</h3>
+                <p className="mt-5 flex-1 text-body text-fg-muted">{p.summary}</p>
               </Link>
-            </article>
-          </Reveal>
-        ))}
-      </div>
+            </Reveal>
+          ))}
+        </div>
+      )}
     </Section>
   );
 }

@@ -1,0 +1,25 @@
+# Builds the frontend image with its build-time settings and pushes it to
+# Artifact Registry. Run from lare-platform/frontend:
+#
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions=_BACKEND_URL=https://lare-api-XXXXXXXX.asia-south1.run.app
+#
+# Use _SITE_ENV=staging for a test build: it is then noindex everywhere.
+substitutions:
+  _REGION: asia-south1
+  _REPO: lare
+  _IMAGE: lare-web
+  _BACKEND_URL: ""
+  _SITE_ENV: production
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg=BACKEND_URL=${_BACKEND_URL}
+      - --build-arg=NEXT_PUBLIC_SITE_ENV=${_SITE_ENV}
+      - -t=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:latest
+      - .
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/${_IMAGE}:latest
+options:
+  logging: CLOUD_LOGGING_ONLY

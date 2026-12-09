@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { posts } from "@/content/knowledge";
+import { visiblePosts as posts } from "@/content/availability";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { formatDate } from "@/lib/utils";
 
-export function KnowledgePreview() {
+/** `index` and `tone` default to the Cloud Solutions page; the group homepage passes its own. */
+export function KnowledgePreview({
+  index = 7,
+  tone = "light",
+}: { index?: number; tone?: "light" | "dark" } = {}) {
   const recent = posts.slice(0, 3);
+  // No publishable posts → no section (the pages that use it also drop its number).
+  if (recent.length === 0) return null;
 
   return (
-    <Section tone="light">
+    <Section tone={tone}>
       <SectionHeader
-        index={7}
+        index={index}
         label="Knowledge"
         title="What we've learned, written down."
         intro="Practitioner notes on skilling, hiring and building software for conditions most vendors do not test against."

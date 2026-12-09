@@ -5,15 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { navigation } from "@/content/site";
+import { isCloudSolutionsPath, parent, type NavItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { CommandSearch } from "./CommandSearch";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 import { ScrollProgress } from "@/components/ui/Reveal";
+import { OPEN_ASSISTANT_EVENT } from "./AssistantPanel";
 
-export function Navbar() {
+/** `navigation` comes from the root layout (content/navigation.ts, server-only), already filtered to live pages. */
+export function Navbar({ navigation }: { navigation: NavItem[] }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
@@ -85,7 +87,15 @@ export function Navbar() {
    * whole header, so the nav, search and toggle flip to their light-on-dark
    * treatment without a single hardcoded colour.
    */
-  const overDarkHero = pathname === "/" && !scrolled && !openMenu;
+  // Both the group homepage and Cloud Solutions open on a full-bleed dark navy
+  // hero: transparent header, white text, logo on its light plate.
+  const overDarkHero =
+    (pathname === "/" || pathname === "/cloud-solutions") && !scrolled && !openMenu;
+
+  /** Primary call to action follows the section: software by default, training on Cloud Solutions pages. */
+  const cta = isCloudSolutionsPath(pathname)
+    ? { intent: "callback" as const, label: "Book a training call", enquiry: { company: "cloud-solutions" as const } }
+    : { intent: "proposal" as const, label: "Start a project", enquiry: { company: "parent" as const } };
 
   return (
     <header
@@ -111,13 +121,17 @@ export function Navbar() {
       {scrolled && <ScrollProgress />}
 
       <div className="container-grid">
-        <div className="flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" className="shrink-0" aria-label="LARE Cloud Solutions — home">
+        {/* Five top-level items plus the longer group lockup need ~1,100px, so the
+            full menu starts at xl; below that the drawer carries navigation. */}
+        {/* Spacing leaves real slack at 1280px (the row used to fit with 0px to
+            spare, so font rendering or zoom differences made items wrap). */}
+        <div className="flex h-[72px] items-center justify-between gap-3 sm:gap-4 xl:gap-5">
+          <Link href="/" className="shrink-0" aria-label={`${parent.name} — home`}>
             <Logo priority onInk={overDarkHero} />
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Main" className="hidden lg:block">
+          <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center">
               {navigation.map((item) => {
                 const open = openMenu === item.label;
@@ -137,7 +151,7 @@ export function Navbar() {
                         aria-expanded={open}
                         aria-haspopup="true"
                         className={cn(
-                          "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium",
+                          "flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium 2xl:px-4",
                           "transition-all duration-300 ease-premium",
                           isActive(item.href) || open
                             ? "bg-accent/[0.08] text-accent"
@@ -158,7 +172,7 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         className={cn(
-                          "rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ease-premium",
+                          "shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-all duration-300 ease-premium 2xl:px-4",
                           isActive(item.href)
                             ? "bg-accent/[0.08] text-accent"
                             : "text-fg-muted hover:bg-fg/5 hover:text-fg",
@@ -173,16 +187,18 @@ export function Navbar() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <CommandSearch />
             <ThemeToggle className="hidden sm:inline-flex" />
             <Link href="/portals" className="hidden text-sm text-fg-muted hover:text-fg xl:block">
               Portals
             </Link>
             <LeadDialogTrigger
-              intent="demo"
-              label="Book a demo"
-              className="btn-primary hidden !py-2 text-sm md:inline-flex"
+              key={cta.label}
+              intent={cta.intent}
+              label={cta.label}
+              enquiry={cta.enquiry}
+              className="btn-primary btn-gold hidden shrink-0 whitespace-nowrap !py-2 text-sm md:inline-flex"
             />
 
             <button
@@ -191,7 +207,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               className="inline-flex h-9 w-9 items-center justify-center rounded border
-                         border-hairline text-fg transition-colors hover:border-fg lg:hidden"
+                         border-hairline text-fg transition-colors hover:border-fg xl:hidden"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -214,7 +230,7 @@ export function Navbar() {
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
-            className="absolute inset-x-0 top-full hidden px-gutter pt-2 lg:block"
+            className="absolute inset-x-0 top-full hidden px-gutter pt-2 xl:block"
           >
             {navigation
               .filter((i) => i.label === openMenu)
@@ -300,7 +316,7 @@ export function Navbar() {
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.15 }}
             className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto
-                       border-t border-hairline bg-canvas lg:hidden"
+                       border-t border-hairline bg-canvas xl:hidden"
           >
             <nav aria-label="Mobile" className="container-grid py-6">
               <ul className="divide-y divide-hairline border-y border-hairline">
@@ -373,10 +389,27 @@ export function Navbar() {
               </ul>
 
               <div className="mt-6 flex flex-col gap-3">
-                <LeadDialogTrigger intent="demo" label="Book a demo" className="btn-primary w-full" />
+                <LeadDialogTrigger
+                  key={cta.label}
+                  intent={cta.intent}
+                  label={cta.label}
+                  enquiry={cta.enquiry}
+                  className="btn-primary btn-gold w-full"
+                />
                 <Link href="/portals" className="btn-secondary w-full">
                   Portals
                 </Link>
+                {/* The floating assistant button is hidden on phones; open it from here */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    window.dispatchEvent(new Event(OPEN_ASSISTANT_EVENT));
+                  }}
+                  className="btn-secondary w-full sm:hidden"
+                >
+                  Ask the site assistant
+                </button>
                 <Link href="/contact" className="btn-secondary w-full">
                   Contact us
                 </Link>

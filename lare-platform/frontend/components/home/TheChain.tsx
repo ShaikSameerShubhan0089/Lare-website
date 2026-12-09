@@ -4,6 +4,13 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { UnverifiedBadge } from "@/components/ui/UnverifiedBadge";
+import { headlineStats } from "@/content/site";
+import { shown, type VerifiableStat } from "@/lib/verified";
+
+/** Proof lines reuse the headline stats, so they inherit their verification flags. */
+const stat = (label: string) => headlineStats.find((s) => s.label === label)!;
+const fmt = (s: VerifiableStat) => `${s.value.toLocaleString("en-IN")}${s.suffix ?? ""}`;
 
 const links = [
   {
@@ -12,8 +19,11 @@ const links = [
     verb: "We prepare",
     icon: GraduationCap,
     body: "Training and internships built backwards from live job descriptions, producing reviewed work a hiring manager can inspect — not a certificate of attendance.",
-    proof: "13,786+ trained · 95% completion",
-    href: "/services/training",
+    proof: [
+      { stat: stat("Students trained"), text: (s: VerifiableStat) => `${fmt(s)} trained` },
+      { stat: stat("Programme completion"), text: (s: VerifiableStat) => `${fmt(s)} completion` },
+    ],
+    href: "/cloud-solutions/services/training",
     cta: "Training & internships",
   },
   {
@@ -22,7 +32,9 @@ const links = [
     verb: "We empower",
     icon: Building2,
     body: "LARE LMS gives departments the instruments to see what is actually happening in a cohort — readiness, not completion — while there is still time to act on it.",
-    proof: "6 partner institutions · LARE LMS",
+    proof: [
+      { stat: stat("Partner institutions"), text: (s: VerifiableStat) => `${fmt(s)} partner institutions` },
+    ],
     href: "/products/lare-lms",
     cta: "LARE LMS",
   },
@@ -31,25 +43,25 @@ const links = [
     actor: "Employers",
     verb: "We enable",
     icon: Briefcase,
-    body: "LARE Drive runs the assessment, proctoring and interview machinery so drives are decided on evidence within forty-eight hours instead of three weeks.",
-    proof: "10 drives run · LARE Drive",
+    body: "LARE Drive runs the assessment, proctoring and interview machinery so drives are decided on evidence.", // HIDDEN — no source: "within forty-eight hours instead of three weeks"
+    proof: [{ stat: stat("Hiring drives run"), text: (s: VerifiableStat) => `${fmt(s)} drives run` }],
     href: "/products/lare-drive",
     cta: "LARE Drive",
   },
 ];
 
-export function TheChain() {
+export function TheChain({ index = 1, tone = "dark" }: { index?: number; tone?: "light" | "dark" } = {}) {
   return (
-    <Section tone="dark" backdrop="aurora">
+    <Section tone={tone} backdrop={tone === "dark" ? "aurora" : "mesh"}>
       <SectionHeader
-        index={1}
+        index={index}
         label="The argument"
         title={
           <>
             Three positions on <span className="text-gradient-gold">one chain.</span>
           </>
         }
-        intro="Training, platforms, hiring and consulting are not four business lines that happen to share a logo. They are four positions along the same chain — and the value is in holding all of them at once, because a break at any point wastes the work done at every other."
+        intro="Training, platforms and hiring are not separate business lines that happen to share a logo. They are positions along the same chain — and the value is in holding all of them at once, because a break at any point wastes the work done at every other."
       />
 
       <div className="grid gap-6 md:grid-cols-3">
@@ -76,9 +88,21 @@ export function TheChain() {
 
                 <p className="mt-4 flex-1 text-body text-fg-muted">{link.body}</p>
 
-                <p className="mt-7 border-t border-white/10 pt-5 font-mono text-eyebrow uppercase text-gold-300">
-                  {link.proof}
-                </p>
+                {/* Figures only when verified; the line disappears otherwise. */}
+                {shown(link.proof.map((p) => p.stat)).length > 0 && (
+                  <div className="mt-7 border-t border-white/10 pt-5">
+                    <p className="font-mono text-eyebrow uppercase text-gold-300">
+                      {link.proof
+                        .filter((p) => shown([p.stat]).length > 0)
+                        .map((p) => p.text(p.stat))
+                        .join(" · ")}
+                    </p>
+                    <UnverifiedBadge
+                      item={{ verified: link.proof.every((p) => p.stat.verified) }}
+                      className="mt-2"
+                    />
+                  </div>
+                )}
 
                 <Link href={link.href} className="link-arrow mt-5">
                   {link.cta}

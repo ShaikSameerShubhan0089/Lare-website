@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
 import Link from "next/link";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { portals } from "@/content/site";
@@ -7,12 +10,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTABand } from "@/components/ui/CTABand";
 
-export const metadata: Metadata = {
-  title: "Portals",
-  description:
-    "Sign in to LARE LMS or LARE Drive — student, college, company, trainer and admin portals.",
-  alternates: { canonical: "/portals" },
-};
+export const metadata: Metadata = metaFor("/portals");
 
 export default function PortalsPage() {
   return (
@@ -108,6 +106,7 @@ export default function PortalsPage() {
         </div>
       </section>
 
+      <RelatedLinks links={related["/portals"]} />
       <CTABand
         title="Not a customer yet?"
         intro="The portals are for existing institutions and employers. If you'd like to become one, start with a demo."

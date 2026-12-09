@@ -1,3 +1,4 @@
+import type { VerifiableStat } from "@/lib/verified";
 /**
  * LARE LMS and LARE Drive — the two shipping platforms.
  * TODO-CONTENT: pricing, screenshots and customer quotes marked @placeholder.
@@ -8,6 +9,8 @@ export type Feature = {
   body: string;
   /** lucide-react icon name, resolved in the component. */
   icon: string;
+  /** Claim with no source — kept in the file, never rendered. */
+  hold?: boolean;
 };
 
 export type JourneyStep = {
@@ -15,6 +18,7 @@ export type JourneyStep = {
   actor: string;
   title: string;
   body: string;
+  hold?: boolean;
 };
 
 export type PricingTier = {
@@ -39,8 +43,8 @@ export type Product = {
   solution: { title: string; body: string[] };
   features: Feature[];
   differentiators: { title: string; body: string }[];
-  faqs: { q: string; a: string }[];
-  stats: { value: number; suffix?: string; label: string; note?: string }[];
+  faqs: { q: string; a: string; hold?: boolean }[];
+  stats: VerifiableStat[];
 
   /**
    * Optional beyond this point. Vidya Verse and Sarkari Quest are pre-launch, so
@@ -91,7 +95,8 @@ export const products: Product[] = [
       { name: "AI mentor", icon: "MessageSquare", body: "A grounded assistant that answers from the student's own track content and submission history. It explains and points to the material — it does not write the submission." },
       { name: "Continuous assessment", icon: "ClipboardCheck", body: "Quizzes, coding tasks, vivas and project reviews rolled into one moving score, visible to student, faculty and department." },
       { name: "Placement readiness scoring", icon: "Gauge", body: "A per-student composite across technical work, assessment history, communication and consistency — the number the placement cell actually needs." },
-      { name: "Verifiable certificates", icon: "Award", body: "Credentials tied to demonstrated work, with a public verification page listing the artefacts behind them. Not a PDF anyone can forge." },
+      // HIDDEN until confirmed (certificate claim)
+      { hold: true, name: "Verifiable certificates", icon: "Award", body: "Credentials tied to demonstrated work, with a public verification page listing the artefacts behind them. Not a PDF anyone can forge." },
       { name: "Gamification that isn't noise", icon: "Trophy", body: "Streaks, cohort leaderboards and milestone badges, scoped so they encourage consistency rather than grinding." },
       { name: "Analytics & reporting", icon: "BarChart3", body: "Department, batch and student-level reporting, exportable for NAAC, NBA and internal academic audit." },
       { name: "Integrations", icon: "Plug", body: "SSO via Google Workspace and Microsoft Entra, ERP sync for student records, and a REST API with webhooks." },
@@ -108,7 +113,7 @@ export const products: Product[] = [
           "Readiness score with a breakdown of what's dragging it down",
           "AI mentor grounded in the student's own material",
           "Portfolio of reviewed artefacts, exportable and shareable",
-          "Certificates with public verification links",
+          // HIDDEN until confirmed (certificate claim): "Certificates with public verification links",
         ],
       },
       {
@@ -159,7 +164,7 @@ export const products: Product[] = [
         price: "₹—", // @placeholder
         unit: "per student / year",
         summary: "A single department or branch running one or two tracks.",
-        includes: ["Up to 300 students", "Student, faculty & HoD dashboards", "Project-based tracks", "Continuous assessment", "Verifiable certificates", "Email support"],
+        includes: [/* HIDDEN — no source: "Up to 300 students", */ "Student, faculty & HoD dashboards", "Project-based tracks", "Continuous assessment", /* HIDDEN until confirmed: "Verifiable certificates", */ "Email support"],
         cta: "Request pricing",
       },
       {
@@ -184,17 +189,17 @@ export const products: Product[] = [
     faqs: [
       { q: "Can we migrate content from our existing LMS?", a: "Yes. We import SCORM packages, Moodle course exports and plain file structures. Content usually transfers in a week; the longer part is restructuring linear courses into project-based tracks, which we do with your faculty during onboarding." },
       { q: "Does the AI mentor let students cheat?", a: "It is deliberately constrained not to. It answers from the student's own track material, explains concepts and points at the relevant module, and refuses to produce submittable code or prose. Every mentor interaction is logged and visible to faculty. A mentor that completes assignments would destroy the readiness signal the platform exists to produce." },
-      { q: "What happens to student data if we leave?", a: "You export everything — student records, submissions, artefacts, scores and certificates — in open formats, and we delete our copy on written confirmation. This is in the contract, not just the sales conversation." },
+      { q: "What happens to student data if we leave?", a: "You export everything — student records, submissions, artefacts and scores — in open formats, and we delete our copy on written confirmation. This is in the contract, not just the sales conversation." },
       { q: "Do students need reliable internet?", a: "No. Track content caches on the device and submissions queue until the connection returns. We built it this way because we deliver on campuses where the network drops several times a day." },
       { q: "How long does deployment take?", a: "Two to four weeks for a department, four to eight for a campus-wide rollout including SSO, ERP sync and faculty training. The constraint is almost always your IT team's availability for the integration work, so we plan around it up front." },
-      { q: "Is it accessible?", a: "The student and faculty interfaces target WCAG 2.1 AA — keyboard operable throughout, screen-reader labelled, and tested at 200% zoom. We will share the current conformance report on request, including the gaps we are still working on." },
+      { q: "Is it accessible?", a: "The student and faculty interfaces target WCAG 2.1 AA — keyboard operable throughout, screen-reader labelled, and tested at 200% zoom. We will share the current conformance report on request, including the gaps we are still working on.", hold: true },
     ],
 
+    // Subsidiary figures (6 institutions, 13,786+ students, 95% completion)
+    // removed: they belong to LARE Cloud Solutions, not to the product.
+    // Uptime withheld until verified.
     stats: [
-      { value: 6, label: "Partner institutions" },
-      { value: 13786, suffix: "+", label: "Students trained" },
-      { value: 95, suffix: "%", label: "Programme completion" },
-      { value: 99.9, suffix: "%", label: "Uptime", note: "Trailing 12 months" },
+      { value: 99.9, suffix: "%", label: "Uptime", note: "Trailing 12 months", hold: true },
     ],
   },
 
@@ -230,12 +235,12 @@ export const products: Product[] = [
 
     features: [
       { name: "AI question generation", icon: "Sparkles", body: "Generate per-candidate question sets from a role blueprint and difficulty curve. Every item is reviewable and editable before it goes live." },
-      { name: "Coding platform", icon: "Terminal", body: "Real execution across 14 languages against hidden test cases, with time and memory limits and partial scoring." },
+      { name: "Coding platform", icon: "Terminal", body: "Real execution across 14 languages against hidden test cases, with time and memory limits and partial scoring.", hold: true },
       { name: "Remote proctoring", icon: "Eye", body: "Tab-switch, face-absence and multi-face detection with a session recording. Flags are evidence for human review, never automatic disqualification." },
       { name: "Drive orchestration", icon: "CalendarClock", body: "Registration, eligibility rules, slot allocation, venue capacity and check-in — the logistics, handled." },
       { name: "Interview workflow", icon: "Users", body: "Panel scheduling, structured rubrics, per-round scoring and written recommendations captured in the room rather than afterwards." },
       { name: "Mock drives", icon: "Repeat", body: "Full-fidelity practice runs for students on the real interface, so drive day is not their first encounter with it." },
-      { name: "Reports in 48 hours", icon: "FileText", body: "Per-candidate evidence, round-by-round scoring, funnel analytics and a shortlist you can act on immediately." },
+      { name: "Reports in 48 hours", icon: "FileText", body: "Per-candidate evidence, round-by-round scoring, funnel analytics and a shortlist you can act on immediately.", hold: true },
       { name: "Offline resilience", icon: "WifiOff", body: "The assessment client buffers locally and syncs on reconnect. A network drop does not cost a candidate their attempt." },
       { name: "Integrations", icon: "Plug", body: "Push shortlists to your ATS, pull cohorts from LARE LMS, and wire the whole thing through the REST API." },
     ],
@@ -287,7 +292,7 @@ export const products: Product[] = [
       { step: "04", actor: "Student", title: "Assessment", body: "Per-candidate question set, real code execution, proctored session, local buffering against network loss." },
       { step: "05", actor: "Company", title: "Review & shortlist", body: "Scores, submitted code and proctoring evidence in one view. Flags reviewed by a human before anyone is cut." },
       { step: "06", actor: "Company", title: "Interview rounds", body: "Panels scheduled automatically, scoring against the pre-agreed rubric, recommendations written in the room." },
-      { step: "07", actor: "All", title: "Report in 48 hours", body: "Company gets the shortlist and funnel. Institution gets participation and conversion. Students get their results." },
+      { step: "07", actor: "All", title: "Report in 48 hours", body: "Company gets the shortlist and funnel. Institution gets participation and conversion. Students get their results.", hold: true },
     ],
 
     differentiators: [
@@ -303,7 +308,7 @@ export const products: Product[] = [
         price: "₹—", // @placeholder
         unit: "per drive",
         summary: "One-off campus or walk-in drives.",
-        includes: ["Up to 500 candidates", "Assessment & coding platform", "Standard proctoring", "Interview workflow", "48-hour report", "Email support"],
+        includes: [/* HIDDEN — no source: "Up to 500 candidates", */ "Assessment & coding platform", "Standard proctoring", "Interview workflow", /* HIDDEN — no source: "48-hour report", */ "Email support"],
         cta: "Request pricing",
       },
       {
@@ -329,8 +334,8 @@ export const products: Product[] = [
       { q: "How do you stop candidates from cheating?", a: "Layered, and honestly: per-candidate generated question sets make leaked papers near-worthless, code is checked against hidden tests plus similarity analysis across the cohort, and proctoring flags tab switches, face absence and multiple faces. No proctoring is perfect. Ours is designed to be defensible when a candidate challenges a decision, which matters more than claiming it is airtight." },
       { q: "What if a candidate's internet drops mid-assessment?", a: "The client buffers answers locally and syncs on reconnect, and the timer accounts for verified disconnection. The candidate resumes where they were. We built this because it happens on nearly every campus drive." },
       { q: "Can we use our own question bank?", a: "Yes. Import your existing bank, use AI generation, or mix both. Generated items always go through human review before a live drive — nothing reaches a candidate unreviewed." },
-      { q: "Which languages does the coding platform support?", a: "C, C++, Java, Python, JavaScript, TypeScript, Go, Rust, Kotlin, Swift, C#, PHP, Ruby and SQL, each with configurable time and memory limits." },
-      { q: "Do you provide on-ground support on drive day?", a: "Yes, and for anything above roughly 300 candidates we strongly recommend it. Coordinators handle check-in, queueing and incidents so your panel only interviews. We also run a dress rehearsal on the actual venue hardware the day before." },
+      { q: "Which languages does the coding platform support?", a: "C, C++, Java, Python, JavaScript, TypeScript, Go, Rust, Kotlin, Swift, C#, PHP, Ruby and SQL, each with configurable time and memory limits.", hold: true },
+      { q: "Do you provide on-ground support on drive day?", a: "Yes, and for anything above roughly 300 candidates we strongly recommend it. Coordinators handle check-in, queueing and incidents so your panel only interviews. We also run a dress rehearsal on the actual venue hardware the day before.", hold: true },
       { q: "How is candidate data handled?", a: "Stored in India, encrypted at rest and in transit, retained for a contractually agreed window and then deleted. Candidates are told at registration what is collected, what is monitored and how long it is kept." },
     ],
 
@@ -357,7 +362,7 @@ products.push(
     category: "Virtual practical labs",
     tagline: "The experiment, when there is no laboratory.",
     intro:
-      "A virtual environment where school students actually perform practical experiments — set up apparatus, take readings, make mistakes and repeat — rather than reading about them. Recognised as a Future Start-up at the RTIH Leaders Lens programme, and in pilot exploration with Andhra Pradesh government schools.",
+      "A virtual environment where school students actually perform practical experiments — set up apparatus, take readings, make mistakes and repeat — rather than reading about them.", // HIDDEN until proof / confirmation: "Recognised as a Future Start-up at the RTIH Leaders Lens programme, and in pilot exploration with Andhra Pradesh government schools."
 
     problem: {
       title: "Practicals are the first thing a school drops",
@@ -395,18 +400,19 @@ products.push(
     callout: {
       label: "Status",
       title: "In pilot",
-      body: "Vidya Verse is in pilot exploration with Andhra Pradesh government schools and was recognised as a Future Start-up at the RTIH Leaders Lens programme. If you run a school or a district and want to be part of the next cohort, tell us the syllabus you follow and the hardware in your lab.",
+      // HIDDEN until proof / confirmation: "…in pilot exploration with Andhra Pradesh government schools and was recognised as a Future Start-up at the RTIH Leaders Lens programme."
+      body: "Vidya Verse is in pilot. If you run a school or a district and want to be part of the next cohort, tell us the syllabus you follow and the hardware in your lab.",
     },
 
     faqs: [
       { q: "Does this replace a physical laboratory?", a: "No, and we would not claim it does. Handling real apparatus matters. It replaces the far more common situation of no practical at all, and it lets students arrive at the real bench having already made their mistakes." },
       { q: "Which syllabus do the experiments follow?", a: "State board and NCERT practical syllabi. Tell us which board you follow and we will confirm coverage before you commit to anything." },
       { q: "What hardware does a school need?", a: "It is built for low-end lab desktops and shared tablets. If your lab machines run a current browser, they will run this. Sessions tolerate the connection dropping." },
-      { q: "Can we join the pilot?", a: "The pilot is currently focused on Andhra Pradesh government schools. Get in touch with your board, student numbers and lab setup and we will tell you honestly whether the next cohort fits." },
+      { q: "Can we join the pilot?", a: "The pilot is currently focused on Andhra Pradesh government schools. Get in touch with your board, student numbers and lab setup and we will tell you honestly whether the next cohort fits.", hold: true }, // HIDDEN — names a government body (unconfirmed)
     ],
 
     stats: [
-      { value: 1, label: "Pilot region", note: "Andhra Pradesh government schools" },
+      { value: 1, label: "Pilot region", note: "Andhra Pradesh government schools", hold: true }, // HIDDEN — names a government body (unconfirmed)
       { value: 1, label: "Recognition", note: "Future Start-up, RTIH Leaders Lens" },
     ],
   },
@@ -491,7 +497,7 @@ export const roadmap = [
     status: "Pilot",
     eta: "In pilot",
     category: "Virtual practical labs",
-    body: "Virtual hands-on experiments for school students. In pilot exploration with Andhra Pradesh government schools, and recognised as a Future Start-up at the RTIH Leaders Lens programme.",
+    body: "Virtual hands-on experiments for school students.", // HIDDEN until proof / confirmation: AP government schools pilot; RTIH Future Start-up
   },
   {
     name: "Sarkari Quest",

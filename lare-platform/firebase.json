@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "public": "firebase-public",
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "lare-web",
+          "region": "asia-south1"
+        }
+      }
+    ]
+  }
+}

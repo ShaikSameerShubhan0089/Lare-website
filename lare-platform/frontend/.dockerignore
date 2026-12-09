@@ -1,0 +1,11 @@
+# Local env files would override the build arguments (and may point at localhost).
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.next-*/
+tsconfig.tsbuildinfo
+Dockerfile
+.dockerignore
+cloudbuild.yaml

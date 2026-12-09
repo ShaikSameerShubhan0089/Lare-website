@@ -19,6 +19,33 @@ The API talks to the database many times per request, so every millisecond betwe
 
 ---
 
+## Release note — group-website restructure (release frontend and backend together)
+
+The `group-website` branch moves pages to new URLs (`/services/*` → `/cloud-solutions/services/*`,
+`/services/consulting` → `/technologies`, `/programs/*` and `/events/*` under `/cloud-solutions`,
+`/portfolio` and `/research` under `/technologies`). The chat assistant's suggested links are
+served by the **backend**, so one backend file changed:
+
+| File | Change |
+|---|---|
+| `backend/routes/assistant.py` | Suggested links point only at always-live pages (no portfolio, events, blog or job links); answers carry no unverified claims (turnaround times, certifications, government relationships, product ownership) |
+| `backend/routes/events.py` | `OPEN_EVENTS` replaces the seat table: registration is refused (410) for any event not listed there and for any event whose last day has passed (India time). Empty today, so every registration is refused |
+| `backend/routes/jobs.py` | `OPEN_JOB_SLUGS` (empty today): `/api/jobs` lists no roles, `/api/jobs/{slug}` 404s, and applications to a specific role are refused (410). Applications can now name a role by `job_slug`; general applications are unaffected |
+
+When a real event or role is published on the website, add it to `OPEN_EVENTS` /
+`OPEN_JOB_SLUGS` in the same release — otherwise the page shows it but the API refuses it.
+
+**Deploy both in the same release.** The old URLs keep working through single-hop 301
+redirects in `frontend/next.config.ts`, so a mismatch will not break anything, but:
+
+- **New backend + old frontend:** assistant links point at routes that don't exist yet → 404s.
+- **Old backend + new frontend:** assistant links go through a redirect instead of directly.
+
+Order: deploy the backend (Step 2), then the frontend (Step 3) straight after, and run the
+Step 5 checks. No database or environment-variable changes are involved.
+
+---
+
 ## Step 0 — Before you deploy (required)
 
 **Résumés and documents currently write to the server's local disk** (`backend/uploads/`, `backend/documents/`). Elastic Beanstalk replaces the instance on every redeploy and every autoscale event, so every CV uploaded would be lost, silently.
@@ -77,8 +104,9 @@ web: uvicorn main:app --host 0.0.0.0 --port $PORT
 
 ```bash
 eb setenv \
+  APP_ENV=production \
   DEBUG=false \
-  DATABASE_URL='postgresql://postgres.drycenoprumxewjotbsd:Lareitcloud%402025@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres' \
+  DATABASE_URL='<your Supabase session-pooler connection string — keep it out of git>' \
   JWT_SECRET='<your secret>' \
   ADMIN_API_KEY='<your key>' \
   SMTP_HOST=smtp.zoho.in \
@@ -126,6 +154,7 @@ Six roles come back, read live from Supabase.
    |---|---|
    | `NEXT_PUBLIC_API_URL` | `https://<your-eb-url>` |
    | `BACKEND_URL` | `https://<your-eb-url>` |
+   | `NEXT_PUBLIC_SITE_ENV` | `production` on the live site only; leave it unset on previews and staging so they are not indexed |
 
    Both are needed and they are not interchangeable. `NEXT_PUBLIC_API_URL` is baked into the browser bundle and must be reachable *by the visitor*. `BACKEND_URL` is read server-side by the `/api` proxy.
 
@@ -189,7 +218,7 @@ Delete the test rows afterwards.
 The database is already at `0011`. When you add a migration, apply it from your machine — Supabase is reachable over the public internet, so nothing needs to run inside AWS:
 
 ```bash
-export DATABASE_URL='postgresql://postgres.drycenoprumxewjotbsd:...@aws-1-ap-northeast-2.pooler.supabase.com:5432/postgres'
+export DATABASE_URL='<your Supabase session-pooler connection string — keep it out of git>'
 python tools/migrate.py --status
 python tools/migrate.py
 ```

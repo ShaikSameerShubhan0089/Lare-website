@@ -10,16 +10,20 @@ from email_utils import send_newsletter_welcome
 from models import NewsletterSubscription
 from schemas import NewsletterIn, Ok
 
+from security import rate_limit
+
 router = APIRouter(prefix="/api/newsletter", tags=["Newsletter"])
 logger = logging.getLogger(__name__)
 
 
-@router.post("/subscribe", response_model=Ok)
+@router.post("/subscribe", dependencies=[Depends(rate_limit("newsletter_subscribe", 5, 600))], response_model=Ok)
 def subscribe(
     payload: NewsletterIn,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
+    if payload.is_spam:  # honeypot filled — pretend success, store nothing
+        return Ok(message="Thanks — received.")
     email = payload.email.lower()
     existing = (
         db.query(NewsletterSubscription)

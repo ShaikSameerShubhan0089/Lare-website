@@ -1,3 +1,4 @@
+import type { Verifiable, VerifiableStat } from "@/lib/verified";
 /**
  * Government & institutional programmes.
  *
@@ -19,16 +20,16 @@ export type Program = {
   context: string[];
   scope: { title: string; body: string }[];
   delivery: string[];
-  outcomes: { value: number; suffix?: string; label: string; note?: string }[];
+  outcomes: VerifiableStat[];
   compliance: string[];
-};
+} & Verifiable;
 
 export const programs: Program[] = [
   {
     slug: "citd-hyderabad",
     name: "CITD Hyderabad",
     fullName: "Central Institute of Tool Design, Hyderabad",
-    href: "/programs/citd-hyderabad",
+    href: "/cloud-solutions/programs/citd-hyderabad",
     partner: "Ministry of MSME, Government of India",
     status: "Active",
     period: "2023 — present", // @placeholder
@@ -69,7 +70,7 @@ export const programs: Program[] = [
     slug: "msme-ramp",
     name: "MSME RAMP",
     fullName: "Raising and Accelerating MSME Performance",
-    href: "/programs/msme-ramp",
+    href: "/cloud-solutions/programs/msme-ramp",
     partner: "Ministry of MSME · World Bank-supported",
     status: "Active",
     period: "2024 — present", // @placeholder
@@ -110,7 +111,7 @@ export const programs: Program[] = [
     slug: "skill-development",
     name: "Skill Development",
     fullName: "State Skill Missions & Sector Skill Councils",
-    href: "/programs/skill-development",
+    href: "/cloud-solutions/programs/skill-development",
     partner: "State skill missions, sector skill councils",
     status: "Active",
     period: "Ongoing",
@@ -136,9 +137,9 @@ export const programs: Program[] = [
       "Placement drives linked to the curriculum",
     ],
     outcomes: [
-      { value: 3400, suffix: "+", label: "Candidates enrolled", note: "@placeholder" },
-      { value: 72, suffix: "%", label: "Placement rate", note: "@placeholder" },
-      { value: 11, label: "Delivery centres", note: "@placeholder" },
+      { value: 3400, suffix: "+", label: "Candidates enrolled", hold: true },
+      { value: 72, suffix: "%", label: "Placement rate", hold: true },
+      { value: 11, label: "Delivery centres", hold: true },
       { value: 100, suffix: "%", label: "Audit compliance" },
     ],
     compliance: [
@@ -153,6 +154,11 @@ export const programs: Program[] = [
 export const getProgram = (slug: string) => programs.find((p) => p.slug === slug);
 
 /** Institutional collaboration types shown on the /programs index. */
+/**
+ * HELD — names colleges, CITD / Ministry of MSME, RAMP clusters and a state
+ * pilot. Not rendered until the company approves each name (stage 4 brief:
+ * list every government, World Bank and partner name for approval).
+ */
 export const collaborationTypes = [
   {
     name: "Engineering colleges",

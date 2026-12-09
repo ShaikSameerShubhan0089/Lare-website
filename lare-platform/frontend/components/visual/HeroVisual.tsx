@@ -23,6 +23,12 @@ const WaveLattice = dynamic(() => import("./WaveLattice"), {
   loading: () => null,
 });
 
+/** Parent homepage variant — same gate and loader, software-engineering theme. */
+const CircuitLattice = dynamic(() => import("./CircuitLattice"), {
+  ssr: false,
+  loading: () => null,
+});
+
 function deviceCanRender(): boolean {
   if (typeof window === "undefined") return false;
 
@@ -40,7 +46,18 @@ function deviceCanRender(): boolean {
   return true;
 }
 
-export function HeroVisual({ className }: { className?: string }) {
+/**
+ * `variant="lattice"` — the original Cloud Solutions visual, unchanged.
+ * `variant="circuit"` — the parent homepage visual: same navy poster, a
+ *  transparent circuit canvas, and a static perspective grid as its still image.
+ */
+export function HeroVisual({
+  className,
+  variant = "lattice",
+}: {
+  className?: string;
+  variant?: "lattice" | "circuit";
+}) {
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -55,13 +72,24 @@ export function HeroVisual({ className }: { className?: string }) {
         }
     ).requestIdleCallback;
 
-    let handle: number;
-    if (ric) {
-      handle = ric(() => setEnabled(true), { timeout: 1800 });
-      return () => window.cancelIdleCallback?.(handle);
-    }
-    handle = window.setTimeout(() => setEnabled(true), 700);
-    return () => window.clearTimeout(handle);
+    // Start only after the page has finished loading and the main thread is
+    // idle, so the WebGL chunk never competes with the text's first paint or
+    // with hydration. The still poster covers the gap.
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const start = () => {
+      timer = window.setTimeout(() => {
+        if (ric) idle = ric(() => setEnabled(true), { timeout: 2500 });
+        else setEnabled(true);
+      }, 600);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      if (timer !== undefined) window.clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
+    };
   }, []);
 
   useEffect(() => {
@@ -72,7 +100,16 @@ export function HeroVisual({ className }: { className?: string }) {
 
   return (
     <div className={cn("absolute inset-0 overflow-hidden", className)} aria-hidden>
-      <Poster dimmed={ready} />
+      {variant === "lattice" ? (
+        <Poster dimmed={ready} />
+      ) : (
+        <>
+          {/* The circuit canvas is transparent: the original navy poster stays
+              beneath it, and the still grid fades out once the canvas is up. */}
+          <Poster dimmed={false} />
+          <CircuitPoster dimmed={ready} />
+        </>
+      )}
       {enabled && (
         <div
           className={cn(
@@ -80,7 +117,7 @@ export function HeroVisual({ className }: { className?: string }) {
             ready ? "opacity-100" : "opacity-0",
           )}
         >
-          <WaveLattice />
+          {variant === "lattice" ? <WaveLattice /> : <CircuitLattice />}
         </div>
       )}
     </div>
@@ -119,6 +156,33 @@ function Poster({ dimmed }: { dimmed: boolean }) {
         style={{
           background:
             "radial-gradient(ellipse 78% 78% at 50% 50%, transparent 20%, rgba(6,13,31,0.82) 100%)",
+        }}
+      />
+    </div>
+  );
+}
+
+/**
+ * Still image for the circuit variant — shown before the canvas loads, and on
+ * its own when the device check fails (low core count, Save-Data, 2g). A
+ * receding grid in the theme's foreground colour, matching the canvas camera.
+ */
+function CircuitPoster({ dimmed }: { dimmed: boolean }) {
+  return (
+    <div
+      className={cn(
+        "absolute inset-x-0 bottom-0 top-[30%] transition-opacity duration-1000 [perspective:520px]",
+        dimmed ? "opacity-0" : "opacity-100",
+      )}
+    >
+      <div
+        className="absolute inset-x-[-40%] bottom-[-10%] top-0 origin-top [transform:rotateX(62deg)]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(126,154,208,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(126,154,208,0.22) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "linear-gradient(to bottom, transparent, #000 35%)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 35%)",
         }}
       />
     </div>

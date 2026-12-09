@@ -1,3 +1,5 @@
+import type { Verifiable } from "@/lib/verified";
+import type { CompanyAssignment, CompanyKey } from "./group";
 /**
  * About LARE — story, values, leadership, milestones, partners, portfolio, research.
  * TODO-CONTENT: every name, date, award and client reference here is @placeholder.
@@ -24,7 +26,7 @@ export const vision = {
 export const values = [
   {
     name: "Evidence over assertion",
-    body: "A claim about a student, a programme or a product should be backed by something inspectable. This is why our certificates link to artefacts and our proctoring flags are reviewed by people.",
+    body: "A claim about a student, a programme or a product should be backed by something inspectable.", // HIDDEN until confirmed: "This is why our certificates link to artefacts and our proctoring flags are reviewed by people."
   },
   {
     name: "Say what we won't do",
@@ -57,6 +59,12 @@ export type Person = {
   initials: string;
   /** Path under /public. Omit to render the initials monogram. */
   photo?: string;
+  /**
+   * The group company this person's role belongs to. Set ONLY once the company
+   * confirms it — the card shows a label only when present. No one is assigned
+   * a parent-company role until confirmed.
+   */
+  company?: CompanyKey;
   expertise: string[];
 };
 
@@ -74,11 +82,12 @@ export const foundingCommittee: Person[] = [
     expertise: ["Strategy", "ProEdge", "Government programmes"],
   },
   {
-    name: "Sameer Shaik",
-    role: "Director of AI Strategy & Technology",
+    name: "Shaik Sameer",
+    role: "Director of AI & Strategy",
     sub: "Founding Committee",
     initials: "SS",
     photo: "/team/sameer-shaik.jpg",
+    company: "cloud-solutions",
     expertise: ["AI strategy", "Platform architecture", "Applied ML"],
   },
   {
@@ -121,7 +130,13 @@ export const leadership: Person[] = [...foundingCommittee, ...advisoryCommittee]
  * Drawn from the company LinkedIn profile. Exact months are @placeholder — order
  * within a year may need correcting.
  */
-export const milestones = [
+/**
+ * Milestones — all LARE Cloud Solutions. Unverified until confirmed, so the
+ * production site shows none (and /about/milestones redirects to /about).
+ */
+export type Milestone = { year: string; title: string; body: string } & Verifiable;
+
+export const milestones: Milestone[] = [
   { year: "2024", title: "LARE Cloud Solutions founded", body: "Started in Guntur, Andhra Pradesh, as an AWS and AI/ML services practice working with healthcare, life sciences and education clients." },
   { year: "2024", title: "ProEdge launched", body: "Real-world AWS, DevOps, Data and AI/ML training and mentorship — the programme that became the company's campus training practice." },
   { year: "2024", title: "First campus programmes", body: "MSME-ESDP web development training at Vagdevi College and AI/ML industrial training at Krishnaveni Degree College." },
@@ -132,12 +147,24 @@ export const milestones = [
   { year: "2026", title: "Four products in the portfolio", body: "LARE LMS and LARE Drive in production; Vidya Verse in pilot with Andhra Pradesh government schools; Sarkari Quest in development." },
 ];
 
-/** @placeholder — no real third-party logos are used anywhere on this site. */
-export const partnerCategories = [
+/**
+ * @placeholder — no real third-party logos are used anywhere on this site.
+ * Named partners are HELD pending company approval: government bodies (would
+ * imply endorsement) and college names (same unverified source as the hidden
+ * milestones). `heldExamples` keeps them in the file without rendering them.
+ */
+export const partnerCategories: {
+  name: string;
+  body: string;
+  examples: string[];
+  heldExamples?: string[];
+  hold?: boolean;
+}[] = [
   {
     name: "Educational institutions",
     body: "Colleges running LARE programmes — web development, data analytics, AI/ML and AWS, plus faculty development.",
-    examples: [
+    examples: [],
+    heldExamples: [
       "Vagdevi College",
       "Eswar Engineering College",
       "Krishnaveni Degree College",
@@ -146,6 +173,7 @@ export const partnerCategories = [
     ],
   },
   {
+    hold: true, // HELD — naming government bodies as partners implies endorsement
     name: "Government bodies",
     body: "Central institutes and departmental programmes, plus a pilot in state school education.",
     examples: [
@@ -184,27 +212,46 @@ export type PortfolioItem = {
   year: string;
   body: string;
   stack: string[];
-};
+  /**
+   * Which company delivered it. "unconfirmed" until the company confirms it —
+   * never assume the parent. Production needs this AND verified = true.
+   */
+  company: CompanyAssignment;
+} & Verifiable;
 
 /** @placeholder — projects are representative of the work, anonymised. */
 export const portfolio: PortfolioItem[] = [
-  { title: "Placement readiness platform", category: "LMS", sector: "Education", year: "2024", body: "Campus-wide readiness scoring and cohort management for a multi-branch engineering institution.", stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis"] },
-  { title: "Multi-centre assessment engine", category: "Recruitment", sector: "Government", year: "2024", body: "Proctored assessment across eleven district centres with offline resilience and biometric attendance.", stack: ["React", "Python", "Docker", "S3"] },
-  { title: "MSME production scheduling", category: "Automation", sector: "Manufacturing", year: "2025", body: "Replaced a whiteboard scheduling process for a 40-person component manufacturer under RAMP.", stack: ["Django", "PostgreSQL", "Celery"] },
-  { title: "Grounded AI mentor", category: "AI", sector: "Education", year: "2025", body: "Retrieval-grounded assistant constrained to a student's own coursework, with refusal behaviour for submittable output.", stack: ["Claude API", "pgvector", "FastAPI"] },
-  { title: "Hospital roster automation", category: "Healthcare", sector: "Healthcare", year: "2023", body: "Shift rostering and compliance tracking for a multi-speciality hospital group.", stack: ["Node.js", "MySQL", "React"] },
-  { title: "Departmental ERP modernisation", category: "ERP", sector: "Government", year: "2023", body: "Phased migration of a legacy departmental system, each phase delivering standalone value.", stack: ["Java", "Oracle", "Angular"] },
-  { title: "Cluster analytics dashboard", category: "Data", sector: "MSME", year: "2025", body: "Shared supply-chain visibility across an MSME cluster of nineteen businesses.", stack: ["dbt", "BigQuery", "Metabase"] },
-  { title: "Field-force mobile app", category: "Mobile", sector: "Services", year: "2024", body: "Offline-first field data capture for teams working outside network coverage.", stack: ["React Native", "SQLite", "FastAPI"] },
-  { title: "Cloud landing zone", category: "Cloud", sector: "Enterprise", year: "2024", body: "Multi-account AWS landing zone with cost guardrails and centralised logging.", stack: ["AWS", "Terraform", "CloudWatch"] },
+  { title: "Placement readiness platform", category: "LMS", sector: "Education", year: "2024", body: "Campus-wide readiness scoring and cohort management for a multi-branch engineering institution.", company: "unconfirmed", stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis"] },
+  { title: "Multi-centre assessment engine", category: "Recruitment", sector: "Government", year: "2024", body: "Proctored assessment across eleven district centres with offline resilience and biometric attendance.", company: "unconfirmed", stack: ["React", "Python", "Docker", "S3"] },
+  { title: "MSME production scheduling", category: "Automation", sector: "Manufacturing", year: "2025", body: "Replaced a whiteboard scheduling process for a 40-person component manufacturer under RAMP.", company: "unconfirmed", stack: ["Django", "PostgreSQL", "Celery"] },
+  { title: "Grounded AI mentor", category: "AI", sector: "Education", year: "2025", body: "Retrieval-grounded assistant constrained to a student's own coursework, with refusal behaviour for submittable output.", company: "unconfirmed", stack: ["Claude API", "pgvector", "FastAPI"] },
+  { title: "Hospital roster automation", category: "Healthcare", sector: "Healthcare", year: "2023", body: "Shift rostering and compliance tracking for a multi-speciality hospital group.", company: "unconfirmed", stack: ["Node.js", "MySQL", "React"] },
+  { title: "Departmental ERP modernisation", category: "ERP", sector: "Government", year: "2023", body: "Phased migration of a legacy departmental system, each phase delivering standalone value.", company: "unconfirmed", stack: ["Java", "Oracle", "Angular"] },
+  { title: "Cluster analytics dashboard", category: "Data", sector: "MSME", year: "2025", body: "Shared supply-chain visibility across an MSME cluster of nineteen businesses.", company: "unconfirmed", stack: ["dbt", "BigQuery", "Metabase"] },
+  { title: "Field-force mobile app", category: "Mobile", sector: "Services", year: "2024", body: "Offline-first field data capture for teams working outside network coverage.", company: "unconfirmed", stack: ["React Native", "SQLite", "FastAPI"] },
+  { title: "Cloud landing zone", category: "Cloud", sector: "Enterprise", year: "2024", body: "Multi-account AWS landing zone with cost guardrails and centralised logging.", company: "unconfirmed", stack: ["AWS", "Terraform", "CloudWatch"] },
 ];
 
-export const researchAreas = [
-  { name: "Assessment integrity", body: "How to make remote assessment defensible rather than merely surveilled — measurement design, similarity analysis, and the review process around automated flags." },
-  { name: "Grounded educational AI", body: "Constraining assistants so they explain without completing. Retrieval grounding, refusal behaviour, and measuring whether an assistant improved learning or replaced it." },
-  { name: "Readiness modelling", body: "Composite scoring that predicts hiring outcomes better than marks do, and the fairness questions that come with any such model." },
-  { name: "Low-bandwidth delivery", body: "Learning and assessment software that degrades gracefully on intermittent connections — local-first patterns, conflict resolution, sync." },
-  { name: "Skills-demand signalling", body: "Extracting regional skills demand from hiring activity, and feeding it back into curriculum design faster than the accreditation cycle allows." },
+/**
+ * Research. `status` separates finished work from interests:
+ *   "done"     — completed work with a result. Only set once confirmed.
+ *   "interest" — an open question we are working on or want to.
+ * All five are "interest" until the company confirms otherwise; `writeup`
+ * links related blog writing without presenting it as a result.
+ */
+export type ResearchArea = {
+  name: string;
+  body: string;
+  status: "done" | "interest";
+  writeup?: { title: string; href: string };
+};
+
+export const researchAreas: ResearchArea[] = [
+  { name: "Assessment integrity", status: "interest", writeup: { title: "What actually goes wrong on drive day", href: "/knowledge/blog/what-goes-wrong-on-drive-day" }, body: "How to make remote assessment defensible rather than merely surveilled — measurement design, similarity analysis, and the review process around automated flags." },
+  { name: "Grounded educational AI", status: "interest", writeup: { title: "Building an AI mentor that refuses to do the work", href: "/knowledge/blog/ai-mentor-that-refuses" }, body: "Constraining assistants so they explain without completing. Retrieval grounding, refusal behaviour, and measuring whether an assistant improved learning or replaced it." },
+  { name: "Readiness modelling", status: "interest", writeup: { title: "Completion is not readiness", href: "/knowledge/blog/completion-is-not-readiness" }, body: "Composite scoring that predicts hiring outcomes better than marks do, and the fairness questions that come with any such model." },
+  { name: "Low-bandwidth delivery", status: "interest", writeup: { title: "Designing for the worse network", href: "/knowledge/blog/designing-for-the-worse-network" }, body: "Learning and assessment software that degrades gracefully on intermittent connections — local-first patterns, conflict resolution, sync." },
+  { name: "Skills-demand signalling", status: "interest", body: "Extracting regional skills demand from hiring activity, and feeding it back into curriculum design faster than the accreditation cycle allows." },
 ];
 
 /** @placeholder — no publications exist yet. Remove this section or populate it. */

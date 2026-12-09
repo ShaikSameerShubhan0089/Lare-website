@@ -1,0 +1,3 @@
+Intentionally almost empty. Firebase Hosting needs a public folder, but every
+request is rewritten to the lare-web Cloud Run service (see ../firebase.json).
+Never add an index.html here: static files win over rewrites and would hide the site.

@@ -1,3 +1,5 @@
+import type { Verifiable, VerifiableStat } from "@/lib/verified";
+import type { CompanyAssignment } from "./group";
 /**
  * Knowledge Center — blog, case studies, downloads — plus events and success stories.
  * TODO-CONTENT: all articles, quotes, figures and files are @placeholder.
@@ -12,7 +14,7 @@ export type Post = {
   date: string;
   readingTime: string;
   body: string[];
-};
+} & Verifiable;
 
 export const posts: Post[] = [
   {
@@ -21,7 +23,7 @@ export const posts: Post[] = [
     standfirst:
       "Almost every learning platform reports completion percentage. It is the least useful number an institution can be given.",
     category: "Skilling",
-    author: "LARE Editorial", // @placeholder
+    author: "[AUTHOR]", // was "LARE Editorial" (@placeholder) — hidden until a real byline exists
     date: "2026-07-15",
     readingTime: "6 min",
     body: [
@@ -39,7 +41,7 @@ export const posts: Post[] = [
     standfirst:
       "After three hundred campus drives, the failures are boringly consistent — and almost none of them are about candidate quality.",
     category: "Recruitment",
-    author: "LARE Editorial", // @placeholder
+    author: "[AUTHOR]", // was "LARE Editorial" (@placeholder) — hidden until a real byline exists
     date: "2026-06-28",
     readingTime: "8 min",
     body: [
@@ -57,7 +59,7 @@ export const posts: Post[] = [
     standfirst:
       "An assistant that completes the assignment destroys the only signal the platform exists to produce. Designing against that is harder than it sounds.",
     category: "Product",
-    author: "LARE Editorial", // @placeholder
+    author: "[AUTHOR]", // was "LARE Editorial" (@placeholder) — hidden until a real byline exists
     date: "2026-06-10",
     readingTime: "7 min",
     body: [
@@ -75,7 +77,7 @@ export const posts: Post[] = [
     standfirst:
       "If your software only works on good connectivity, it does not work. Notes from building for tier-three campuses.",
     category: "Engineering",
-    author: "LARE Editorial", // @placeholder
+    author: "[AUTHOR]", // was "LARE Editorial" (@placeholder) — hidden until a real byline exists
     date: "2026-05-22",
     readingTime: "5 min",
     body: [
@@ -92,7 +94,7 @@ export const posts: Post[] = [
     standfirst:
       "The transformation programme a twenty-person manufacturer needs is almost never a transformation programme.",
     category: "Consulting",
-    author: "LARE Editorial", // @placeholder
+    author: "[AUTHOR]", // was "LARE Editorial" (@placeholder) — hidden until a real byline exists
     date: "2026-05-06",
     readingTime: "6 min",
     body: [
@@ -109,7 +111,7 @@ export const posts: Post[] = [
     standfirst:
       "Recruiters have learned to ignore the certifications section. The sector did that to itself, and it is fixable.",
     category: "Skilling",
-    author: "LARE Editorial", // @placeholder
+    author: "[AUTHOR]", // was "LARE Editorial" (@placeholder) — hidden until a real byline exists
     date: "2026-04-19",
     readingTime: "5 min",
     body: [
@@ -135,9 +137,15 @@ export type CaseStudy = {
   year: string;
   challenge: string;
   approach: string[];
-  results: { value: number; suffix?: string; label: string }[];
-  quote?: { text: string; attribution: string };
-};
+  results: VerifiableStat[];
+  /** `hold` keeps placeholder quotes off the site in every environment. */
+  quote?: { text: string; attribution: string; hold?: boolean };
+  /**
+   * Which group company the story belongs to. "unconfirmed" until the company
+   * confirms it; production needs a confirmed company AND verified = true.
+   */
+  company: CompanyAssignment;
+} & Verifiable;
 
 /** @placeholder — all clients anonymised, all figures invented pending verification. */
 export const caseStudies: CaseStudy[] = [
@@ -147,6 +155,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Engineering institution, Telangana",
     sector: "Higher education",
     service: "LARE LMS",
+    company: "unconfirmed",
     year: "2025",
     challenge:
       "The placement cell was assembling readiness data by hand from eleven departments, each using a different format. By the time the picture was complete, the season had started.",
@@ -165,6 +174,7 @@ export const caseStudies: CaseStudy[] = [
     quote: {
       text: "Placeholder quote pending client approval. Replace with a real, attributable statement.",
       attribution: "Head of Training & Placement — name pending",
+      hold: true,
     },
   },
   {
@@ -173,6 +183,7 @@ export const caseStudies: CaseStudy[] = [
     client: "State skill mission",
     sector: "Government",
     service: "LARE Drive",
+    company: "unconfirmed",
     year: "2025",
     challenge:
       "A single-day assessment across eleven district centres with unreliable connectivity at four of them, and an audit requirement that every attempt be evidenced.",
@@ -195,6 +206,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Component manufacturer, 40 staff",
     sector: "MSME manufacturing",
     service: "Consulting · RAMP",
+    company: "unconfirmed",
     year: "2025",
     challenge:
       "Production scheduling lived on a whiteboard and in the owner's head. Orders were missed when he travelled. Previous advice had been to implement a full ERP, which stalled at data migration.",
@@ -217,6 +229,7 @@ export const caseStudies: CaseStudy[] = [
     client: "Autonomous engineering college",
     sector: "Higher education",
     service: "LARE Drive",
+    company: "unconfirmed",
     year: "2024",
     challenge:
       "Thirty-one drives across a single season, each recruiter using their own assessment tool, and no consolidated view of student participation or outcomes.",
@@ -248,7 +261,7 @@ export type Download = {
   id: string;
   body: string;
   gated: boolean;
-};
+} & Verifiable;
 
 /** @placeholder — files do not exist yet; the endpoint returns 404 until they do. */
 export const downloads: Download[] = [
@@ -276,7 +289,7 @@ export type LareEvent = {
   summary: string;
   agenda: { time: string; item: string }[];
   registrationOpen: boolean;
-};
+} & Verifiable;
 
 /** @placeholder — all events invented. */
 export const events: LareEvent[] = [
@@ -391,9 +404,9 @@ export const getEvent = (slug: string) => events.find((e) => e.slug === slug);
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** @placeholder — every testimonial requires written consent before publication. */
-export const testimonials = [
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a student.", name: "Name pending", role: "Student", org: "Institution pending" },
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a placement officer.", name: "Name pending", role: "Head of Training & Placement", org: "Institution pending" },
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a recruiter.", name: "Name pending", role: "Talent Acquisition Lead", org: "Company pending" },
-  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a programme stakeholder.", name: "Name pending", role: "Programme Officer", org: "Department pending" },
+export const testimonials: ({ quote: string; name: string; role: string; org: string } & Verifiable)[] = [
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a student.", name: "Name pending", role: "Student", org: "Institution pending", hold: true },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a placement officer.", name: "Name pending", role: "Head of Training & Placement", org: "Institution pending", hold: true },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a recruiter.", name: "Name pending", role: "Talent Acquisition Lead", org: "Company pending", hold: true },
+  { quote: "Placeholder testimonial pending consent. Replace with a real, attributable quote from a programme stakeholder.", name: "Name pending", role: "Programme Officer", org: "Department pending", hold: true },
 ];

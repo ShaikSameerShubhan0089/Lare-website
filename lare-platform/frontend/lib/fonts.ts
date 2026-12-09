@@ -31,8 +31,14 @@ export const mono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mono",
-  // Labels and eyebrows only — not needed for first paint.
-  preload: false,
+  // Set above the fold (breadcrumb, eyebrow, header descriptor). With the
+  // default Arial-based fallback, the swap to JetBrains Mono changed line widths,
+  // re-wrapped the mobile breadcrumb and shifted the page hero by one line
+  // (CLS ~0.17 on some loads). Real monospace fallbacks share its 0.6em advance,
+  // so the line wraps identically before and after the swap.
+  preload: true,
+  adjustFontFallback: false,
+  fallback: ["Courier New", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
 export const fontVariables = `${display.variable} ${sans.variable} ${mono.variable}`;

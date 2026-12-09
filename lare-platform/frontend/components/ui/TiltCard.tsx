@@ -61,7 +61,7 @@ export function TiltCard({
   )}deg, transparent 30%, rgb(255 255 255 / 0.10) 50%, transparent 70%)`;
 
   function handleMove(e: React.PointerEvent<HTMLDivElement>) {
-    if (e.pointerType !== "mouse") return;
+    if (reduced || e.pointerType !== "mouse") return;
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -75,18 +75,16 @@ export function TiltCard({
     my.set(0.5);
   }
 
-  if (reduced) {
-    return <div className={cn("relative", className)}>{children}</div>;
-  }
-
+  // Same markup either way (a different tree caused hydration error #418);
+  // with reduced motion there is simply no tilt, lift, spotlight or glare.
   return (
     <div className="perspective">
       <m.div
         ref={ref}
         onPointerMove={handleMove}
-        onPointerEnter={(e) => e.pointerType === "mouse" && setActive(true)}
+        onPointerEnter={(e) => !reduced && e.pointerType === "mouse" && setActive(true)}
         onPointerLeave={handleLeave}
-        style={{ rotateX, rotateY, z }}
+        style={reduced ? undefined : { rotateX, rotateY, z }}
         className={cn("preserve-3d relative", className)}
       >
         {spotlight && (

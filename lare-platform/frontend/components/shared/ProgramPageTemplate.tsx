@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { shown } from "@/lib/verified";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { Program } from "@/content/programs";
 import { programs } from "@/content/programs";
@@ -9,6 +10,7 @@ import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
 
 export function ProgramPageTemplate({ program }: { program: Program }) {
+  const outcomes = shown(program.outcomes);
   const others = programs.filter((p) => p.slug !== program.slug);
 
   return (
@@ -17,13 +19,13 @@ export function ProgramPageTemplate({ program }: { program: Program }) {
         eyebrow="Government & institutional programmes"
         title={program.fullName}
         intro={program.summary}
-        crumbs={[{ label: "Programmes", href: "/programs" }, { label: program.name }]}
+        crumbs={[{ label: "Cloud Solutions", href: "/cloud-solutions" }, { label: "Programmes", href: "/cloud-solutions/programs" }, { label: program.name }]}
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
             {[
               ["Partner", program.partner],
               ["Status", program.status],
-              ["Period", program.period],
+              // "Period" hidden — "active since" dates are unconfirmed
               ["Location", program.location],
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
@@ -126,29 +128,31 @@ export function ProgramPageTemplate({ program }: { program: Program }) {
         </div>
       </section>
 
-      {/* Outcomes */}
-      <section className="section">
-        <div className="container-grid">
-          <SectionHeader
-            index={5}
-            label="Outcomes"
-            title="Where it stands."
-            intro="Figures marked pending verification have not yet been confirmed against the programme's own records. We publish them as provisional rather than rounding up."
-          />
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {program.outcomes.map((o) => (
-              <Reveal key={o.label}>
-                <StatCounter {...o} />
-              </Reveal>
-            ))}
+      {/* Outcomes — verified figures only; the section disappears when none are */}
+      {outcomes.length > 0 && (
+        <section className="section">
+          <div className="container-grid">
+            <SectionHeader
+              index={5}
+              label="Outcomes"
+              title="Where it stands."
+              intro="Figures marked pending verification have not yet been confirmed against the programme's own records. We publish them as provisional rather than rounding up."
+            />
+            <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+              {outcomes.map((o) => (
+                <Reveal key={o.label}>
+                  <StatCounter {...o} />
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Other programmes */}
       <section className="section border-t border-hairline">
         <div className="container-grid">
-          <p className="section-index mb-8">06 — Other programmes</p>
+          <p className="section-index mb-8">{outcomes.length > 0 ? "06" : "05"} — Other programmes</p>
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2">
             {others.map((other) => (
               <Link

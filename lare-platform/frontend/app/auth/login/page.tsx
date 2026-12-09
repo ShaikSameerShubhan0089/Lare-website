@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/metadata";
 import { Suspense } from "react";
 import { AuthShell } from "@/components/forms/AuthShell";
 import { LoginForm } from "@/components/forms/LoginForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Sign in",
   description: "Sign in to your LARE careers account.",
-  robots: { index: false, follow: false },
-};
+  path: "/auth/login",
+  noindex: true,
+});
 
 export default function LoginPage() {
   return (

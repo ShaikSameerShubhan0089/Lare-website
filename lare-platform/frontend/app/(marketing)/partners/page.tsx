@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
+import { metaFor } from "@/lib/metadata";
+import { RelatedLinks } from "@/components/shared/RelatedLinks";
+import { related } from "@/content/related";
+import { real } from "@/lib/placeholder";
 import { partnerCategories } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { LeadDialogTrigger } from "@/components/forms/LeadDialog";
 
-export const metadata: Metadata = {
-  title: "Partners",
-  description:
-    "Institutions, government bodies, industry associations and technology partners we work with — and how to become one.",
-  alternates: { canonical: "/partners" },
-};
+export const metadata: Metadata = metaFor("/partners");
 
 const partnerTypes = [
   {
@@ -70,12 +69,13 @@ export default function PartnersPage() {
           />
 
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {partnerCategories.map((cat) => (
+            {partnerCategories.filter((cat) => !cat.hold).map((cat) => (
               <article key={cat.name} className="flex h-full flex-col bg-surface p-7">
                 <h2 className="font-display text-lg">{cat.name}</h2>
                 <p className="mt-2.5 flex-1 text-caption text-fg-muted">{cat.body}</p>
+                {cat.examples.some((ex) => real(ex)) && (
                 <ul className="mt-6 space-y-1.5 border-t border-hairline pt-4">
-                  {cat.examples.map((ex, i) => (
+                  {cat.examples.filter((ex) => real(ex)).map((ex, i) => (
                     <li
                       key={i}
                       className="font-mono text-eyebrow uppercase text-fg-muted"
@@ -84,6 +84,7 @@ export default function PartnersPage() {
                     </li>
                   ))}
                 </ul>
+                )}
               </article>
             ))}
           </div>
@@ -155,6 +156,7 @@ export default function PartnersPage() {
           </div>
         </div>
       </section>
+      <RelatedLinks links={related["/partners"]} />
     </>
   );
 }
