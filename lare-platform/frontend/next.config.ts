@@ -35,6 +35,45 @@ const allowedDevOrigins = [
   ...(process.env.DEV_ORIGIN ? [process.env.DEV_ORIGIN] : []),
 ];
 
+const IS_PROD_SITE = process.env.NEXT_PUBLIC_SITE_ENV === "production";
+const IS_DEV = process.env.NODE_ENV === "development";
+
+/** The browser's API origin, when the browser calls the backend directly. */
+const apiOrigin = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_API_URL).origin : "";
+  } catch {
+    return "";
+  }
+})();
+
+/**
+ * Content-Security-Policy. The site loads nothing from other servers (fonts are
+ * self-hosted by next/font, images are local, /api is proxied), so everything
+ * is limited to our own origin.
+ *
+ * 'unsafe-inline' for scripts is required by Next.js's inline bootstrap scripts
+ * unless every page is rendered per request with a nonce, which would give up
+ * static rendering. The rest of the policy still blocks scripts, frames,
+ * plugins and form posts from anywhere else. Dev adds 'unsafe-eval' and
+ * websockets for hot reload.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${IS_DEV ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ""}${IS_DEV ? " ws: wss:" : ""}`,
+  "worker-src 'self' blob:",
+  "frame-src 'self'",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(IS_PROD_SITE ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Lets a verification build run beside a live `next dev` without both writing
@@ -78,6 +117,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          { key: "Content-Security-Policy", value: csp },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -85,10 +125,14 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // HTTPS only, remembered for a year. Live site only: a browser that
+          // saw it on localhost would refuse plain http there afterwards. No
+          // includeSubDomains, so other subdomains of the domain are not forced.
+          ...(IS_PROD_SITE
+            ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]
+            : []),
           // Non-production builds (local, preview, staging) are never indexed.
-          ...(process.env.NEXT_PUBLIC_SITE_ENV === "production"
-            ? []
-            : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
+          ...(IS_PROD_SITE ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
     ];
