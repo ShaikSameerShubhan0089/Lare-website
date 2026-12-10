@@ -42,7 +42,7 @@ export function AuthShell({
 
       {/* Ink side — value inversion rather than a stock photograph */}
       <div className="surface-dark noise hidden flex-col justify-between p-12 lg:flex">
-        <Logo variant="full" onInk width={150} />
+        <Logo onInk />
 
         <div>
           <p className="font-display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight">

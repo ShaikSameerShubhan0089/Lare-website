@@ -4,12 +4,12 @@ Generate the neutral LARE social card for the product pages.
     pip install Pillow
     python tools/make_lare_og.py
 
-Reads      frontend/public/lare-mark.png       mark only
 Writes     frontend/public/og-image-lare.png   1200x630, used by /products/*
 
 The product pages deliberately do not say which group company owns or provides
-each product, so this card carries only the mark and the word "LARE". It names
-neither Lare Consulting and Technologies nor LARE Cloud Solutions.
+each product. Each company has its own mark (the parent's "LS", the
+subsidiary's peacock), so using either would imply an owner. This card is the
+typeset word "LARE" with the gold rule, and no mark.
 
 Shares its palette, fonts and helpers with make_group_og.py.
 """
@@ -23,20 +23,15 @@ def main() -> None:
     card = Image.new("RGB", (W, H), PAPER)
     draw = ImageDraw.Draw(card)
 
-    mark = Image.open(PUB / "lare-mark.png").convert("RGBA")
-    mark_h = 330
-    mark = mark.resize((round(mark.width * mark_h / mark.height), mark_h), Image.LANCZOS)
-
-    big = font("bold", 150)
-    word_w = sum(draw.textlength(ch, font=big) for ch in "LARE") + 3 * 26
-    gap = 80
-    total = mark.width + gap + word_w
-    mx = round((W - total) / 2)
-    card.paste(mark, (mx, (H - mark_h) // 2), mark)
-
-    tx = mx + mark.width + gap
-    tracked(draw, (tx, 190), "LARE", big, NAVY_900, 26)
-    draw.rectangle((tx + 6, 400, tx + 96, 405), fill=GOLD)
+    big = font("bold", 190)
+    tracking = 34
+    word_w = sum(draw.textlength(ch, font=big) for ch in "LARE") + 3 * tracking
+    top, bottom = draw.textbbox((0, 0), "LARE", font=big)[1::2]
+    x = round((W - word_w) / 2)
+    y = round((H - (bottom - top)) / 2 - top - 30)
+    tracked(draw, (x, y), "LARE", big, NAVY_900, tracking)
+    rule_y = y + bottom + 48
+    draw.rectangle((W // 2 - 60, rule_y, W // 2 + 60, rule_y + 6), fill=GOLD)
 
     out = PUB / "og-image-lare.png"
     card.save(out, optimize=True)

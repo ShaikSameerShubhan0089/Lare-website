@@ -95,9 +95,17 @@ export function Footer() {
 
         {/* Link grid */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-3 lg:grid-cols-5">
-          {/* Same text lockup as the header — the image logo carries the subsidiary's name */}
+          {/* Both companies, each with its own mark: the parent first, then its subsidiary. */}
           <div className="col-span-2 flex flex-col gap-5 md:col-span-3 md:flex-row md:items-center md:justify-between lg:col-span-5">
-            <Logo onInk />
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link href="/" aria-label={`${parent.name} home`}>
+                {/* Full logos, both 104px tall: 956x861 and 828x908 artwork. */}
+                <Logo variant="full" onInk width={115} />
+              </Link>
+              <Link href="/cloud-solutions" aria-label={`${site.name} home`}>
+                <Logo company="cloud" variant="full" onInk width={95} />
+              </Link>
+            </div>
             <p className="max-w-md text-caption leading-relaxed text-fg-muted">
               Software development and engineering services. Parent company of{" "}
               {site.name}.
