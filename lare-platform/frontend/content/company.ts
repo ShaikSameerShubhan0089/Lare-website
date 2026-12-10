@@ -95,12 +95,12 @@ export const foundingCommittee: Person[] = [
   },
   {
     name: "Babu Kottacheruvu Shaik",
-    role: "Director of Human Resources, Operations & Business Development",
+    role: "Director of Human Resource, Operations & Business Development",
     sub: "Founding Committee",
     initials: "BK",
     photo: "/team/babu-shaik.jpg",
     companies: BOTH,
-    expertise: ["Human resources", "Operations", "Business development"],
+    expertise: ["Human resource", "Operations", "Business development"],
   },
 ];
 
