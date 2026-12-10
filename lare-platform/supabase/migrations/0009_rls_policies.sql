@@ -32,9 +32,13 @@ begin
       and tablename <> 'schema_migrations'
   loop
     execute format('alter table public.%I enable row level security', t.tablename);
-    -- Table owners bypass RLS unless forced. Without this the policies below
-    -- are silently inert for the owning role.
-    execute format('alter table public.%I force row level security', t.tablename);
+    -- NOT forced, on purpose. The FastAPI backend connects as the table owner
+    -- and enforces access in Python; it never sets request.jwt.claim.*. A table
+    -- owner bypasses RLS only while it is not forced. On Supabase the owner also
+    -- had BYPASSRLS, so forcing was inert there; on Cloud SQL no role can hold
+    -- BYPASSRLS, and forcing blocked the owner from every table (seed inserts
+    -- in 0010 failed). The policies below still apply to anon and authenticated.
+    execute format('alter table public.%I no force row level security', t.tablename);
   end loop;
 end $$;
 

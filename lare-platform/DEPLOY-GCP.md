@@ -185,7 +185,7 @@ python3 tools/migrate.py --database-url "$DST" --status   # all 0000–0011 appl
 
 If `--dry-run` reports an error, **stop and send me the output**. Don't try to work around it in the database.
 
-The `lare` user owns every table it created. The API connects as `lare` too, which is how it worked on Supabase (as the table owner, so row-level security policies don't block it).
+The `lare` user owns every table it created. The API connects as `lare` too, and enforces access in its own code. Row-level security is enabled but **not forced** (migration `0009`), so the owner is not blocked by it; it still applies to the `anon` and `authenticated` roles. Cloud SQL cannot give any role BYPASSRLS, so a forced policy would lock the API out of every table.
 
 ---
 
