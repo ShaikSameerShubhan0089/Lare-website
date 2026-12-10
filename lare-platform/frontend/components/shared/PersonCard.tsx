@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /**
  * Team portrait card.
  *
- * All five photographs are studio headshots on a navy field at a matched 4:5
+ * All the photographs are studio headshots on a navy field at a matched 4:5
  * crop (see tools/make_team_photos.py), so the card leans into that: a full-bleed
  * portrait with a gradient scrim carrying the name, rather than a circular avatar
  * floating above centred text.
@@ -70,11 +70,13 @@ export function PersonCard({
             {person.name}
           </h3>
           <p className="mt-1.5 text-caption leading-snug text-white/70">{person.role}</p>
-          {/* Confirmed company only — see Person.company */}
-          {person.company && (
-            <p className="mt-2 font-mono text-eyebrow uppercase text-white/60">
-              {companies[person.company].name}
-            </p>
+          {/* Both group companies, parent first — see Person.companies */}
+          {person.companies.length > 0 && (
+            <ul className="mt-3 space-y-1 font-mono text-eyebrow uppercase text-white/60">
+              {person.companies.map((c) => (
+                <li key={c}>{companies[c].name}</li>
+              ))}
+            </ul>
           )}
         </div>
       </div>

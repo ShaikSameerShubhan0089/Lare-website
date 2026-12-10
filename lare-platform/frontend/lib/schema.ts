@@ -25,7 +25,7 @@ export const siteGraph = {
       legalName: parent.legalName,
       alternateName: parent.shortName,
       url: site.url,
-      logo: `${site.url}/lare-mark.png`,
+      logo: `${site.url}/lct-mark.png`,
       description: GROUP_DESCRIPTION,
       // Added automatically once the [PLACEHOLDER] values in content/site.ts are filled in.
       ...(confirmed(parent.founded) ? { foundingDate: parent.founded } : {}),
@@ -38,7 +38,7 @@ export const siteGraph = {
       "@id": SUBSIDIARY_ID,
       name: site.name,
       url: `${site.url}/cloud-solutions`,
-      logo: `${site.url}/lare-mark.png`,
+      logo: `${site.url}/cloud-mark.png`,
       slogan: site.tagline,
       email: site.email,
       foundingDate: String(site.founded),

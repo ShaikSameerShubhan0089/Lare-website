@@ -4,7 +4,7 @@ Generate the group (parent company) social card.
     pip install Pillow
     python tools/make_group_og.py
 
-Reads      frontend/public/lare-mark.png        mark only (produced by make_brand_assets.py)
+Reads      frontend/public/lct-mark.png         the parent's "LS" mark (produced by make_brand_assets.py)
 Writes     frontend/public/og-image-group.png   1200x630, used by `/` and as the site default
 
 The existing og-image.png carries the "LARE / CLOUD SOLUTIONS" lockup, so it stays
@@ -63,7 +63,7 @@ def main() -> None:
     card = Image.new("RGB", (W, H), PAPER)
     draw = ImageDraw.Draw(card)
 
-    mark = Image.open(PUB / "lare-mark.png").convert("RGBA")
+    mark = Image.open(PUB / "lct-mark.png").convert("RGBA")
     mark_h = 330
     mark = mark.resize((round(mark.width * mark_h / mark.height), mark_h), Image.LANCZOS)
     mx, my = 120, (H - mark_h) // 2

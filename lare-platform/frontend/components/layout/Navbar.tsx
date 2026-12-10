@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { isCloudSolutionsPath, parent, type NavItem } from "@/content/site";
+import { isCloudSolutionsPath, parent, site, type NavItem } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -87,10 +87,14 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
    * whole header, so the nav, search and toggle flip to their light-on-dark
    * treatment without a single hardcoded colour.
    */
-  // Both the group homepage and Cloud Solutions open on a full-bleed dark navy
-  // hero: transparent header, white text, logo on its light plate.
-  const overDarkHero =
-    (pathname === "/" || pathname === "/cloud-solutions") && !scrolled && !openMenu;
+  // Every page except sign-in opens on a full-bleed dark navy hero (the two
+  // homepages, PageHero, the 404): transparent header, white text, logo on its
+  // light plate.
+  const overDarkHero = !pathname.startsWith("/auth") && !scrolled && !openMenu;
+
+  // Each company's pages carry that company's mark: the peacock under
+  // /cloud-solutions, the parent's "LS" mark everywhere else.
+  const inCloud = isCloudSolutionsPath(pathname);
 
   /** Primary call to action follows the section: software by default, training on Cloud Solutions pages. */
   const cta = isCloudSolutionsPath(pathname)
@@ -126,8 +130,12 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
         {/* Spacing leaves real slack at 1280px (the row used to fit with 0px to
             spare, so font rendering or zoom differences made items wrap). */}
         <div className="flex h-[72px] items-center justify-between gap-3 sm:gap-4 xl:gap-5">
-          <Link href="/" className="shrink-0" aria-label={`${parent.name} — home`}>
-            <Logo priority onInk={overDarkHero} />
+          <Link
+            href={inCloud ? "/cloud-solutions" : "/"}
+            className="shrink-0"
+            aria-label={inCloud ? `${site.name} home` : `${parent.name} home`}
+          >
+            <Logo priority company={inCloud ? "cloud" : "parent"} onInk={overDarkHero} />
           </Link>
 
           {/* Desktop navigation */}

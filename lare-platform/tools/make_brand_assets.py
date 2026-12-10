@@ -1,31 +1,43 @@
 """
-Generate the site's brand assets from the source logos.
+Generate the site's brand assets from the source logos, one set per company.
 
     pip install Pillow
     python tools/make_brand_assets.py
 
-Reads      frontend/logos/logo.png   full lockup (mark + "LARE / CLOUD SOLUTIONS")
-           frontend/logos/icon.png   mark only
+Reads (frontend/logos/)
+    Laretechnologies.png       Lare Consulting and Technologies: full logo ("LS" mark + wordmark)
+    Laretechnologiesicon.png   Lare Consulting and Technologies: "LS" mark only
+    Larecloud.png              LARE Cloud Solutions: full logo (peacock mark + wordmark)
+    Larecloudicon.png          LARE Cloud Solutions: peacock mark only
 
-Writes     frontend/public/lare-logo.png   transparent lockup, in-page use
-           frontend/public/lare-mark.png   transparent mark, navbar
-           frontend/app/icon.png           512px favicon (Next picks this up by name)
-           frontend/app/apple-icon.png     180px apple-touch-icon
-           frontend/public/og-image.png    1200x630 social card
+Writes
+    frontend/public/lct-logo.png      parent full logo, transparent
+    frontend/public/lct-mark.png      parent mark, transparent (header, footer, JSON-LD)
+    frontend/public/cloud-logo.png    subsidiary full logo, transparent
+    frontend/public/cloud-mark.png    subsidiary mark, transparent
+    frontend/app/icon.png, apple-icon.png
+        favicon for the group site: the parent's mark
+    frontend/app/(marketing)/cloud-solutions/icon.png, apple-icon.png
+        favicon for /cloud-solutions: the subsidiary's mark (Next applies
+        icon files per route segment)
+    frontend/public/og-image.png      1200x630 social card for /cloud-solutions
 
-Re-run this whenever the source logos change, then check the trimmed dimensions it
-prints against the intrinsic width/height props in components/ui/Logo.tsx.
+The parent's social card is made by make_group_og.py and the neutral product
+card by make_lare_og.py; both read the files written here, so run this first.
+
+Re-run this whenever a source logo changes, then check the trimmed sizes it
+prints against the width/height props in components/ui/Logo.tsx.
 
 Background removal
 ------------------
-Both sources arrive as opaque navy artwork on a near-white field. Note that
-`icon.png` is RGBA yet 100% opaque, so image mode alone is not a reliable signal —
-hence `has_real_transparency`.
+The sources arrive as opaque artwork on a near-white field (some carry an alpha
+channel that is fully opaque, so image mode alone is not a reliable signal --
+hence `has_real_transparency`).
 
 Removal is a flood fill inward from the four corners, not a global colour key.
 Keying on "near white" would punch holes through the light highlights inside the
-artwork; flood fill only removes background actually connected to the outside edge,
-and stops cleanly at the baked-in drop shadow instead of scrubbing it away.
+artwork; flood fill only removes background actually connected to the outside
+edge, and stops cleanly at the baked-in drop shadow instead of scrubbing it away.
 """
 
 from pathlib import Path
@@ -102,33 +114,40 @@ def on_plate(mark: Image.Image, size: int, pad_ratio: float = 0.12) -> Image.Ima
 
 
 def main() -> None:
-    full = load_transparent(SRC / "logo.png")
-    mark = load_transparent(SRC / "icon.png")
+    CLOUD_APP = APP / "(marketing)" / "cloud-solutions"
+    sets = {
+        "lct": (SRC / "Laretechnologies.png", SRC / "Laretechnologiesicon.png"),
+        "cloud": (SRC / "Larecloud.png", SRC / "Larecloudicon.png"),
+    }
+    marks = {}
+    written = []
+    for key, (logo_src, mark_src) in sets.items():
+        full = load_transparent(logo_src)
+        mark = load_transparent(mark_src)
+        marks[key] = mark
+        print(f"{key:<6} trimmed logo : {full.size}  aspect {full.width / full.height:.2f}")
+        print(f"{key:<6} trimmed mark : {mark.size}  aspect {mark.width / mark.height:.2f}")
+        fit(full, 1000).save(PUB / f"{key}-logo.png", optimize=True)
+        fit(mark, 600).save(PUB / f"{key}-mark.png", optimize=True)
+        written += [PUB / f"{key}-logo.png", PUB / f"{key}-mark.png"]
+        if key == "cloud":
+            og = Image.new("RGBA", (1200, 630), PAPER + (255,))
+            lock = fit(full, 470)
+            og.paste(lock, ((1200 - lock.width) // 2, (630 - lock.height) // 2), lock)
+            og.convert("RGB").save(PUB / "og-image.png", optimize=True)
+            written.append(PUB / "og-image.png")
+    print("  -> check these against the width/height props in components/ui/Logo.tsx")
+    print()
 
-    print(f"trimmed lockup : {full.size}  aspect {full.width / full.height:.2f}")
-    print(f"trimmed mark   : {mark.size}  aspect {mark.width / mark.height:.2f}")
-    print("  -> check these against the width/height props in components/ui/Logo.tsx\n")
+    for folder, key in ((APP, "lct"), (CLOUD_APP, "cloud")):
+        on_plate(marks[key], 192).save(folder / "icon.png", optimize=True)
+        on_plate(marks[key], 180).save(folder / "apple-icon.png", optimize=True)
+        written += [folder / "icon.png", folder / "apple-icon.png"]
 
-    fit(full, 1000).save(PUB / "lare-logo.png", optimize=True)
-    fit(mark, 600).save(PUB / "lare-mark.png", optimize=True)
-    on_plate(mark, 512).save(APP / "icon.png", optimize=True)
-    on_plate(mark, 180).save(APP / "apple-icon.png", optimize=True)
-
-    og = Image.new("RGBA", (1200, 630), PAPER + (255,))
-    lock = fit(full, 470)
-    og.paste(lock, ((1200 - lock.width) // 2, (630 - lock.height) // 2), lock)
-    og.convert("RGB").save(PUB / "og-image.png", optimize=True)
-
-    for p in (
-        PUB / "lare-logo.png",
-        PUB / "lare-mark.png",
-        APP / "icon.png",
-        APP / "apple-icon.png",
-        PUB / "og-image.png",
-    ):
+    for p in written:
         im = Image.open(p)
         rel = p.relative_to(ROOT).as_posix()
-        print(f"  {rel:<32} {im.size[0]:>4}x{im.size[1]:<5} {p.stat().st_size // 1024:>4} kB")
+        print(f"  {rel:<58} {im.size[0]:>4}x{im.size[1]:<5} {p.stat().st_size // 1024:>4} kB")
 
 
 if __name__ == "__main__":

@@ -18,15 +18,15 @@ import { seo, type SeoEntry, type SeoPath } from "@/content/seo";
 export const OG = {
   parent: {
     url: "/og-image-group.png",
-    alt: `${parent.name} logo: the LARE mark beside "LARE Consulting and Technologies, Software Development & Engineering"`,
+    alt: `${parent.name} logo: the blue and gold LS mark beside "LARE Consulting and Technologies, Software Development & Engineering"`,
   },
   cloud: {
     url: "/og-image.png",
-    alt: `${site.name} logo: the LARE mark above "LARE Cloud Solutions"`,
+    alt: `${site.name} logo: the peacock mark above "LARE Cloud Solutions"`,
   },
   neutral: {
     url: "/og-image-lare.png",
-    alt: "The LARE mark beside the word LARE",
+    alt: "The word LARE above a short gold line",
   },
 } as const;
 

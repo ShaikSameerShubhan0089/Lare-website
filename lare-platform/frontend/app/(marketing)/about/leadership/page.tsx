@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { metaFor } from "@/lib/metadata";
 import { RelatedLinks } from "@/components/shared/RelatedLinks";
 import { related } from "@/content/related";
-import { advisoryCommittee, foundingCommittee } from "@/content/company";
+import { leadership, advisoryCommittee, financeCommittee, foundingCommittee } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -12,18 +12,17 @@ import { PersonCard } from "@/components/shared/PersonCard";
 import { JsonLd, personData } from "@/components/seo/JsonLd";
 
 /**
- * Person structured data only for people whose company is confirmed (the
- * `company` field in content/company.ts), using exactly the name and title
- * shown on their card.
+ * Person structured data, using exactly the name, title and companies shown on
+ * each card (content/company.ts).
  */
-const people = [...foundingCommittee, ...advisoryCommittee]
-  .filter((p) => p.company)
+const people = leadership
+  .filter((p) => p.companies.length > 0)
   .map((p) =>
     personData({
       id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       name: p.name,
       jobTitle: p.role,
-      company: p.company!,
+      companies: p.companies,
       image: p.photo,
     }),
   );
@@ -39,7 +38,7 @@ export default function LeadershipPage() {
       <PageHero
         eyebrow="About — Leadership"
         title="The people behind LARE."
-        intro="A founding committee that runs the company day to day, and an advisory committee that keeps it honest."
+        intro="A founding committee that runs the company day to day, a finance committee that looks after its money, and an advisory committee that keeps it honest."
         crumbs={[{ label: "About", href: "/about" }, { label: "Leadership" }]}
       />
 
@@ -49,7 +48,7 @@ export default function LeadershipPage() {
           index={1}
           label="Founding committee"
           title="Who runs the company."
-          intro="Three founders across strategy, AI and technology, and engineering and operations. Everyone here still touches delivery."
+          intro="Three founders across company strategy; software engineering, AI and technology; and people, operations and business development. Everyone here still touches delivery."
         />
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -61,10 +60,27 @@ export default function LeadershipPage() {
         </div>
       </Section>
 
+      {/* Finance committee */}
+      <Section tone="light" backdrop="grid">
+        <SectionHeader
+          index={2}
+          label="Finance committee"
+          title="Who looks after the money."
+        />
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {financeCommittee.map((person, i) => (
+            <Reveal key={person.name} delay={i * 0.1} variant="scale">
+              <PersonCard person={person} />
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
       {/* Advisory committee */}
       <Section tone="dark" backdrop="aurora">
         <SectionHeader
-          index={2}
+          index={3}
           label="Advisory committee"
           title={
             <>

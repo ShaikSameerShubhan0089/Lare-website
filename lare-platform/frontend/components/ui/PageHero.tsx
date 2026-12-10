@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Parallax, RevealWords } from "./Reveal";
-import { Aurora, GradientMesh } from "./Backdrops";
+import { PageHeroVisual } from "./PageHeroVisual";
 
 export type Crumb = { label: string; href?: string };
 
@@ -12,8 +12,10 @@ export type Crumb = { label: string; href?: string };
  * Shared hero for every route below the homepage — ~35 pages inherit their look
  * from this one component.
  *
- * `tone` picks the surface band. Dark heroes carry the aurora backdrop and are
- * used for product pages, where the extra drama is warranted.
+ * Every PageHero opens on the animated navy hero, like the homepages: the wave
+ * lattice on LARE Cloud Solutions pages, the circuit everywhere else. It sits
+ * under the transparent header (see `overDarkHero` in
+ * components/layout/Navbar.tsx).
  */
 export function PageHero({
   eyebrow,
@@ -22,7 +24,7 @@ export function PageHero({
   crumbs = [],
   actions,
   aside,
-  tone = "light",
+  visual,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -30,9 +32,11 @@ export function PageHero({
   crumbs?: Crumb[];
   actions?: ReactNode;
   aside?: ReactNode;
+  /** Kept for existing callers; every hero is now dark. */
   tone?: "light" | "dark";
+  /** Force a variant; by default it follows the section (see PageHeroVisual). */
+  visual?: "circuit" | "lattice";
 }) {
-  const dark = tone === "dark";
 
   return (
     <>
@@ -40,13 +44,19 @@ export function PageHero({
     <header
       className={cn(
         "relative isolate overflow-hidden border-b border-hairline",
-        dark ? "surface-dark noise" : "surface-light",
+        "surface-dark noise -mt-[72px] pt-[72px]",
       )}
     >
-      {dark ? <Aurora /> : <GradientMesh />}
-      {!dark && (
-        <div className="grid-fade pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      )}
+      <PageHeroVisual variant={visual} />
+      {/* Scrim, as on the homepage: text contrast never depends on the animation. */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(100deg, rgba(6,13,31,0.94) 0%, rgba(6,13,31,0.82) 42%, rgba(6,13,31,0.62) 70%, rgba(6,13,31,0.45) 100%)",
+        }}
+        aria-hidden
+      />
 
       <div className="container-grid relative py-16 md:py-24 lg:py-28">
         {crumbs.length > 0 && (
