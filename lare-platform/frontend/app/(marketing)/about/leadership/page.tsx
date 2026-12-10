@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { metaFor } from "@/lib/metadata";
 import { RelatedLinks } from "@/components/shared/RelatedLinks";
 import { related } from "@/content/related";
-import { leadership, advisoryCommittee, financeCommittee, foundingCommittee } from "@/content/company";
+import { leadership, personSlug, advisoryCommittee, financeCommittee, foundingCommittee } from "@/content/company";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -19,11 +19,13 @@ const people = leadership
   .filter((p) => p.companies.length > 0)
   .map((p) =>
     personData({
-      id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      id: personSlug(p),
       name: p.name,
       jobTitle: p.role,
       companies: p.companies,
       image: p.photo,
+      committee: p.sub,
+      sameAs: p.sameAs,
     }),
   );
 

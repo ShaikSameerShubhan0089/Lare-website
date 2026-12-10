@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { companies } from "@/content/group";
-import type { Person } from "@/content/company";
+import { personSlug, type Person } from "@/content/company";
 import { cn } from "@/lib/utils";
 
 /**
@@ -25,7 +25,9 @@ export function PersonCard({
 }) {
   return (
     <article
+      id={personSlug(person)}
       className={cn(
+        "scroll-mt-28",
         "group glass glass-hover relative overflow-hidden rounded-3xl",
         className,
       )}
@@ -34,7 +36,7 @@ export function PersonCard({
         {person.photo ? (
           <Image
             src={person.photo}
-            alt={`${person.name}, ${person.role}`}
+            alt={`${person.name}, ${person.role}, ${person.companies.map((c) => companies[c].name).join(" and ")}`}
             width={640}
             height={800}
             priority={priority}

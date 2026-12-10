@@ -117,19 +117,27 @@ export function personData({
   jobTitle,
   companies,
   image,
+  committee,
+  sameAs,
 }: {
   id: string;
   name: string;
   jobTitle: string;
   companies: CompanyKey[];
   image?: string;
+  /** e.g. "Founding Committee", exactly as on the card. */
+  committee?: string;
+  sameAs?: string[];
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${pageUrl("/about/leadership")}#${id}`,
+    url: `${pageUrl("/about/leadership")}#${id}`,
     name,
     jobTitle,
+    ...(committee ? { description: `${committee}, ${jobTitle}` } : {}),
+    ...(sameAs?.length ? { sameAs } : {}),
     ...(image ? { image: `${site.url}${image}` } : {}),
     worksFor: companies.map((c) => ({ "@id": c === "parent" ? PARENT_ID : SUBSIDIARY_ID })),
   };

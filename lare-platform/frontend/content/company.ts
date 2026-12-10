@@ -68,7 +68,13 @@ export type Person = {
    */
   companies: CompanyKey[];
   expertise: string[];
+  /** The person's own profile pages elsewhere (supplied by them), for search engines. */
+  sameAs?: string[];
 };
+
+/** Anchor on /about/leadership, e.g. #shaik-sameer. */
+export const personSlug = (p: Pick<Person, "name">) =>
+  p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /**
  * Founding committee. Names, titles and photographs supplied by the company.
@@ -92,6 +98,7 @@ export const foundingCommittee: Person[] = [
     photo: "/team/sameer-shaik.jpg",
     companies: BOTH,
     expertise: ["Software engineering", "AI strategy", "Technology"],
+    sameAs: ["https://shaiksameershubhan.netlify.app/"],
   },
   {
     name: "Babu Kottacheruvu Shaik",
