@@ -115,13 +115,13 @@ export function personData({
   id,
   name,
   jobTitle,
-  company,
+  companies,
   image,
 }: {
   id: string;
   name: string;
   jobTitle: string;
-  company: CompanyKey;
+  companies: CompanyKey[];
   image?: string;
 }) {
   return {
@@ -131,6 +131,6 @@ export function personData({
     name,
     jobTitle,
     ...(image ? { image: `${site.url}${image}` } : {}),
-    worksFor: { "@id": company === "parent" ? PARENT_ID : SUBSIDIARY_ID },
+    worksFor: companies.map((c) => ({ "@id": c === "parent" ? PARENT_ID : SUBSIDIARY_ID })),
   };
 }

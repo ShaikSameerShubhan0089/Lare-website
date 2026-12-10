@@ -50,6 +50,9 @@ export const values = [
   },
 ];
 
+/** Confirmed by the company: every leader serves both companies, parent first. */
+const BOTH: CompanyKey[] = ["parent", "cloud-solutions"];
+
 export type Person = {
   name: string;
   role: string;
@@ -60,11 +63,10 @@ export type Person = {
   /** Path under /public. Omit to render the initials monogram. */
   photo?: string;
   /**
-   * The group company this person's role belongs to. Set ONLY once the company
-   * confirms it — the card shows a label only when present. No one is assigned
-   * a parent-company role until confirmed.
+   * The group companies this person serves, as confirmed by the company. Every
+   * card lists them in this order, parent first.
    */
-  company?: CompanyKey;
+  companies: CompanyKey[];
   expertise: string[];
 };
 
@@ -79,24 +81,26 @@ export const foundingCommittee: Person[] = [
     sub: "Founding Committee",
     initials: "ST",
     photo: "/team/shiva-naga-teja.jpg",
+    companies: BOTH,
     expertise: ["Strategy", "ProEdge", "Government programmes"],
   },
   {
     name: "Shaik Sameer",
-    role: "Director of AI & Strategy",
+    role: "Director of Software Engineering, AI Strategy & Technology",
     sub: "Founding Committee",
     initials: "SS",
     photo: "/team/sameer-shaik.jpg",
-    company: "cloud-solutions",
-    expertise: ["AI strategy", "Platform architecture", "Applied ML"],
+    companies: BOTH,
+    expertise: ["Software engineering", "AI strategy", "Technology"],
   },
   {
     name: "Babu Kottacheruvu Shaik",
-    role: "Director — Software Engineering, Operations & Business Development",
+    role: "Director of Human Resources, Operations & Business Development",
     sub: "Founding Committee",
     initials: "BK",
     photo: "/team/babu-shaik.jpg",
-    expertise: ["Software engineering", "Operations", "Business development"],
+    companies: BOTH,
+    expertise: ["Human resources", "Operations", "Business development"],
   },
 ];
 
@@ -111,6 +115,7 @@ export const advisoryCommittee: Person[] = [
     sub: "Advisory Committee",
     initials: "SK",
     photo: "/team/sumanth-k.jpg",
+    companies: BOTH,
     expertise: ["Chief adviser", "Strategy", "Governance"],
   },
   {
@@ -119,12 +124,35 @@ export const advisoryCommittee: Person[] = [
     sub: "Advisory Committee",
     initials: "SK",
     photo: "/team/srikanth-k.jpg",
+    companies: BOTH,
     expertise: ["Advisory", "Strategy"],
   },
 ];
 
+/** Finance committee. Name, title, photograph and skills supplied by the company. */
+export const financeCommittee: Person[] = [
+  {
+    name: "Ramesh Muttineni",
+    role: "Chief Financial Officer",
+    sub: "Finance Committee",
+    initials: "RM",
+    photo: "/team/ramesh-muttineni.jpg",
+    companies: BOTH,
+    expertise: [
+      "ServiceNow development",
+      "IT Service Management (ITSM)",
+      "Workflow automation",
+      "JavaScript & Glide scripting",
+    ],
+  },
+];
+
 /** Flat list, for the search index and anywhere a single roster is wanted. */
-export const leadership: Person[] = [...foundingCommittee, ...advisoryCommittee];
+export const leadership: Person[] = [
+  ...foundingCommittee,
+  ...financeCommittee,
+  ...advisoryCommittee,
+];
 
 /**
  * Drawn from the company LinkedIn profile. Exact months are @placeholder — order

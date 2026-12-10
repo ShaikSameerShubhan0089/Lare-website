@@ -20,9 +20,11 @@
 > | MSME RAMP | 180+ MSMEs | **20+ MSMEs**, 4 clusters |
 > | Products | 2 | **4** — LARE LMS, LARE Drive, Vidya Verse, Sarkari Quest |
 >
-> **Leadership photographs are now in.** Five portraits supplied and normalised —
-> see `tools/make_team_photos.py`. The `/about/leadership` page has a founding
-> committee and an advisory committee, matching the structure you asked for.
+> **Leadership photographs are now in.** Six portraits supplied and normalised to
+> 640×800 (`tools/make_team_photos.py`; the CFO's from `frontend/pics/CFO.png`).
+> The `/about/leadership` page has founding, finance and advisory committees.
+> Every card lists both companies, LARE Consulting and Technologies first, as
+> confirmed by the company.
 >
 > Still needed from you:
 >
@@ -89,7 +91,7 @@ Search the codebase for `@placeholder` and `TODO-CONTENT` to find these in situ.
 
 | What | Where it's referenced | Status |
 |---|---|---|
-| Logo files | `frontend/logos/logo.png` (lockup) + `logos/icon.png` (mark) → generated into `public/lare-logo.png`, `public/lare-mark.png`, `app/icon.png`, `app/apple-icon.png`, `public/og-image.png` | ✅ Done |
+| Logo files | One set per company in `frontend/logos/` (`Laretechnologies*.png` for the parent, `Larecloud*.png` for LARE Cloud Solutions) → `tools/make_brand_assets.py` generates `public/lct-*.png`, `public/cloud-*.png`, both favicons and `public/og-image.png`. Parent files replaced with sharper exports (logo 1402×1122, mark 433×466). The logo now reads "Consulting & Technologies Pvt. Ltd.", matching the site. | ✅ Done |
 | OG image | `frontend/public/og-image.png` (1200×630), wired in `app/layout.tsx` | ✅ Done |
 | Favicon | `frontend/app/icon.png` (512) + `apple-icon.png` (180) — Next picks these up by filename | ✅ Done |
 | **Reversed / knockout logo** | — | 🔴 **Needed.** See below. |
@@ -126,7 +128,7 @@ paper-coloured plate (`onInk`, plus `dark:` variants). That is a legitimate, com
 pattern, but it reads as a light chip pasted onto a dark page.
 
 Ask your designer for a **reversed logo** — mark and wordmark in paper/white — then
-drop it in as `public/lare-logo-reversed.png` and `public/lare-mark-reversed.png` and
+drop it in as reversed versions of `public/lct-*.png` and `public/cloud-*.png` and
 switch the `onInk` branch in `Logo.tsx` to use it instead of the plate. A handful of
 lines.
 
