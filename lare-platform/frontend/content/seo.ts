@@ -36,7 +36,7 @@ export const seo = {
     kind: "parent",
     title: "Leadership",
     description:
-      "Meet the people who lead the LARE group: a founding committee that runs the company day to day, and an advisory committee of co-founders.",
+      "Meet the people who lead the LARE group: the founding committee that runs the company, the finance committee and an advisory committee of co-founders.",
   },
   "/about/media": {
     kind: "parent",

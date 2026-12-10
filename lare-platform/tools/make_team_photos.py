@@ -38,6 +38,7 @@ PEOPLE = [
     ("Advisory member to.png", "srikanth-k", 0.02),
     ("sameer-shaik.png", "sameer-shaik", 0.10),
     ("babu-shaik.png", "babu-shaik", 0.10),
+    ("CFO.png", "ramesh-muttineni", 0.33),
 ]
 
 

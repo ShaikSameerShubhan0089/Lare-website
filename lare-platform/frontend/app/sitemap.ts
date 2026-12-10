@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { services } from "@/content/services";
 import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
+import { leadership } from "@/content/company";
 import {
   visibleStories,
   visiblePosts as posts,
@@ -13,6 +14,16 @@ import {
 } from "@/content/availability";
 
 type Entry = MetadataRoute.Sitemap[number];
+
+/**
+ * Image sitemap entries: the photographs and logos that appear on a page, so
+ * image search can find them and tie them to that page.
+ */
+const IMAGES: Record<string, string[]> = {
+  "/": [`${site.url}/lct-logo.png`, `${site.url}/cloud-logo.png`],
+  "/cloud-solutions": [`${site.url}/cloud-logo.png`],
+  "/about/leadership": leadership.flatMap((p) => (p.photo ? [`${site.url}${p.photo}`] : [])),
+};
 
 /**
  * Only canonical, indexable pages that return 200. Every path goes through
@@ -32,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ): Entry => ({
     url: path === "/" ? site.url : `${site.url}${path}`,
     ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
+    ...(IMAGES[path] ? { images: IMAGES[path] } : {}),
     changeFrequency,
     priority,
   });
