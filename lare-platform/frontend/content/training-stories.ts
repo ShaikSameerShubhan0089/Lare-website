@@ -41,8 +41,8 @@ const aiwCover = photo(AIW, "inauguration", 1080, 1144,
 // ── Ramaiah University of Applied Sciences — 12-day workshop ─────────────────
 const RUAS = "ramaiah-python-cp";
 const ruasCover = photo(RUAS, "group-photo", 1600, 717,
-  "Students of the 12-day Python and competitive programming workshop at Ramaiah University of Applied Sciences",
-  "Participants of the 12-day Python and competitive programming workshop.");
+  `Students of the 12-day Python and competitive programming workshop at Ramaiah University of Applied Sciences, February 2026, conducted by ${SAMEER}`,
+  "Participants of the 12-day Python and competitive programming workshop, February 2026.");
 
 // ── RAMP E-SDP batches, Annamayya district ───────────────────────────────────
 const ESDP = "ramp-esdp-annamayya";
@@ -164,10 +164,11 @@ export const trainingStories: CaseStudy[] = [
     service: "Placement readiness",
     company: "cloud-solutions",
     year: "2026",
+    people: [SAMEER_SLUG],
     challenge:
-      "Campus placement tests reward students who can turn a problem into correct, efficient code under time pressure. LARE Cloud Solutions ran a 12-day workshop in Python and competitive programming at Ramaiah University of Applied Sciences, aimed squarely at placement readiness.",
+      `Campus placement tests reward students who can turn a problem into correct, efficient code under time pressure. In February 2026, LARE Cloud Solutions ran a 12-day workshop in Python and competitive programming at Ramaiah University of Applied Sciences, aimed squarely at placement readiness. It was conducted by ${SAMEER}.`,
     approach: [
-      "Twelve days of hands-on training in Python, from the fundamentals to writing clean, working programs.",
+      `Twelve days of hands-on training in Python, led by ${SAMEER}, from the fundamentals to writing clean, working programs.`,
       "Competitive programming practice: reading a problem carefully, choosing an approach and getting to a correct, efficient solution against the clock.",
       "Every session pointed at the same goal: being ready for the coding rounds of campus placements.",
     ],
@@ -175,7 +176,7 @@ export const trainingStories: CaseStudy[] = [
     cover: ruasCover,
     gallery: [
       ruasCover,
-      photo(RUAS, "group-photo-2", 1600, 717, "Workshop participants at Ramaiah University of Applied Sciences", "The workshop batch."),
+      photo(RUAS, "group-photo-2", 1600, 717, `Participants of the workshop conducted by ${SAMEER}, at Ramaiah University of Applied Sciences, February 2026`, "The workshop batch."),
     ],
   },
   {
