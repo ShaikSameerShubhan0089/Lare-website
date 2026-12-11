@@ -7,6 +7,8 @@ export function StoryCover({ photo, priority = false }: { photo: StoryPhoto; pri
   return (
     <figure>
       <div className="overflow-hidden rounded-3xl border border-hairline bg-surface">
+        {/* Whole photo, never cropped: wide photos fill the width, tall ones
+            (posters) are limited in height and centred. */}
         <Image
           src={photo.src}
           alt={photo.alt}
@@ -14,7 +16,7 @@ export function StoryCover({ photo, priority = false }: { photo: StoryPhoto; pri
           height={photo.height}
           priority={priority}
           sizes="(min-width: 1280px) 1200px, 100vw"
-          className="max-h-[70vh] w-full object-cover"
+          className={photo.height > photo.width ? "mx-auto h-auto max-h-[85vh] w-auto" : "h-auto w-full"}
         />
       </div>
       {photo.caption && (
@@ -46,7 +48,7 @@ export function StoryGallery({ photos }: { photos: StoryPhoto[] }) {
                 width={p.width}
                 height={p.height}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className={`aspect-[4/3] w-full ${p.height > p.width ? "object-contain" : "object-cover"} transition-transform duration-500 ease-premium group-hover:scale-[1.03]`}
+                className="aspect-[4/3] w-full bg-canvas object-contain transition-transform duration-500 ease-premium group-hover:scale-[1.02]"
               />
               <span className="sr-only">(opens full size in a new tab)</span>
             </a>
