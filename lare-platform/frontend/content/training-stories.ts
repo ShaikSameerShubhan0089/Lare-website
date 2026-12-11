@@ -36,13 +36,13 @@ const rampCover = photo(RAMP, "directors-review-projects", 1600, 898,
 const AIW = "aditya-ai-workshop";
 const aiwCover = photo(AIW, "inauguration", 1080, 1144,
   "Inauguration of the one-week AI-Powered Application Development workshop at Aditya College of Engineering, Madanapalle",
-  "Inauguration of the workshop, with the first session under way in the seminar hall.");
+  "Inauguration of the one-week AI-Powered Application Development workshop led by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, with the first session under way in the seminar hall.");
 
 // ── Ramaiah University of Applied Sciences — 12-day workshop ─────────────────
 const RUAS = "ramaiah-python-cp";
 const ruasCover = photo(RUAS, "group-photo-2", 1600, 717,
   `Students of the 12-day Python and competitive programming workshop at Ramaiah University of Applied Sciences, February 2026, conducted by ${SAMEER}`,
-  "Participants of the 12-day Python and competitive programming workshop, February 2026.");
+  "Participants of the 12-day Python and competitive programming workshop at Ramaiah University of Applied Sciences, February 2026, conducted by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology.");
 
 // ── RAMP E-SDP batches, Annamayya district ───────────────────────────────────
 const ESDP = "ramp-esdp-annamayya";
@@ -57,7 +57,7 @@ const thrinaiCover = photo(ESDP, "thrinai-aptitude-class", 1448, 1086,
 const DRIVE = "aditya-recruitment-drive";
 const driveCover = photo(DRIVE, "selected-students", 1600, 717,
   "LARE leadership with Aditya College of Engineering leadership, the placement committee and the selected students",
-  "The LARE leadership team with the college Director, the Principal, the placement committee and the selected students.");
+  "LARE’s directors, Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, with LARE’s CEO and adviser, the college Director, the Principal, the placement committee and the selected students, at the LARE Cloud Solutions recruitment drive, 31 July 2026.");
 
 // ── Aditya College of Engineering — expert talk ──────────────────────────────
 const TALK = "aditya-expert-talk";
@@ -69,7 +69,7 @@ const talkCover = photo(TALK, "talk-in-session", 1600, 1200,
 const MTIET = "mother-theresa-ai-workshop";
 const mtietCover = photo(MTIET, "workshop-poster", 1086, 1448,
   "Poster for the one-week workshop on AI-Powered Application Development by Lare Consulting and Technologies at Mother Theresa Institute of Engineering and Technology, 14 to 19 December 2026",
-  "The workshop poster: 14–19 December 2026, Auditorium.");
+  "The workshop poster, with resource persons Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development: 14–19 December 2026, Auditorium.");
 
 export const trainingStories: CaseStudy[] = [
   {
@@ -94,7 +94,7 @@ export const trainingStories: CaseStudy[] = [
     results: [{ value: 20, label: "Days of industrial training" }],
     cover: rampCover,
     gallery: [
-      photo(RAMP, "inaugural-poster", 1024, 1536, "Invitation to the inaugural programme of the 20-day MSME RAMP Industrial Skill Development Training Programme at Aditya College of Engineering, with resource persons Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology", "The invitation to the inaugural programme, 6 July 2026."),
+      photo(RAMP, "inaugural-poster", 1024, 1536, "Invitation to the inaugural programme of the 20-day MSME RAMP Industrial Skill Development Training Programme at Aditya College of Engineering, with resource persons Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology", "The invitation to the inaugural programme, 6 July 2026, with resource persons Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology."),
       photo(RAMP, "esdp-batch-group-photo", 1600, 717, "Mr. Srikanth K, Advisory Committee member, Co-founder & Adviser, and Mr. Shaik Sameer, Founding Committee member, Director of Software Engineering, AI Strategy & Technology, with the students at the closing ceremony of the MSME RAMP workshop at Aditya College of Engineering, Madanapalle", "Mr. Srikanth K, Advisory Committee member, Co-founder & Adviser, and Mr. Shaik Sameer, Founding Committee member, Director of Software Engineering, AI Strategy & Technology, at the closing ceremony of the RAMP workshop at Aditya College of Engineering."),
       rampCover,
       photo(RAMP, "college-director-reviews-projects", 1600, 898, "Dr. S. Ramalinga Reddy, Director of Aditya College of Engineering, reviewing student projects", "Dr. S. Ramalinga Reddy, Director of the college, reviewing the projects."),
@@ -150,9 +150,9 @@ export const trainingStories: CaseStudy[] = [
     ],
     cover: aiwCover,
     gallery: [
-      photo(AIW, "workshop-poster", 1040, 720, "Poster for the one-week workshop on AI-Powered Application Development at Aditya College of Engineering, 30 November to 5 December 2026, with resource persons Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development", "The workshop poster: 30 Nov – 5 Dec 2026, for III B.Tech students of AI & DS, CSE and CSE (AI)."),
+      photo(AIW, "workshop-poster", 1040, 720, "Poster for the one-week workshop on AI-Powered Application Development at Aditya College of Engineering, 30 November to 5 December 2026, with resource persons Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development", "The workshop poster, with resource persons Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development: 30 Nov – 5 Dec 2026, for III B.Tech students of AI & DS, CSE and CSE (AI)."),
       aiwCover,
-      photo(AIW, "newspaper-coverage", 1005, 897, "Telugu newspaper report on the start of the AI application development workshop at Aditya College of Engineering, naming LARE's Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development", "Press coverage of the workshop’s start."),
+      photo(AIW, "newspaper-coverage", 1005, 897, "Telugu newspaper report on the start of the AI application development workshop at Aditya College of Engineering, naming LARE's Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development", "Press coverage of the workshop’s start, naming Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development."),
       photo(AIW, "group-photo", 1600, 900, "Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, with the college Director, the Principal, the Head of AI & DS Dr. R. MD. Shafi and the workshop participants", "Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, and Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, with the college Director, the Principal, the Head of AI & DS Dr. R. MD. Shafi, and the participants."),
       photo(AIW, "directors-with-students", 900, 1600, "Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, with students of Aditya College of Engineering from the one-week AI-Powered Application Development workshop", "Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, with workshop students."),
       photo(AIW, "directors-with-students-2", 900, 1600, "Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, with students from the AI-Powered Application Development workshop at Aditya College of Engineering", "Mr. Babu Kottacheruvu Shaik, Director of Human Resource, Operations & Business Development, and Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, with students from the one-week AI-Powered Application Development workshop at Aditya College of Engineering."),
@@ -179,8 +179,8 @@ export const trainingStories: CaseStudy[] = [
     cover: ruasCover,
     gallery: [
       ruasCover,
-      photo(RUAS, "group-photo-3", 1600, 717, `Participants of the workshop conducted by ${SAMEER}, at Ramaiah University of Applied Sciences, February 2026`, "The workshop batch."),
-      photo(RUAS, "in-class", 1296, 582, "Students in a session of the 12-day Python and competitive programming workshop at Ramaiah University of Applied Sciences", "In a workshop session."),
+      photo(RUAS, "group-photo-3", 1600, 717, `Participants of the workshop conducted by ${SAMEER}, at Ramaiah University of Applied Sciences, February 2026`, "The workshop batch at Ramaiah University of Applied Sciences, February 2026, conducted by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology."),
+      photo(RUAS, "in-class", 1296, 582, "Students in a session of the 12-day Python and competitive programming workshop at Ramaiah University of Applied Sciences", "A session of the 12-day Python and competitive programming workshop conducted by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, at Ramaiah University of Applied Sciences."),
     ],
   },
   {
@@ -287,9 +287,9 @@ export const trainingStories: CaseStudy[] = [
     results: [],
     cover: talkCover,
     gallery: [
-      photo(TALK, "talk-poster", 1600, 900, "Poster for the expert talk on accelerators and incubation opportunities by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, at Aditya College of Engineering, 25 July 2026", "The session poster."),
+      photo(TALK, "talk-poster", 1600, 900, "Poster for the expert talk on accelerators and incubation opportunities by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, at Aditya College of Engineering, 25 July 2026", "The session poster, with resource person Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology."),
       talkCover,
-      photo(TALK, "talk-in-session-2", 1600, 1200, "Students attending the expert talk by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, in a computer lab", "Students, faculty and research scholars at the session."),
+      photo(TALK, "talk-in-session-2", 1600, 1200, "Students attending the expert talk by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology, in a computer lab", "Students, faculty and research scholars at the expert talk by Mr. Shaik Sameer, Director of Software Engineering, AI Strategy & Technology."),
     ],
   },
   {
