@@ -101,14 +101,28 @@ export default async function CaseStudyPage({ params }: Params) {
         ]}
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
-            {[
+            {([
               ["Company", companyName(study.company)],
               ["Client", study.client],
               ["Sector", study.sector],
               ["Service", study.service],
               ["Year", study.year],
-              ...(leaders.length ? [["Led by", leaders.map(({ person }) => `Mr. ${person.name}, ${person.role}`).join("; ")]] : []),
-            ].map(([k, v]) => (
+            ] as [string, React.ReactNode][]).concat(
+              leaders.length
+                ? [[
+                    "Led by",
+                    leaders.map(({ slug, person }, i) => (
+                      <span key={slug}>
+                        {i > 0 && "; "}
+                        <Link href={`/about/leadership/${slug}`} className="underline decoration-hairline underline-offset-4 hover:text-accent">
+                          Mr. {person.name}
+                        </Link>
+                        , {person.role}
+                      </span>
+                    )),
+                  ]]
+                : [],
+            ).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
                 <dt className="font-mono text-eyebrow uppercase text-fg-muted">{k}</dt>
                 <dd className="text-right text-caption">{v}</dd>

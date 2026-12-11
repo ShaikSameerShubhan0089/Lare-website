@@ -132,8 +132,10 @@ export function personData({
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    // The @id stays on the leadership page so every story that names the
+    // person points at the same node; the url is their own profile page.
     "@id": `${pageUrl("/about/leadership")}#${id}`,
-    url: `${pageUrl("/about/leadership")}#${id}`,
+    url: pageUrl(`/about/leadership/${id}`),
     name,
     jobTitle,
     ...(committee ? { description: `${committee}, ${jobTitle}` } : {}),

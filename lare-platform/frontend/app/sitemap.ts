@@ -4,6 +4,7 @@ import { services } from "@/content/services";
 import { techOfferings } from "@/content/technologies";
 import { products } from "@/content/products";
 import { leadership } from "@/content/company";
+import { photosOf, profilePath } from "@/lib/people";
 import {
   visibleStories,
   visiblePosts as posts,
@@ -23,6 +24,15 @@ const IMAGES: Record<string, string[]> = {
   "/": [`${site.url}/lct-logo.png`, `${site.url}/cloud-logo.png`],
   "/cloud-solutions": [`${site.url}/cloud-logo.png`],
   "/about/leadership": leadership.flatMap((p) => (p.photo ? [`${site.url}${p.photo}`] : [])),
+  // Each leader's profile: their headshot, then every photo that names them.
+  ...Object.fromEntries(
+    leadership
+      .filter((p) => p.companies.length > 0)
+      .map((p) => [
+        profilePath(p),
+        [...(p.photo ? [p.photo] : []), ...photosOf(p).map((ph) => ph.src)].map((src) => `${site.url}${src}`),
+      ]),
+  ),
   ...Object.fromEntries(
     visibleStories
       .filter((c) => c.cover || c.gallery?.length)
@@ -93,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...programs.map((p) => entry(p.href, 0.7, "monthly")),
     ...posts.map((p) => entry(`/knowledge/blog/${p.slug}`, 0.6, "yearly", p.date)),
     ...visibleStories.map((c) => entry(`/success-stories/${c.slug}`, 0.6, "yearly")),
+    ...leadership.filter((p) => p.companies.length > 0).map((p) => entry(profilePath(p), 0.6, "monthly")),
     ...events.map((e) => entry(`/cloud-solutions/events/${e.slug}`, 0.5, "weekly")),
     ...jobs.map((j) => entry(`/careers/${j.slug}`, 0.6, "weekly", j.posted)),
   ];
