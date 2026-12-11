@@ -20,7 +20,17 @@ export type Verifiable = {
   hold?: boolean;
 };
 
+/**
+ * Company decision, 2026-12-10: publish every item that is not on hold, as
+ * confirmed, without the "Unverified" label. The `verified` fields still
+ * record what has actually been checked. Set back to false to restore the
+ * approval gate (the next build hides unconfirmed items again).
+ * Items marked `hold` (placeholders, withheld names) stay hidden regardless.
+ */
+export const PUBLISH_ALL = true;
+
 export const SHOW_UNVERIFIED =
+  PUBLISH_ALL ||
   process.env.NODE_ENV !== "production" ||
   process.env.NEXT_PUBLIC_SHOW_UNVERIFIED === "true";
 
@@ -50,10 +60,12 @@ export function publishable<T extends Verifiable & { company?: string }>(items: 
 
 /** Visible, but missing verification or a confirmed company — needs the label. */
 export const needsCompanyLabel = (item: Verifiable & { company?: string }) =>
+  !PUBLISH_ALL &&
   isPublishable(item) && (item.verified !== true || !item.company || item.company === "unconfirmed");
 
 /** True when an item is visible but not confirmed — i.e. it needs the label. */
-export const needsLabel = (item: Verifiable) => isShown(item) && item.verified !== true;
+export const needsLabel = (item: Verifiable) =>
+  !PUBLISH_ALL && isShown(item) && item.verified !== true;
 
 /** A headline figure. Every stat on the site uses this shape. */
 export type VerifiableStat = {
