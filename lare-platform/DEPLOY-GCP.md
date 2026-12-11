@@ -402,7 +402,7 @@ The build uses `NEXT_PUBLIC_SITE_ENV=production`, so the pages are indexable. Th
 npm install -g firebase-tools
 firebase login --no-localhost
 firebase use --add "$PROJECT_ID"        # alias: default
-firebase deploy --only hosting
+firebase deploy --only hosting --project "$PROJECT_ID"
 ```
 
 3. Open `https://<PROJECT_ID>.web.app`. It should show the site, served by `lare-web`.
@@ -458,7 +458,7 @@ Flags you don't repeat (env vars, secrets, volume, Cloud SQL) are kept from the 
 ```bash
 cd frontend && gcloud builds submit --config cloudbuild.yaml --substitutions=_BACKEND_URL="$API_URL" && cd ..
 gcloud run deploy lare-web --image="${REGION}-docker.pkg.dev/${PROJECT_ID}/lare/lare-web:latest"
-firebase deploy --only hosting
+firebase deploy --only hosting --project "$PROJECT_ID"
 ```
 
 **Database changes:** add a new numbered file to `supabase/migrations/`, then run `tools/migrate.py` through the proxy (Step 5a). Never edit a migration that has already run.
@@ -468,7 +468,7 @@ firebase deploy --only hosting
 ```bash
 gcloud run revisions list --service=lare-web
 gcloud run services update-traffic lare-web --to-revisions=<previous-revision>=100
-firebase deploy --only hosting
+firebase deploy --only hosting --project "$PROJECT_ID"
 ```
 
 Use the same commands with `lare-api` for the API. To undo the DNS change, restore the old Hostinger A records.

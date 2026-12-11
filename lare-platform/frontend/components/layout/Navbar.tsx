@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -20,6 +21,8 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const pathname = usePathname();
   const reduced = useReducedMotion();
   const navRef = useRef<HTMLElement>(null);
@@ -90,7 +93,7 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
   // Every page except sign-in opens on a full-bleed dark navy hero (the two
   // homepages, PageHero, the 404): transparent header, white text, logo on its
   // light plate.
-  const overDarkHero = !pathname.startsWith("/auth") && !scrolled && !openMenu;
+  const overDarkHero = !pathname.startsWith("/auth") && !scrolled && !openMenu && !mobileOpen;
 
   // Each company's pages carry that company's mark: the peacock under
   // /cloud-solutions, the parent's "LS" mark everywhere else.
@@ -106,7 +109,7 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
       ref={navRef}
       className={cn(
         "sticky top-0 z-40 border-b transition-all duration-500 ease-premium",
-        scrolled || openMenu
+        scrolled || openMenu || mobileOpen
           ? "border-hairline bg-canvas/80 shadow-soft backdrop-blur-xl"
           : "border-transparent bg-transparent",
         overDarkHero && "surface-dark !bg-transparent",
@@ -316,6 +319,10 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
       </AnimatePresence>
 
       {/* ── Mobile drawer ──────────────────────────────────────────────────── */}
+      {/* Portalled to <body>: once scrolled, the header's backdrop-filter makes it the
+          containing block for `position: fixed`, which squashed the drawer to the
+          header's height (opened but invisible, page scroll locked). */}
+      {mounted && createPortal(
       <AnimatePresence>
         {mobileOpen && (
           <m.div
@@ -429,7 +436,9 @@ export function Navbar({ navigation }: { navigation: NavItem[] }) {
             </nav>
           </m.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body,
+      )}
     </header>
   );
 }
