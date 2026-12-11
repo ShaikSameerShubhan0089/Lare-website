@@ -12,6 +12,10 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { CTABand } from "@/components/ui/CTABand";
+import { StoryCover, StoryGallery } from "@/components/shared/StoryGallery";
+import { leadership, personSlug } from "@/content/company";
+import { JsonLd, pageUrl, PARENT_ID, SUBSIDIARY_ID } from "@/components/seo/JsonLd";
+import { site } from "@/content/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -27,7 +31,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getVisibleStory(slug);
   if (!study) return { title: "Case study not found" };
 
-  return pageMeta({ title: study.title, description: study.challenge, path: `/success-stories/${study.slug}` });
+  const meta = pageMeta({ title: study.title, description: study.challenge, path: `/success-stories/${study.slug}` });
+  // Real stories share their own lead photo instead of the generic card.
+  if (study.cover) {
+    const { src: url, width, height, alt } = study.cover;
+    meta.openGraph = { ...meta.openGraph, images: [{ url, width, height, alt }] };
+    meta.twitter = { ...meta.twitter, images: [{ url, alt }] };
+  }
+  return meta;
 }
 
 export default async function CaseStudyPage({ params }: Params) {
@@ -39,11 +50,49 @@ export default async function CaseStudyPage({ params }: Params) {
   const results = shown(study.results);
   const quote = study.quote && !study.quote.hold ? study.quote : undefined;
   const hasResults = results.length > 0 || !!quote;
+  const gallery = (study.gallery ?? []).filter((p) => p.src !== study.cover?.src);
+  const leaders = (study.people ?? []).flatMap((slug) => {
+    const person = leadership.find((p) => personSlug(p) === slug);
+    return person ? [{ slug, person }] : [];
+  });
+  const url = pageUrl(`/success-stories/${study.slug}`);
+  const photos = [...new Set([study.cover, ...(study.gallery ?? [])].flatMap((p) => (p ? [`${site.url}${p.src}`] : [])))];
+  // The story as an Article that names, by @id, the same Person nodes the
+  // leadership page defines, so a search for a director's name can reach it.
+  const articleData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    url,
+    headline: study.title,
+    description: study.challenge,
+    ...(photos.length ? { image: photos } : {}),
+    publisher: { "@id": study.company === "parent" ? PARENT_ID : SUBSIDIARY_ID },
+    ...(leaders.length
+      ? {
+          about: leaders.map(({ slug, person }) => ({
+            "@type": "Person",
+            "@id": `${pageUrl("/about/leadership")}#${slug}`,
+            name: person.name,
+            jobTitle: person.role,
+          })),
+        }
+      : {}),
+  };
+  // Section numbers follow whichever sections this story actually has.
+  let n = 1;
+  const approachNo = n++;
+  const coveredNo = study.covered ? n++ : 0;
+  const resultsNo = hasResults ? n++ : 0;
+  const galleryNo = gallery.length ? n++ : 0;
+  const moreNo = n;
+  const pad = (x: number) => String(x).padStart(2, "0");
 
   return (
     <>
+      <JsonLd data={articleData} />
       <PageHero
-        eyebrow={`Case study — ${study.service}`}
+        eyebrow={`Success story — ${study.service}`}
         title={study.title}
         intro={study.challenge}
         crumbs={[
@@ -58,6 +107,7 @@ export default async function CaseStudyPage({ params }: Params) {
               ["Sector", study.sector],
               ["Service", study.service],
               ["Year", study.year],
+              ...(leaders.length ? [["Led by", leaders.map(({ person }) => `Mr. ${person.name}, ${person.role}`).join("; ")]] : []),
             ].map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
                 <dt className="font-mono text-eyebrow uppercase text-fg-muted">{k}</dt>
@@ -75,9 +125,15 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
       )}
 
+      {study.cover && (
+        <div className="container-grid pt-12 md:pt-16">
+          <StoryCover photo={study.cover} priority />
+        </div>
+      )}
+
       <section className="section">
         <div className="container-grid">
-          <SectionHeader index={1} label="Approach" title="What we did." />
+          <SectionHeader index={approachNo} label="Approach" title="What we did." />
           <ol className="border-t border-hairline">
             {study.approach.map((step, i) => (
               <Reveal key={i} as="li" delay={Math.min(i, 5) * 0.05}>
@@ -93,11 +149,26 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
       </section>
 
+      {study.covered && (
+        <section className="section pt-0">
+          <div className="container-grid">
+            <SectionHeader index={coveredNo} label="Curriculum" title={study.covered.title} />
+            <ul className="grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+              {study.covered.items.map((item) => (
+                <li key={item} className="bg-surface p-6 text-body">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {hasResults && (
       <section className="surface-dark noise">
         <div className="container-grid py-20 md:py-section">
           <Reveal className="mb-12">
-            <p className="section-index mb-6">02 — Results</p>
+            <p className="section-index mb-6">{pad(resultsNo)} — Results</p>
             <h2 className="text-display-3">What it produced.</h2>
           </Reveal>
 
@@ -125,10 +196,19 @@ export default async function CaseStudyPage({ params }: Params) {
       </section>
       )}
 
+      {gallery.length > 0 && (
+        <section className="section">
+          <div className="container-grid">
+            <SectionHeader index={galleryNo} label="In pictures" title="From the day." />
+            <StoryGallery photos={gallery} />
+          </div>
+        </section>
+      )}
+
       {others.length > 0 && (
       <section className="section">
         <div className="container-grid">
-          <p className="section-index mb-8">{hasResults ? "03" : "02"} — More case studies</p>
+          <p className="section-index mb-8">{pad(moreNo)} — More success stories</p>
           <div className="grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-3">
             {others.map((other) => (
               <Link
