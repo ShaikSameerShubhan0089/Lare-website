@@ -1,5 +1,6 @@
 import type { Verifiable, VerifiableStat } from "@/lib/verified";
 import type { CompanyAssignment } from "./group";
+import { trainingStories } from "./training-stories";
 /**
  * Knowledge Center — blog, case studies, downloads — plus events and success stories.
  * TODO-CONTENT: all articles, quotes, figures and files are @placeholder.
@@ -128,6 +129,9 @@ export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** A photo from a real engagement. Files live in public/success-stories/<story>/. */
+export type StoryPhoto = { src: string; alt: string; caption?: string; width: number; height: number };
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -145,10 +149,23 @@ export type CaseStudy = {
    * confirms it; production needs a confirmed company AND verified = true.
    */
   company: CompanyAssignment;
+  /** Lead photo for cards and the story page. */
+  cover?: StoryPhoto;
+  /** Photos shown on the story page, in order. */
+  gallery?: StoryPhoto[];
+  /** Leadership members who led it (personSlug values from content/company.ts). */
+  people?: string[];
+  /** Optional "what was covered" list, shown on the story page. */
+  covered?: { title: string; items: string[] };
 } & Verifiable;
 
-/** @placeholder — all clients anonymised, all figures invented pending verification. */
+/**
+ * Real training engagements come first (content/training-stories.ts), then the
+ * anonymised examples below.
+ * @placeholder — the examples below: clients anonymised, figures invented pending verification.
+ */
 export const caseStudies: CaseStudy[] = [
+  ...trainingStories,
   {
     slug: "multi-branch-placement-readiness",
     title: "Making placement readiness visible across eleven branches",

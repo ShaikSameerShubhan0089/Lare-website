@@ -23,6 +23,14 @@ const IMAGES: Record<string, string[]> = {
   "/": [`${site.url}/lct-logo.png`, `${site.url}/cloud-logo.png`],
   "/cloud-solutions": [`${site.url}/cloud-logo.png`],
   "/about/leadership": leadership.flatMap((p) => (p.photo ? [`${site.url}${p.photo}`] : [])),
+  ...Object.fromEntries(
+    visibleStories
+      .filter((c) => c.cover || c.gallery?.length)
+      .map((c) => [
+        `/success-stories/${c.slug}`,
+        [...new Set([c.cover, ...(c.gallery ?? [])].flatMap((p) => (p ? [`${site.url}${p.src}`] : [])))],
+      ]),
+  ),
 };
 
 /**

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/metadata";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { visibleStories, visibleTestimonials, storiesLive } from "@/content/availability";
@@ -69,12 +70,24 @@ export default function SuccessStoriesPage() {
                       <p className="mt-2 text-caption text-fg-muted">{study.client}</p>
 
                       <span className="link-arrow mt-6 inline-flex">
-                        Read the case study
+                        Read the story
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                       </span>
                     </div>
 
                     <div className="lg:col-span-7">
+                      {study.cover && (
+                        <div className="mb-7 overflow-hidden rounded-2xl border border-hairline">
+                          <Image
+                            src={study.cover.src}
+                            alt={study.cover.alt}
+                            width={study.cover.width}
+                            height={study.cover.height}
+                            sizes="(min-width: 1024px) 55vw, 100vw"
+                            className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-premium group-hover:scale-[1.02]"
+                          />
+                        </div>
+                      )}
                       <p className="prose-editorial">{study.challenge}</p>
 
                       <StoryResults
