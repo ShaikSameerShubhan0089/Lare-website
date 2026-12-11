@@ -9,8 +9,9 @@ const program = getProgram("citd-hyderabad");
 
 export const metadata: Metadata = cloudMeta({
   title: program?.fullName,
+  // Search-result length (140–160 characters); the page itself shows the full summary.
   description:
-    program?.summary,
+    "Technical skilling with CITD, a Government of India institute under the Ministry of MSME: applied software, cloud and data skills for engineering cohorts.",
   path: "/cloud-solutions/programs/citd-hyderabad",
 });
 

@@ -9,8 +9,9 @@ const program = getProgram("skill-development");
 
 export const metadata: Metadata = cloudMeta({
   title: program?.fullName,
+  // Search-result length (140–160 characters); the page itself shows the full summary.
   description:
-    program?.summary,
+    "Large-cohort skilling under state skill missions and sector skill councils: programme design, multi-centre trainers, assessment and compliance reporting.",
   path: "/cloud-solutions/programs/skill-development",
 });
 

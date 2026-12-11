@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getVisibleStory(slug);
   if (!study) return { title: "Case study not found" };
 
-  const meta = pageMeta({ title: study.title, description: study.challenge, path: `/success-stories/${study.slug}` });
+  const meta = pageMeta({ title: study.title, description: study.metaDescription ?? study.challenge, path: `/success-stories/${study.slug}` });
   // Real stories share their own lead photo instead of the generic card.
   if (study.cover) {
     const { src: url, width, height, alt } = study.cover;

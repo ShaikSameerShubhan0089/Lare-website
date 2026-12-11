@@ -157,6 +157,8 @@ export type CaseStudy = {
   people?: string[];
   /** Optional "what was covered" list, shown on the story page. */
   covered?: { title: string; items: string[] };
+  /** Search-result description (about 140–160 characters). Falls back to `challenge`. */
+  metaDescription?: string;
 } & Verifiable;
 
 /**
@@ -168,6 +170,8 @@ export const caseStudies: CaseStudy[] = [
   ...trainingStories,
   {
     slug: "multi-branch-placement-readiness",
+    // Placeholder: anonymised client, invented figures. Hidden until real data replaces it.
+    hold: true,
     title: "Making placement readiness visible across eleven branches",
     client: "Engineering institution, Telangana",
     sector: "Higher education",
@@ -196,6 +200,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "eleven-centre-assessment",
+    // Placeholder: anonymised client, invented figures. Hidden until real data replaces it.
+    hold: true,
     title: "Running a proctored assessment across eleven district centres",
     client: "State skill mission",
     sector: "Government",
@@ -219,6 +225,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "msme-scheduling-bottleneck",
+    // Placeholder: anonymised client, invented figures. Hidden until real data replaces it.
+    hold: true,
     title: "One bottleneck, removed",
     client: "Component manufacturer, 40 staff",
     sector: "MSME manufacturing",
@@ -242,6 +250,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "campus-drive-season",
+    // Placeholder: anonymised client, invented figures. Hidden until real data replaces it.
+    hold: true,
     title: "A full placement season on one platform",
     client: "Autonomous engineering college",
     sector: "Higher education",
@@ -306,12 +316,16 @@ export type LareEvent = {
   summary: string;
   agenda: { time: string; item: string }[];
   registrationOpen: boolean;
+  /** Search-result description (about 140–160 characters). Falls back to `summary`. */
+  metaDescription?: string;
 } & Verifiable;
 
 /** @placeholder — all events invented. */
 export const events: LareEvent[] = [
   {
     slug: "applied-ai-bootcamp-aug-2026",
+    metaDescription:
+      "A four-week hybrid Applied AI Bootcamp in Hyderabad: build and ship LLM applications with retrieval grounding and evaluation, ending in a deployed project.",
     title: "Applied AI Bootcamp",
     type: "Bootcamp",
     date: "2026-08-18",
