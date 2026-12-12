@@ -95,7 +95,7 @@ export const foundingCommittee: Person[] = [
     role: "Director of Software Engineering, AI Strategy & Technology",
     sub: "Founding Committee",
     initials: "SS",
-    photo: "/team/sameer-shaik.jpg",
+    photo: "/team/shaik-sameer.jpg",
     companies: BOTH,
     expertise: ["Software engineering", "AI strategy", "Technology"],
     sameAs: ["https://shaiksameershubhan.netlify.app/"],

@@ -74,6 +74,8 @@ const mtietCover = photo(MTIET, "workshop-poster", 1086, 1448,
 export const trainingStories: CaseStudy[] = [
   {
     slug: "aditya-msme-ramp-skill-to-solution",
+    metaDescription:
+      "A 20-day MSME RAMP skill programme at Aditya College of Engineering, Madanapalle, ending in Project Expo 2026 with student-built AI applications.",
     title: "Twenty days from classroom to project expo",
     client: "Aditya College of Engineering, Madanapalle",
     sector: "Higher education",
@@ -118,6 +120,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "aditya-ai-powered-application-development-workshop",
+    metaDescription:
+      "A one-week AI-Powered Application Development workshop at Aditya College of Engineering, 30 Nov–5 Dec 2026: generative AI, AI agents and deployment.",
     title: "One week to design, build and deploy with AI",
     client: "Aditya College of Engineering, Madanapalle",
     sector: "Higher education",
@@ -161,6 +165,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "ramaiah-python-competitive-programming-workshop",
+    metaDescription:
+      "A 12-day Python and competitive programming workshop for placement readiness at Ramaiah University of Applied Sciences, Bengaluru, February 2026.",
     title: "Making students placement-ready: 12 days of Python and competitive programming",
     client: "Ramaiah University of Applied Sciences (M.S. Ramaiah), Bengaluru",
     sector: "Higher education",
@@ -185,6 +191,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "bits-world-bank-ramp-esdp",
+    metaDescription:
+      "Four World Bank–sponsored RAMP E-SDP batches at Bhaskar Institute of Technology and Science (BITS), Rayachoty, each pairing a job skill with EDP.",
     title: "Four World Bank–sponsored skill programmes at BITS",
     client: "Bhaskar Institute of Technology and Science (BITS), Rayachoty",
     sector: "Government skill development",
@@ -214,6 +222,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "thrinai-world-bank-ramp-esdp",
+    metaDescription:
+      "Two World Bank–sponsored RAMP E-SDP batches at Thrinai College of Pharmacy, Rayachoty: aptitude and soft skills with entrepreneurship development.",
     title: "Aptitude and soft skills for pharmacy students, under the World Bank’s RAMP",
     client: "Thrinai College of Pharmacy, Rayachoty",
     sector: "Government skill development",
@@ -237,6 +247,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "aditya-campus-recruitment-drive",
+    metaDescription:
+      "A campus recruitment drive at Aditya College of Engineering, Madanapalle, on 31 July 2026, run end to end on LARE Drive, our own hiring platform.",
     title: "A campus recruitment drive, run on our own platform",
     client: "Aditya College of Engineering, Madanapalle",
     sector: "Higher education",
@@ -260,6 +272,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "aditya-expert-talk-accelerators-incubation",
+    metaDescription:
+      "An expert talk on accelerators and incubation at Aditya College of Engineering, 25 July 2026: how students can take a product idea to a startup.",
     title: "From idea to startup: an expert talk on incubation",
     client: "Aditya College of Engineering, Madanapalle",
     sector: "Higher education",
@@ -294,6 +308,8 @@ export const trainingStories: CaseStudy[] = [
   },
   {
     slug: "mother-theresa-ai-powered-application-development-workshop",
+    metaDescription:
+      "Coming up: a one-week AI-Powered Application Development workshop at Mother Theresa Institute of Engineering and Technology, Palamaner, 14–19 Dec 2026.",
     title: "Coming up: one week of AI-powered application development at Mother Theresa Institute",
     client: "Mother Theresa Institute of Engineering and Technology, Palamaner",
     sector: "Higher education",

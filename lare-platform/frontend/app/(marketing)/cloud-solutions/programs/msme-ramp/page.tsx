@@ -9,8 +9,9 @@ const program = getProgram("msme-ramp");
 
 export const metadata: Metadata = cloudMeta({
   title: program?.fullName,
+  // Search-result length (140–160 characters); the page itself shows the full summary.
   description:
-    program?.summary,
+    "Digital capability building for MSMEs under RAMP, the World Bank-supported programme: technology assessment, adoption support and workforce training.",
   path: "/cloud-solutions/programs/msme-ramp",
 });
 

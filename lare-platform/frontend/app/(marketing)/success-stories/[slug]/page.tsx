@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getVisibleStory(slug);
   if (!study) return { title: "Case study not found" };
 
-  const meta = pageMeta({ title: study.title, description: study.challenge, path: `/success-stories/${study.slug}` });
+  const meta = pageMeta({ title: study.title, description: study.metaDescription ?? study.challenge, path: `/success-stories/${study.slug}` });
   // Real stories share their own lead photo instead of the generic card.
   if (study.cover) {
     const { src: url, width, height, alt } = study.cover;
@@ -101,14 +101,28 @@ export default async function CaseStudyPage({ params }: Params) {
         ]}
         aside={
           <dl className="divide-y divide-hairline border-y border-hairline">
-            {[
+            {([
               ["Company", companyName(study.company)],
               ["Client", study.client],
               ["Sector", study.sector],
               ["Service", study.service],
               ["Year", study.year],
-              ...(leaders.length ? [["Led by", leaders.map(({ person }) => `Mr. ${person.name}, ${person.role}`).join("; ")]] : []),
-            ].map(([k, v]) => (
+            ] as [string, React.ReactNode][]).concat(
+              leaders.length
+                ? [[
+                    "Led by",
+                    leaders.map(({ slug, person }, i) => (
+                      <span key={slug}>
+                        {i > 0 && "; "}
+                        <Link href={`/about/leadership/${slug}`} className="underline decoration-hairline underline-offset-4 hover:text-accent">
+                          Mr. {person.name}
+                        </Link>
+                        , {person.role}
+                      </span>
+                    )),
+                  ]]
+                : [],
+            ).map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3">
                 <dt className="font-mono text-eyebrow uppercase text-fg-muted">{k}</dt>
                 <dd className="text-right text-caption">{v}</dd>

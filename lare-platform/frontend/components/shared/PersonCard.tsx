@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { companies } from "@/content/group";
 import { personSlug, type Person } from "@/content/company";
 import { cn } from "@/lib/utils";
+import { headshotAlt, profilePath } from "@/lib/people";
 
 /**
  * Team portrait card.
@@ -36,7 +38,7 @@ export function PersonCard({
         {person.photo ? (
           <Image
             src={person.photo}
-            alt={`${person.name}, ${person.role}, ${person.companies.map((c) => companies[c].name).join(" and ")}`}
+            alt={headshotAlt(person)}
             width={640}
             height={800}
             priority={priority}
@@ -69,7 +71,14 @@ export function PersonCard({
             </p>
           )}
           <h3 className="mt-2 font-display text-xl font-semibold leading-tight text-white">
-            {person.name}
+            {/* The whole card opens the person's profile page. */}
+            <Link
+              href={profilePath(person)}
+              className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none
+                         focus-visible:after:ring-2 focus-visible:after:ring-gold-400"
+            >
+              {person.name}
+            </Link>
           </h3>
           <p className="mt-1.5 text-caption leading-snug text-white/70">{person.role}</p>
           {/* Both group companies, parent first — see Person.companies */}

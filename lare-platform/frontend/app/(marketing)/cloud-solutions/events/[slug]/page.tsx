@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return cloudMeta({
     title: event.title,
-    description: event.summary,
+    description: event.metaDescription ?? event.summary,
     path: `/cloud-solutions/events/${event.slug}`,
   });
 }

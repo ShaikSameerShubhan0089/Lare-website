@@ -101,6 +101,8 @@ const nextConfig: NextConfig = {
       // /portfolio is handled in middleware.ts: its target depends on whether
       // the portfolio currently has publishable projects.
       ["/research", "/technologies/research"],
+      // Headshot renamed to match the name order people search for.
+      ["/team/sameer-shaik.jpg", "/team/shaik-sameer.jpg"],
     ];
     return moved.map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
