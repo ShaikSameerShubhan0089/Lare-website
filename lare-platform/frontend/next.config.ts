@@ -103,6 +103,33 @@ const nextConfig: NextConfig = {
       ["/research", "/technologies/research"],
       // Headshot renamed to match the name order people search for.
       ["/team/sameer-shaik.jpg", "/team/shaik-sameer.jpg"],
+      // Stories led by Mr. Shaik Sameer: page links now carry his name.
+      ["/success-stories/aditya-msme-ramp-skill-to-solution", "/success-stories/shaik-sameer-aditya-msme-ramp-skill-to-solution"],
+      ["/success-stories/aditya-ai-powered-application-development-workshop", "/success-stories/shaik-sameer-aditya-ai-powered-application-development-workshop"],
+      ["/success-stories/ramaiah-python-competitive-programming-workshop", "/success-stories/shaik-sameer-ramaiah-python-competitive-programming-workshop"],
+      ["/success-stories/aditya-campus-recruitment-drive", "/success-stories/shaik-sameer-aditya-campus-recruitment-drive"],
+      ["/success-stories/aditya-expert-talk-accelerators-incubation", "/success-stories/shaik-sameer-aditya-expert-talk-accelerators-incubation"],
+      ["/success-stories/mother-theresa-ai-powered-application-development-workshop", "/success-stories/shaik-sameer-mother-theresa-ai-powered-application-development-workshop"],
+      // Story photos renamed to say who is in them or whose programme they show.
+      ["/success-stories/aditya-msme-ramp/inaugural-poster.jpg", "/success-stories/aditya-msme-ramp/shaik-sameer-msme-ramp-inaugural-poster.jpg"],
+      ["/success-stories/aditya-recruitment-drive/selected-students.jpg", "/success-stories/aditya-recruitment-drive/shaik-sameer-lare-leadership-with-selected-students.jpg"],
+      ["/success-stories/aditya-msme-ramp/director-sameer-signs-completion.jpg", "/success-stories/aditya-msme-ramp/shaik-sameer-signs-project-completion-report.jpg"],
+      ["/success-stories/aditya-msme-ramp/directors-review-projects.jpg", "/success-stories/aditya-msme-ramp/shaik-sameer-babu-kottacheruvu-shaik-review-student-projects.jpg"],
+      ["/success-stories/aditya-msme-ramp/esdp-batch-group-photo.jpg", "/success-stories/aditya-msme-ramp/shaik-sameer-srikanth-k-esdp-batch-group-photo.jpg"],
+      ["/success-stories/aditya-ai-workshop/directors-with-mr-sasi-kumar.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-babu-kottacheruvu-shaik-with-mr-sasi-kumar.jpg"],
+      ["/success-stories/aditya-ai-workshop/directors-with-students-2.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-babu-kottacheruvu-shaik-with-students-2.jpg"],
+      ["/success-stories/aditya-ai-workshop/directors-with-students.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-babu-kottacheruvu-shaik-with-students.jpg"],
+      ["/success-stories/aditya-ai-workshop/group-photo.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-babu-kottacheruvu-shaik-ai-workshop-group-photo.jpg"],
+      ["/success-stories/aditya-ai-workshop/newspaper-coverage.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-ai-workshop-newspaper-coverage.jpg"],
+      ["/success-stories/aditya-ai-workshop/workshop-poster.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-ai-workshop-poster.jpg"],
+      ["/success-stories/aditya-ai-workshop/inauguration.jpg", "/success-stories/aditya-ai-workshop/shaik-sameer-ai-workshop-inauguration.jpg"],
+      ["/success-stories/ramaiah-python-cp/group-photo-2.jpg", "/success-stories/ramaiah-python-cp/shaik-sameer-python-workshop-ramaiah-group-photo.jpg"],
+      ["/success-stories/ramaiah-python-cp/group-photo-3.jpg", "/success-stories/ramaiah-python-cp/shaik-sameer-python-workshop-ramaiah-group-photo-2.jpg"],
+      ["/success-stories/ramaiah-python-cp/in-class.jpg", "/success-stories/ramaiah-python-cp/shaik-sameer-python-workshop-ramaiah-session.jpg"],
+      ["/success-stories/aditya-expert-talk/talk-in-session.jpg", "/success-stories/aditya-expert-talk/shaik-sameer-expert-talk-accelerators-incubation.jpg"],
+      ["/success-stories/aditya-expert-talk/talk-poster.jpg", "/success-stories/aditya-expert-talk/shaik-sameer-expert-talk-poster.jpg"],
+      ["/success-stories/aditya-expert-talk/talk-in-session-2.jpg", "/success-stories/aditya-expert-talk/shaik-sameer-expert-talk-students.jpg"],
+      ["/success-stories/mother-theresa-ai-workshop/workshop-poster.jpg", "/success-stories/mother-theresa-ai-workshop/shaik-sameer-mother-theresa-ai-workshop-poster.jpg"],
     ];
     return moved.map(([source, destination]) => ({ source, destination, statusCode: 301 }));
   },
